@@ -126,6 +126,7 @@ main{position:relative;z-index:1}
 .step p{color:var(--grey);font-size:max(14.5px,calc(16 * var(--u)));line-height:1.7}
 .works{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(64 * var(--u)) calc(40 * var(--ux))}
 .work{position:relative}
+@media (min-width:821px){.work:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:calc(44 * var(--ux));align-items:center}.work:only-child .wmeta{margin-top:0}}
 .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff3f7;border:1px solid var(--line)}
 .thumb svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .work:hover .thumb svg{transform:scale(1.045)}
@@ -217,7 +218,7 @@ main{position:relative;z-index:1}
 .ptab[aria-selected="true"]::after{transform:scaleX(1)}
 .ptab:hover{color:var(--ink)}
 .tdesc{position:relative;font-family:var(--mono);font-size:13.5px;line-height:1.7;color:var(--grey);margin-bottom:calc(30 * var(--u))}
-.svgrid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(52 * var(--u)) calc(24 * var(--ux))}
+.svgrid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(36 * var(--u)) calc(20 * var(--ux))}
 .svf{position:relative;display:grid;grid-template-rows:1fr 1fr;aspect-ratio:3/4;width:100%;padding:0;overflow:hidden;border:1px solid var(--line);background:#fff3f7;cursor:pointer;transition:border-color .3s,box-shadow .5s}
 .svf:hover{border-color:var(--rose);box-shadow:0 24px 50px -30px rgba(255,61,139,.55)}
 .svh,.svfull{position:relative;overflow:hidden}
@@ -236,7 +237,7 @@ main{position:relative;z-index:1}
 .rd-fig div{position:relative;aspect-ratio:3/2;overflow:hidden;border:1px solid var(--line)}
 .rd-fig img{display:block;width:100%;height:100%;object-fit:cover}
 .rd-fig.full{grid-template-columns:minmax(0,1fr)}
-.rd-fig.full div{aspect-ratio:3/4;width:min(100%,440px);margin:0 auto}
+.rd-fig.full div{aspect-ratio:3/4;width:min(100%,320px);margin:0 auto}
 .rd-pre{font-family:var(--mono);font-size:13.5px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--blush);padding:20px 22px;color:#3a2230}
 
 /* thoughts: bookshelf archive */
@@ -359,7 +360,7 @@ html.rd-lock{overflow:hidden}
 .copy{position:relative;margin-top:calc(80 * var(--u));font-family:var(--mono);font-size:12.5px;color:var(--grey)}
 
 /* in-between widths */
-@media (max-width:1100px){.pg,.lib,.svgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.pg,.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.svgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* phones */
 @media (max-width:820px){
@@ -457,11 +458,6 @@ html.rd-lock{overflow:hidden}
 <i class="x" style="left:calc(52 * var(--ux));top:calc(100% - 30 * var(--u))"></i><i class="x" style="left:calc(494 * var(--ux));top:calc(100% - 30 * var(--u))"></i><i class="x" style="left:calc(946 * var(--ux));top:calc(100% - 30 * var(--u))"></i><i class="x" style="left:calc(1388 * var(--ux));top:calc(100% - 30 * var(--u))"></i>
 </div>
 <p class="lede ent" lang="en">AI Product &amp;<br>Agent Design</p>
-<p class="mono m1 ent">AI 产品经理 · 设计出身
-新闻学本科</p>
-<p class="mono m2 ent">我是史丽梅（Meira），AI 产品经理。
-从界面设计走到智能体落地，专注一件事：
-把 AI 能力转化为可衡量的业务结果。</p>
 <i class="spacer" aria-hidden="true"></i>
 <h1 class="hl" lang="en"><span><em>Turning</em></span><span><em>models into</em></span><span><em>outcomes.</em></span></h1>
 </div>
@@ -514,17 +510,13 @@ html.rd-lock{overflow:hidden}
 <section class="sec" id="prompt" aria-labelledby="h-pr">
 <div class="sh" data-rv>
 <h2 class="h2" id="h-pr">Prompt</h2>
-<div class="sd"><p>Prompt 是写给 AI 的需求文档。这里收录两类：把一张照片转换成另一种风格的图像提示词，以及日常工作中的文字提示词，均可一键复制。</p></div>
+<div class="sd"><p>Prompt 是写给 AI 的需求文档。这里收录两类：日常工作中的文字提示词，以及把一张照片转换成另一种风格的图像提示词，均可一键复制。</p></div>
 </div>
 <div class="ptabs" role="tablist" aria-label="提示词分类">
-<button class="ptab" type="button" role="tab" id="tab-style" aria-controls="tp-style" aria-selected="true" tabindex="0" data-tab="style">风格转换<sup id="cntStyle"></sup></button>
-<button class="ptab" type="button" role="tab" id="tab-text" aria-controls="tp-text" aria-selected="false" tabindex="-1" data-tab="text">文字提示词<sup id="cntText"></sup></button>
+<button class="ptab" type="button" role="tab" id="tab-text" aria-controls="tp-text" aria-selected="true" tabindex="0" data-tab="text">文字提示词<sup id="cntText"></sup></button>
+<button class="ptab" type="button" role="tab" id="tab-style" aria-controls="tp-style" aria-selected="false" tabindex="-1" data-tab="style">风格转换<sup id="cntStyle"></sup></button>
 </div>
-<div class="tpanel" id="tp-style" role="tabpanel" aria-labelledby="tab-style">
-<p class="tdesc">同一张照片，换一种风格。每组附完整提示词，上传你的照片即可复用。</p>
-<div class="svgrid" id="svGrid" data-rv></div>
-</div>
-<div class="tpanel" id="tp-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+<div class="tpanel" id="tp-text" role="tabpanel" aria-labelledby="tab-text">
 <p class="tdesc">日常工作里反复用到的文字提示词。点开查看，一键复制。</p>
 <div class="pstr" data-rv>
 <div><h3>一个好 Prompt 的结构</h3><p class="lead">六个部分，缺一个就多一分不确定。</p></div>
@@ -543,6 +535,10 @@ html.rd-lock{overflow:hidden}
 <div class="ptools"><input id="pq" type="search" placeholder="搜索 Prompt" aria-label="搜索 Prompt" autocomplete="off"><p class="pcount" id="pcount" aria-live="polite"></p></div>
 <div class="flt" id="flt" role="group" aria-label="按分类筛选 Prompt"></div>
 <div class="pg" id="pg" data-rv></div>
+</div>
+<div class="tpanel" id="tp-style" role="tabpanel" aria-labelledby="tab-style" hidden>
+<p class="tdesc">同一张照片，换一种风格。每组附完整提示词，上传你的照片即可复用。</p>
+<div class="svgrid" id="svGrid" data-rv></div>
 </div>
 </section>
 
@@ -660,7 +656,7 @@ const BROWSER=(inner,bg='#fff4f8')=>`<svg viewBox="0 0 400 250" preserveAspectRa
 const PHONE=(inner,bg='#fff0f5',deco='')=>`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="${bg}"/>${deco}<rect x="146" y="14" width="108" height="222" rx="18" fill="#fff" stroke="#1f0e17" stroke-width="1.5"/><rect x="183" y="22" width="34" height="6" rx="3" fill="#1f0e17"/>${inner}</svg>`;
 const ART={
  site:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="as1" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#ff7fb0"/><stop offset=".5" stop-color="#ffd3e3"/><stop offset="1" stop-color="#fff"/></radialGradient><clipPath id="as2"><rect x="50" y="28" width="300" height="196" rx="12"/></clipPath></defs><rect width="400" height="250" fill="#fff4f8"/><g clip-path="url(#as2)"><rect x="50" y="28" width="300" height="196" fill="url(#as1)"/><g stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".4"><path d="M70 214L200 96"/><path d="M160 236L320 92"/></g><rect x="50" y="28" width="300" height="26" fill="#fff" opacity=".88"/></g><rect x="50" y="28" width="300" height="196" rx="12" fill="none" stroke="#f1c6d6"/><circle cx="66" cy="41" r="4" fill="#ff8fb8"/><circle cx="80" cy="41" r="4" fill="#ffc2d8"/><circle cx="94" cy="41" r="4" fill="#ffe0eb"/><text x="200" y="162" text-anchor="middle" font-family="Ms Madi,cursive" font-size="70" fill="#fff" stroke="#ff4f94" stroke-width="1.2">Meira</text><text x="66" y="76" font-family="JetBrains Mono,monospace" font-size="9" fill="#1f0e17">MEIRA</text></svg>`,
- cutflow:BROWSER(`<defs><linearGradient id="ac1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fbb"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient></defs><g font-family="Inter,Noto Sans SC,sans-serif" font-size="9" text-anchor="middle"><g fill="#ff3d8b"><rect x="44" y="56" width="34" height="18" rx="9"/><rect x="82" y="56" width="34" height="18" rx="9"/><rect x="120" y="56" width="34" height="18" rx="9"/></g><rect x="158" y="56" width="34" height="18" rx="9" fill="#fff" stroke="#ff3d8b"/><g fill="#f6e3ea"><rect x="196" y="56" width="34" height="18" rx="9"/><rect x="234" y="56" width="34" height="18" rx="9"/><rect x="272" y="56" width="34" height="18" rx="9"/><rect x="310" y="56" width="34" height="18" rx="9"/></g><g fill="#fff"><text x="61" y="68">转写</text><text x="99" y="68">复盘</text><text x="137" y="68">片段</text></g><text x="175" y="68" fill="#ff3d8b">剪辑</text><g fill="#8c7a84"><text x="213" y="68">字幕</text><text x="251" y="68">文案</text><text x="289" y="68">封面</text><text x="327" y="68">发布</text></g></g><rect x="96" y="88" width="62" height="122" rx="7" fill="url(#ac1)"/><rect x="169" y="88" width="62" height="122" rx="7" fill="#1f0e17"/><rect x="242" y="88" width="62" height="122" rx="7" fill="#ffc2d8"/><g fill="#fff"><path d="M121 140l14 9-14 9z"/><path d="M194 140l14 9-14 9z"/></g><path d="M267 140l14 9-14 9z" fill="#1f0e17"/><g opacity=".9"><rect x="104" y="96" width="46" height="8" rx="2" fill="#fff" opacity=".35"/><rect x="177" y="96" width="46" height="8" rx="2" fill="#ff8fb8"/><rect x="250" y="96" width="46" height="8" rx="2" fill="#fff"/><rect x="106" y="190" width="42" height="5" rx="2.5" fill="#fff"/><rect x="179" y="190" width="42" height="5" rx="2.5" fill="#fff"/><rect x="252" y="190" width="42" height="5" rx="2.5" fill="#1f0e17"/></g>`),
+ cutflow:BROWSER(`<defs><linearGradient id="ac1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5f9"/><stop offset="1" stop-color="#ffe4ef"/></linearGradient></defs><rect x="30" y="44" width="340" height="184" fill="#fcfafc"/><g font-family="JetBrains Mono,monospace" font-size="7.5" fill="#8c7a84"><text x="46" y="61">CUTFLOW · LOCAL WORKFLOW</text><text x="354" y="61" text-anchor="end" fill="#ff3d8b">90:00 → 3×01:18</text></g><line x1="46" y1="69" x2="354" y2="69" stroke="#f0dbe4"/><rect x="46" y="79" width="176" height="44" rx="6" fill="#fff" stroke="#ead6df"/><text x="56" y="92" font-family="Inter,Noto Sans SC,sans-serif" font-size="7.5" fill="#1f0e17" font-weight="600">原始长录像 · 音频波形</text><g stroke="#e5c8d4" stroke-width="1.5" stroke-linecap="round"><path d="M58 106v8M64 103v14M70 105v10M76 101v18M82 104v12M88 107v6M94 102v16M100 100v20M106 104v12M112 106v8M118 102v16M124 105v10M130 101v18M136 103v14M142 106v8M148 102v16M154 100v20M160 104v12M166 105v10M172 102v16M178 106v8M184 103v14M190 101v18M196 105v10M202 104v12M208 106v8"/></g><g stroke="#ff3d8b" stroke-width="1.8" stroke-linecap="round"><path d="M76 101v18M82 104v12M100 100v20M106 104v12M154 100v20M160 104v12"/></g><rect x="72" y="97" width="16" height="26" rx="2" fill="#ff3d8b" opacity=".12"/><rect x="96" y="97" width="16" height="26" rx="2" fill="#ff3d8b" opacity=".12"/><rect x="150" y="97" width="16" height="26" rx="2" fill="#ff3d8b" opacity=".12"/><rect x="46" y="133" width="176" height="82" rx="6" fill="#fff" stroke="#ead6df"/><text x="56" y="148" font-family="Inter,Noto Sans SC,sans-serif" font-size="7.5" fill="#1f0e17" font-weight="600">人工拍板节点（4）</text><g font-family="Inter,Noto Sans SC,sans-serif" font-size="7.5" fill="#4a3540"><circle cx="62" cy="163" r="3" fill="#ff3d8b"/><text x="70" y="166">01 选候选片段 · 已选 3 段</text><circle cx="62" cy="179" r="3" fill="#ff3d8b"/><text x="70" y="182">02 审核成片与字幕 · 待确认</text><circle cx="62" cy="195" r="3" fill="#d9c2cc"/><text x="70" y="198">03 挑选封面 · 3 竖 + 1 横</text><circle cx="62" cy="208" r="3" fill="#d9c2cc"/><text x="70" y="211">04 排期发布 · 本机运行不上传</text></g><rect x="236" y="79" width="118" height="136" rx="8" fill="url(#ac1)" stroke="#e7bfd0"/><rect x="256" y="88" width="78" height="118" rx="7" fill="#1f0e17"/><rect x="262" y="96" width="66" height="10" rx="2" fill="#ff3d8b"/><text x="295" y="103" text-anchor="middle" font-family="Inter,Noto Sans SC,sans-serif" font-size="6" fill="#fff">1080×1920 竖屏成片</text><rect x="266" y="114" width="58" height="44" rx="4" fill="#2e1824"/><path d="M291 130l10 6-10 6z" fill="#ff8fb8"/><rect x="264" y="166" width="62" height="16" rx="3" fill="#ffffff" opacity=".12"/><text x="295" y="176" text-anchor="middle" font-family="Inter,Noto Sans SC,sans-serif" font-size="6.5" fill="#ffd3e3">金句卡 · 单行字幕</text><rect x="272" y="190" width="46" height="4" rx="2" fill="#ff3d8b"/>`),
  uav:BROWSER(`<g fill="none" stroke-linecap="round"><path d="M150 132C130 100 76 100 76 132S130 164 150 132S172 100 224 132S172 164 150 132" stroke="#f3c2d4" stroke-width="10"/><path d="M150 134C131 103 80 101 79 133S129 162 152 131S175 104 222 130S170 161 150 134" stroke="#1f0e17" stroke-width="1.6" stroke-dasharray="4 3"/></g><g fill="#ff3d8b"><circle cx="76" cy="132" r="5"/><circle cx="150" cy="132" r="5"/><circle cx="224" cy="132" r="5"/></g><g transform="translate(116 104)"><path d="M-9-9L9 9M9-9L-9 9" stroke="#1f0e17" stroke-width="2"/><g fill="#fff" stroke="#1f0e17" stroke-width="1.4"><circle cx="-9" cy="-9" r="4.5"/><circle cx="9" cy="-9" r="4.5"/><circle cx="-9" cy="9" r="4.5"/><circle cx="9" cy="9" r="4.5"/></g><circle r="3.5" fill="#ff3d8b"/></g><g font-family="Inter,Noto Sans SC,sans-serif" font-size="10" fill="#1f0e17"><text x="262" y="78">悬停</text><text x="262" y="114">8 字</text><text x="262" y="150">投送</text><text x="262" y="186">接地</text></g><g fill="#f6e3ea"><rect x="262" y="84" width="88" height="6" rx="3"/><rect x="262" y="120" width="88" height="6" rx="3"/><rect x="262" y="156" width="88" height="6" rx="3"/><rect x="262" y="192" width="88" height="6" rx="3"/></g><g fill="#ff3d8b"><rect x="262" y="84" width="70" height="6" rx="3"/><rect x="262" y="120" width="52" height="6" rx="3"/><rect x="262" y="156" width="78" height="6" rx="3"/></g><rect x="262" y="192" width="40" height="6" rx="3" fill="#1f0e17"/><rect x="60" y="196" width="180" height="1" fill="#e9cfda"/><g fill="#ff3d8b"><rect x="98" y="191" width="2" height="10"/><rect x="168" y="191" width="2" height="10"/></g>`,'#fff'),
  kaka:PHONE(`<g font-family="Inter,Noto Sans SC,sans-serif"><text x="160" y="50" font-size="9" fill="#8c7a84">12 月 11 日</text><text x="160" y="64" font-size="11" fill="#1f0e17" font-weight="700">今天也好好吃饭</text></g><rect x="168" y="76" width="34" height="9" rx="2" fill="#ffd3e3" transform="rotate(-8 185 80)"/><circle cx="182" cy="108" r="24" fill="#ffb3cf" stroke="#fff" stroke-width="5"/><circle cx="176" cy="104" r="7" fill="#fff" opacity=".7"/><circle cx="226" cy="128" r="19" fill="#ff3d8b" stroke="#fff" stroke-width="5"/><rect x="214" y="98" width="28" height="8" rx="2" fill="#ffe3ee" transform="rotate(12 228 102)"/><circle cx="190" cy="168" r="21" fill="#1f0e17" stroke="#fff" stroke-width="5"/><circle cx="196" cy="162" r="6" fill="#ff8fb8"/><circle cx="232" cy="186" r="14" fill="#ffc2d8" stroke="#fff" stroke-width="4"/><g font-family="Inter,Noto Sans SC,sans-serif" font-size="8" fill="#8c7a84"><text x="158" y="146">早餐</text><text x="210" y="160">午餐</text><text x="156" y="208">晚餐</text></g><rect x="160" y="216" width="80" height="12" rx="6" fill="#ff3d8b"/><text x="200" y="225" text-anchor="middle" font-family="Inter,Noto Sans SC,sans-serif" font-size="7.5" fill="#fff">拍一张，贴一页</text>`,'#fff0f5',`<g opacity=".9"><circle cx="70" cy="70" r="34" fill="#ffc2d8"/><circle cx="330" cy="180" r="42" fill="#ffd3e3"/><circle cx="96" cy="190" r="18" fill="#ff8fb8"/><circle cx="316" cy="62" r="14" fill="#1f0e17"/></g>`),
  titaijing:PHONE(`<line x1="200" y1="40" x2="200" y2="222" stroke="#ff3d8b" stroke-width="1" stroke-dasharray="3 3"/><circle cx="198" cy="62" r="12" fill="#ffc2d8"/><path d="M198 76c-14 0-26 4-28 14l-4 46h8l4-34 2 44-4 64h9l7-54 7 54h9l-4-64 2-44 4 34h8l-4-46c-2-10-14-14-28-14z" fill="#ffd3e3"/><g stroke="#1f0e17" stroke-width="1.4" fill="none"><path d="M166 92L230 86"/><path d="M178 152L222 156"/></g><g fill="#ff3d8b"><circle cx="166" cy="92" r="3.5"/><circle cx="230" cy="86" r="3.5"/><circle cx="178" cy="152" r="3.5"/><circle cx="222" cy="156" r="3.5"/></g><g font-family="Inter,Noto Sans SC,sans-serif" font-size="8.5" fill="#1f0e17"><text x="232" y="82">高低肩</text><text x="226" y="162">骨盆</text></g>`,'#fff6f9',`<g font-family="Inter,Noto Sans SC,sans-serif"><rect x="38" y="70" width="88" height="110" rx="10" fill="#fff" stroke="#f1c6d6"/><text x="50" y="92" font-size="10" fill="#1f0e17" font-weight="700">体态报告</text><g fill="#f6e3ea"><rect x="50" y="104" width="64" height="5" rx="2.5"/><rect x="50" y="116" width="52" height="5" rx="2.5"/><rect x="50" y="128" width="60" height="5" rx="2.5"/></g><g fill="#ff3d8b"><rect x="50" y="146" width="40" height="5" rx="2.5"/></g><rect x="50" y="158" width="28" height="5" rx="2.5" fill="#1f0e17"/><rect x="276" y="86" width="88" height="78" rx="10" fill="#fff" stroke="#f1c6d6"/><text x="288" y="106" font-size="10" fill="#1f0e17" font-weight="700">训练重点</text><circle cx="294" cy="126" r="5" fill="#ff8fb8"/><rect x="304" y="123" width="48" height="5" rx="2.5" fill="#f6e3ea"/><circle cx="294" cy="144" r="5" fill="#ffc2d8"/><rect x="304" y="141" width="40" height="5" rx="2.5" fill="#f6e3ea"/></g>`),
@@ -974,7 +970,7 @@ function intro(){if(started)return;started=true;root.classList.remove('anim');if
  const A=(el,kf,o)=>el&&el.animate(kf,Object.assign({fill:'both',easing:E},o));
  A($('.hgrid'),[{opacity:0},{opacity:1}],{duration:900,delay:300,easing:'linear'});
  [nav,$('.bar-in')].forEach(el=>{const a=A(el,[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:900,delay:350});if(a)a.onfinish=()=>a.cancel();});
- ['.lede','.m1','.m2'].forEach((s,i)=>A($(s),[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:1000,delay:500+110*i}));
+ ['.lede'].forEach((s,i)=>A($(s),[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:1000,delay:500+110*i}));
  $$('.hl em').forEach((el,i)=>A(el,[{transform:'translateY(105%)'},{transform:'none'}],{duration:1200,delay:650+120*i}));}
 Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1600))]).then(intro);
 setTimeout(intro,3500);

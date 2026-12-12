@@ -102,7 +102,7 @@ input:focus{border-color:var(--pink)}
 .list{display:grid;gap:8px;font-size:13.5px}
 .item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 .pet-area{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.pet-card{width:220px;padding:20px;border-radius:18px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:transform .25s}
+.pet-card{width:270px;padding:18px 18px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:transform .25s}
 .pet-card:hover{transform:translateY(-3px)}
 .pose-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .pbtn{font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
@@ -183,15 +183,8 @@ input:focus{border-color:var(--pink)}
         </section>
         <aside class="pet-area">
           <div class="pet-card" id="petCard" title="点击切换小窗">
-            <svg viewBox="0 0 120 110" width="120" height="110">
-              <circle cx="60" cy="46" r="24" fill="#ffd3e3"/>
-              <circle cx="52" cy="44" r="2.5" fill="#1f0e17"/><circle cx="68" cy="44" r="2.5" fill="#1f0e17"/>
-              <path d="M56 52q4 3 8 0" stroke="#1f0e17" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-              <path d="M36 92c3-22 45-22 48 0z" fill="#ff8fb8"/>
-              <rect x="40" y="76" width="40" height="22" rx="3" fill="#fff" stroke="#1f0e17" stroke-width="1.5"/>
-              <line x1="60" y1="76" x2="60" y2="98" stroke="#1f0e17" stroke-width="1.2"/>
-            </svg>
-            <div style="font-weight:600;margin-top:4px" id="poseTitle">正在桌角看书</div>
+            <img id="petImg" src="../media/lumi-reading.png" alt="Lumi 桌宠" style="width:210px;height:210px;object-fit:contain;margin:0 auto;display:block">
+            <div style="font-weight:600;margin-top:6px" id="poseTitle">正在桌角看书</div>
             <div style="font-size:12px;color:var(--grey)">透明边缘可穿透点击后方窗口</div>
           </div>
           <div class="pose-btns" id="poses">
@@ -290,7 +283,7 @@ function render(){
   }
 }
 document.getElementById('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render();};
-document.getElementById('poses').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('poseTitle').textContent=`正在${b.dataset.p}`;};
+document.getElementById('poses').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));const p=b.dataset.p;document.getElementById('poseTitle').textContent=`正在${p}`;document.getElementById('petImg').src=(p==='陪小熊看电视'||p==='抱熊')?'../media/lumi-tv.png':'../media/lumi-reading.png';};
 document.getElementById('drinkBtn').onclick=()=>{water++;updStat();};
 document.getElementById('petCard').onclick=()=>{const order=['chat','todo','focus'];tab=order[(order.indexOf(tab)+1)%3];document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===tab));render();};
 render();

@@ -127,9 +127,9 @@ main{position:relative;z-index:1}
 .works{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(64 * var(--u)) calc(40 * var(--ux))}
 .work{position:relative}
 @media (min-width:821px){.work:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:calc(44 * var(--ux));align-items:center}.work:only-child .wmeta{margin-top:0}}
-.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff3f7;border:1px solid var(--line)}
-.thumb svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s cubic-bezier(.16,1,.3,1)}
-.work:hover .thumb svg{transform:scale(1.045)}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff3f7;border:1px solid var(--line);padding:14px;display:flex;align-items:center;justify-content:center}
+.thumb svg,.thumb img{width:100%;height:100%;object-fit:cover;border-radius:6px;border:1px solid rgba(31,14,23,.08);box-shadow:0 12px 30px -18px rgba(31,14,23,.35);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.work:hover .thumb svg,.work:hover .thumb img{transform:scale(1.03)}
 .go{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:16px;opacity:0;transform:scale(.6) rotate(-45deg);transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1)}
 .work:hover .go{opacity:1;transform:none}
 .wmeta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;margin-top:20px}
@@ -665,21 +665,21 @@ const ART={
  litigation:BROWSER(`<g><rect x="52" y="66" width="104" height="132" rx="6" fill="#fff" stroke="#f1c6d6" transform="rotate(-5 104 132)"/><rect x="58" y="60" width="104" height="132" rx="6" fill="#fff" stroke="#e9b9cc"/><rect x="70" y="76" width="56" height="7" rx="3.5" fill="#1f0e17"/><g fill="#f6e3ea"><rect x="70" y="94" width="80" height="5" rx="2.5"/><rect x="70" y="106" width="64" height="5" rx="2.5"/><rect x="70" y="142" width="76" height="5" rx="2.5"/><rect x="70" y="154" width="58" height="5" rx="2.5"/></g><rect x="70" y="118" width="46" height="9" fill="#1f0e17"/><rect x="120" y="118" width="30" height="9" fill="#1f0e17"/><rect x="70" y="168" width="40" height="14" rx="7" fill="#ff3d8b"/><text x="90" y="178" text-anchor="middle" font-family="Inter,Noto Sans SC,sans-serif" font-size="8" fill="#fff">已脱敏</text></g><line x1="214" y1="64" x2="214" y2="206" stroke="#f1c6d6" stroke-width="2"/><g fill="#fff" stroke="#ff3d8b" stroke-width="2"><circle cx="214" cy="72" r="6"/><circle cx="214" cy="112" r="6"/><circle cx="214" cy="198" r="6"/></g><circle cx="214" cy="155" r="7" fill="#ff3d8b"/><g font-family="Inter,Noto Sans SC,sans-serif" font-size="10" fill="#1f0e17"><text x="230" y="76">立案</text><text x="230" y="116">举证</text><text x="230" y="159" fill="#d81b60" font-weight="700">补交证据 · 质证</text><text x="230" y="202">开庭</text></g><g fill="#f6e3ea"><rect x="230" y="84" width="96" height="5" rx="2.5"/><rect x="230" y="124" width="80" height="5" rx="2.5"/><rect x="230" y="167" width="110" height="5" rx="2.5"/></g>`,'#fff')
 };
 const VIBE=[
- {id:'cutflow',t:'剪流 CUTFLOW · 本地视频剪辑工作流',sub:'一条长录像进去，三条能发的竖屏短片出来，你只做四个决定。',cat:'AI 产品 / 内容生产',art:'cutflow',demo:'demos/cutflow.html',gh:'https://github.com/shirleyzhou421-spec/cutflow-sop',body:`一场 90 分钟的直播录像，真正能发的只有几分钟。手动剪一条短片，要在时间轴上来回拖，再转文字、找句子、加字幕、写标题、做封面、排发布时间，一条下来两三个小时，剪完也不想再剪第二条。
+ {id:'cutflow',t:'剪流 CUTFLOW · 本地视频剪辑工作流',sub:'一条长录像进去，三条能发的竖屏短片出来，你只做四个决定。',cat:'AI 产品 / 内容生产',img:'media/vc-cutflow.png',demo:'demos/cutflow.html',gh:'https://github.com/shirleyzhou421-spec/cutflow-sop',body:`一场 90 分钟的直播录像，真正能发的只有几分钟。手动剪一条短片，要在时间轴上来回拖，再转文字、找句子、加字幕、写标题、做封面、排发布时间，一条下来两三个小时，剪完也不想再剪第二条。
 
 我把这件事拆成一条固定流程：转写、复盘、挑候选片段、剪辑、字幕、文案、封面、定时发布、数据复盘，并做成一个本地工作台。每条视频走到哪一步、下一步该谁做，一眼看到；点开卡片才进详情，不放一堆参数。
 
 流程里留了四个必须由人拍板的地方：选哪几段、这条能不能发、封面用哪张、什么时候发。AI 负责跑腿，决定权留给人；这四个点也可以整体交给 AI，但默认关着。整条链路在本机跑，原始录像和转写结果不上传。
 
 我用一条 78 秒的中文口播样片，从「放录像」一路跑到「待审核发布」：1080×1920 / 30fps 成片，带顶部标题栏、6 张金句卡和单行字幕，配 3 个标题候选、3 张竖版封面和 1 张横版封面。仓库里带环境自检和流程自检，全新克隆后可按模板配置跑通。测试片用的是语音波形画面，没有真发到抖音。`},
- {id:'linkmind',t:'知脉 LinkMind · AI 随身速记与双链星盘',sub:'3 秒随身捕星，自动分类提炼并织就双向链接知识图谱。',cat:'AI 产品 / 效率工具',art:'linkmind',demo:'demos/linkmind.html',body:`面向成年学习者的 AI 随身速记与知识库平台。刷公众号、小红书、听播客或通勤突发的灵感，过去大多丢进微信文件传输助手或收藏夹里“存完即死”，而传统双链软件在手机上导入和手动整理门槛太高。
+ {id:'linkmind',t:'知脉 LinkMind · AI 随身速记与双链星盘',sub:'3 秒随身捕星，自动分类提炼并织就双向链接知识图谱。',cat:'AI 产品 / 效率工具',img:'media/vc-linkmind.png',demo:'demos/linkmind.html',body:`面向成年学习者的 AI 随身速记与知识库平台。刷公众号、小红书、听播客或通勤突发的灵感，过去大多丢进微信文件传输助手或收藏夹里“存完即死”，而传统双链软件在手机上导入和手动整理门槛太高。
 
 产品围绕「捕星 → 分类 → 提炼 → 洞察 → 星图与唤醒 → 输出」六步闭环设计：支持免登录 1 步极速落笔、iOS 原生分享剪藏与微信转发秒存；150 字以内的短闪念直通保留原味，长文与音视频自动提炼四段式精华卡并绑定页码/时间戳溯源锚点。
 
 高置信度的星卡会自动编织进昼夜星盘双向链接图谱，并通过 iOS/macOS 小组件与无红点遗忘曲线温和唤醒；需要写作或做方案时，可一键导出树状大纲和带原件出处的正反方观点汇编。
 
 项目已完成 iOS 原生工程（LinkMind）与完整的 7 份配套文档（v3.1 PRD、竞品分析、API 规范、数据库与 RAG 规则、成本与商业化测算、Prompt 工程手册及 AI 黄金评测方案）。`},
- {id:'lumi',t:'Lumi · 安静的 Mac 桌宠',sub:'她会在桌角看书、看电视。点一下，记件事，或者一起专注一会儿。',cat:'AI 工具 / 桌面应用',art:'lumi',demo:'demos/lumi.html',gh:'https://github.com/shirleyzhou421-spec/Lumi',body:`一款克制、安静的 macOS（Apple Silicon，macOS 14+）原生桌面宠物，使用 SwiftUI + AppKit 开发。默认在桌角看书、看电视、抱熊或睡觉，透明边缘允许直接点击后方窗口，不打扰正常工作。
+ {id:'lumi',t:'Lumi · 安静的 Mac 桌宠',sub:'她会在桌角看书、看电视。点一下，记件事，或者一起专注一会儿。',cat:'AI 工具 / 桌面应用',img:'media/vc-lumi.png',demo:'demos/lumi.html',gh:'https://github.com/shirleyzhou421-spec/Lumi',body:`一款克制、安静的 macOS（Apple Silicon，macOS 14+）原生桌面宠物，使用 SwiftUI + AppKit 开发。默认在桌角看书、看电视、抱熊或睡觉，透明边缘允许直接点击后方窗口，不打扰正常工作。
 
 单击人物或按 ⌥ 空格即可呼出小窗，支持聊天、待办、日程、专注四种模式：输入「整理照片」或「明天下午三点开会」可快速生成草稿并核对时间与重复频率；专注计时默认暂停喝水与待办提醒，仅保留日程通知，电脑休眠时自动暂停。
 
@@ -859,7 +859,7 @@ const POST_CAT='AI 深度观察';
 const wcat=w=>w.cat.split('/').pop().trim();
 let vf='全部';const vtags=['全部',...new Set(VIBE.map(wcat))];const wflt=$('#wflt');
 function drawWorks(){wflt.innerHTML=vtags.map(t=>`<button class="fb" type="button" aria-pressed="${t===vf}">${esc(t)}</button>`).join('');
- $('#works').innerHTML=VIBE.map((w,i)=>({w,i})).filter(({w})=>vf==='全部'||wcat(w)===vf).map(({w,i})=>`<article class="work"><button class="thumb" type="button" data-w="${i}" aria-label="查看「${esc(w.t)}」详情">${ART[w.art]||''}<span class="go" aria-hidden="true">→</span></button><div class="wmeta"><h3 class="wt"><button type="button" data-w="${i}">${esc(w.t)}</button></h3><span class="wy">${esc(w.cat)}</span><p class="wd">${esc(w.sub)}</p><div class="tags"><button class="wl pri" type="button" data-w="${i}">查看详情</button>${w.demo?`<a class="wl" href="${esc(w.demo)}" target="_blank" rel="noopener">${DEMO_LABEL} ↗</a>`:''}${w.gh?`<a class="wl" href="${esc(w.gh)}" target="_blank" rel="noopener">GitHub ↗</a>`:''}</div></div></article>`).join('');}
+ $('#works').innerHTML=VIBE.map((w,i)=>({w,i})).filter(({w})=>vf==='全部'||wcat(w)===vf).map(({w,i})=>`<article class="work"><button class="thumb" type="button" data-w="${i}" aria-label="查看「${esc(w.t)}」详情">${w.img?`<img src="${esc(w.img)}" alt="${esc(w.t)}" loading="lazy">`:(ART[w.art]||'')}<span class="go" aria-hidden="true">→</span></button><div class="wmeta"><h3 class="wt"><button type="button" data-w="${i}">${esc(w.t)}</button></h3><span class="wy">${esc(w.cat)}</span><p class="wd">${esc(w.sub)}</p><div class="tags"><button class="wl pri" type="button" data-w="${i}">查看详情</button>${w.demo?`<a class="wl" href="${esc(w.demo)}" target="_blank" rel="noopener">${DEMO_LABEL} ↗</a>`:''}${w.gh?`<a class="wl" href="${esc(w.gh)}" target="_blank" rel="noopener">GitHub ↗</a>`:''}</div></div></article>`).join('');}
 drawWorks();
 wflt.addEventListener('click',e=>{const b=e.target.closest('.fb');if(!b)return;vf=b.textContent;drawWorks();});
 $('#works').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)openWork(+b.dataset.w);});

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剪流 CUTFLOW · 交互流程演示</title>
+<style>
+:root{--ink:#1f0e17;--grey:#8c7a84;--line:rgba(31,14,23,.12);--pink:#ff3d8b;--blush:#fff0f5;--sans:"Inter","Noto Sans SC","PingFang SC",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.back{font-family:var(--mono);font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:99px;transition:border-color .2s}
+.back:hover{border-color:var(--ink)}
+.badge{font-family:var(--mono);font-size:12px;color:#d81b60;background:var(--blush);padding:5px 12px;border-radius:99px}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 24px 64px}
+h1{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--grey);margin-top:8px;font-size:15px}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.step{font-family:var(--mono);font-size:12.5px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:all .2s}
+.step:hover{border-color:var(--ink)}
+.step.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.step.gate{border-color:rgba(255,61,139,.45);color:#c2185b}
+.step.gate.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.grid{display:grid;grid-template-columns:1.2fr .85fr;gap:28px;align-items:start}
+.card{border:1px solid var(--line);padding:24px;background:#fff}
+.card h2{font-size:17px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.mono{font-family:var(--mono);font-size:12px;color:var(--grey);font-weight:400}
+.seg{display:grid;gap:10px}
+.seg-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
+.seg-item.on{border-color:var(--pink);background:var(--blush)}
+.seg-item b{font-size:14px;font-weight:600;display:block}
+.seg-item small{font-family:var(--mono);font-size:12px;color:var(--grey)}
+.chk{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;flex:none}
+.seg-item.on .chk{background:var(--pink);border-color:var(--pink);color:#fff}
+.gates{display:grid;gap:12px;margin-top:20px}
+.gbox{padding:14px 16px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gbox strong{font-size:14px;display:block}
+.gbox span{font-size:12.5px;color:var(--grey)}
+.btn{font-family:var(--mono);font-size:12.5px;padding:7px 14px;border-radius:99px;border:1px solid var(--ink);background:#fff;cursor:pointer;white-space:nowrap}
+.btn.ok{background:var(--pink);border-color:var(--pink);color:#fff}
+.preview{display:flex;flex-direction:column;align-items:center;gap:16px}
+.phone{width:270px;aspect-ratio:9/16;background:var(--ink);border-radius:18px;padding:18px 16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 24px 48px -28px rgba(31,14,23,.5)}
+.p-top{background:var(--pink);color:#fff;font-size:12px;font-weight:600;padding:8px 10px;border-radius:6px;text-align:center}
+.p-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.wave{display:flex;align-items:center;gap:4px;height:44px}
+.wave i{width:4px;border-radius:2px;background:#ff8fb8;animation:w 1.2s ease-in-out infinite alternate}
+.wave i:nth-child(2n){animation-delay:.25s;background:#fff}
+.wave i:nth-child(3n){animation-delay:.5s;background:var(--pink)}
+@keyframes w{0%{height:10px}100%{height:40px}}
+.quote{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:10px 12px;border-radius:8px;font-size:12.5px;color:#ffd3e3;text-align:center}
+.cap{font-size:13px;text-align:center;padding:8px 10px;background:rgba(0,0,0,.35);border-radius:6px;border-bottom:2px solid var(--pink)}
+.titles{width:100%;display:grid;gap:8px}
+.topt{text-align:left;padding:10px 12px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer}
+.topt.on{border-color:var(--pink);background:var(--blush);font-weight:600}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../index.html#vibecoding">← 返回 Meira 个人站</a>
+  <span class="badge">CUTFLOW · 本地交互工作台演示</span>
+</header>
+<main class="wrap">
+  <h1>剪流 CUTFLOW · 本地视频剪辑工作流</h1>
+  <p class="sub">一条 90 分钟长录像进去，三条 1080×1920 竖屏短片出来，全程本地运行，你只做四个关键决定。</p>
+
+  <div class="pipe" id="pipe"></div>
+
+  <div class="grid">
+    <section class="card">
+      <h2><span id="stageTitle">03 · 挑候选片段（拍板点 #1）</span><span class="mono" id="stageHint">点击切换候选片段</span></h2>
+      <div class="seg" id="segs"></div>
+
+      <div class="gates">
+        <div class="gbox">
+          <div><strong>拍板点 #2 · 成片与单行字幕审核</strong><span id="revTxt">等待人工确认成片</span></div>
+          <button class="btn" id="revBtn" type="button">通过审核</button>
+        </div>
+        <div class="gbox">
+          <div><strong>拍板点 #3 · 封面版式切换</strong><span id="covTxt">当前：竖版封面 1080×1920</span></div>
+          <button class="btn" id="covBtn" type="button">切到横版封面</button>
+        </div>
+        <div class="gbox">
+          <div><strong>拍板点 #4 · 定时发布状态</strong><span id="pubTxt">仅本地生成，未推送到外部平台</span></div>
+          <button class="btn" id="pubBtn" type="button">设为待发布</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card preview">
+      <h2 style="width:100%"><span>竖屏成片预览</span><span class="mono">1080×1920 · 30fps</span></h2>
+      <div class="phone">
+        <div class="p-top" id="pTop">90 分钟直播里最值得剪的 3 句话</div>
+        <div class="p-mid">
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="quote" id="pQuote">金句卡 1/6：好产品不是功能多，而是边界清楚。</div>
+        </div>
+        <div class="cap" id="pCap">“真正能发出去的短片，只需要留四个拍板点。”</div>
+      </div>
+      <div class="titles" id="titles"></div>
+    </aside>
+  </div>
+</main>
+<script>
+const STAGES=[
+  {n:'01 转写',t:'01 · 本地语音转写',h:'Whisper 本地转写，原始录像不上传'},
+  {n:'02 复盘',t:'02 · 结构化复盘',h:'按话题切分 90 分钟时间轴'},
+  {n:'03 候选片段 ★',t:'03 · 挑候选片段（拍板点 #1）',h:'默认 3 条 78 秒样片，可勾选保留',gate:1},
+  {n:'04 剪辑',t:'04 · 自动粗剪与气口裁剪',h:'静音段自动压缩，保留自然停顿'},
+  {n:'05 字幕',t:'05 · 单行字幕与 6 张金句卡',h:'每屏不超过 16 字，重点句高亮'},
+  {n:'06 文案',t:'06 · 生成 3 个标题候选',h:'右侧可点选切换顶部标题栏'},
+  {n:'07 封面 ★',t:'07 · 挑选竖/横版封面（拍板点 #3）',h:'3 张竖版封面 + 1 张横版封面',gate:1},
+  {n:'08 定时发布 ★',t:'08 · 待审核发布（拍板点 #4）',h:'人工确认后才进入发布队列',gate:1},
+  {n:'09 数据复盘',t:'09 · 完播与互动复盘',h:'回流指导下一条选题'}
+];
+const SEGS=[
+  {name:'片段 A · 为什么 AI 产品要先划边界',time:'00:14:20 – 00:15:38 · 78s',q:'金句卡 1/6：好产品不是功能多，而是边界清楚。',c:'“真正能发出去的短片，只需要留四个拍板点。”',on:true},
+  {name:'片段 B · 本地跑通工作流的三个原则',time:'00:38:05 – 00:39:23 · 78s',q:'金句卡 3/6：原始录像不上传，决定权留给人。',c:'“AI 负责跑腿，最终拍板必须由人来做。”',on:true},
+  {name:'片段 C · 从 90 分钟里筛出 3 条成片',time:'01:02:11 – 01:03:29 · 78s',q:'金句卡 6/6：每条视频走到哪一步，一眼看到。',c:'“不要把工作台做成满屏参数表。”',on:false}
+];
+const TITLES=['90 分钟直播里最值得剪的 3 句话','做 AI 工作流，为什么我只留 4 个拍板点？','本地视频自动粗剪：一条长录像变三条短片'];
+let curStage=2,curTitle=0,rev=false,cov='v',pub=false;
+const pipe=document.getElementById('pipe'),segsEl=document.getElementById('segs'),titlesEl=document.getElementById('titles');
+function renderPipe(){
+  pipe.innerHTML=STAGES.map((s,i)=>`<button class="step${s.gate?' gate':''}${i===curStage?' on':''}" data-i="${i}">${s.n}</button>`).join('');
+  document.getElementById('stageTitle').textContent=STAGES[curStage].t;
+  document.getElementById('stageHint').textContent=STAGES[curStage].h;
+}
+function renderSegs(){
+  segsEl.innerHTML=SEGS.map((s,i)=>`<div class="seg-item${s.on?' on':''}" data-s="${i}"><div><b>${s.name}</b><small>${s.time}</small></div><span class="chk">${s.on?'✓':''}</span></div>`).join('');
+}
+function renderTitles(){
+  titlesEl.innerHTML=TITLES.map((t,i)=>`<button class="topt${i===curTitle?' on':''}" data-t="${i}">标题候选 ${i+1}：${t}</button>`).join('');
+  document.getElementById('pTop').textContent=TITLES[curTitle];
+}
+pipe.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;curStage=+b.dataset.i;renderPipe();};
+segsEl.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;SEGS[i].on=!SEGS[i].on;document.getElementById('pQuote').textContent=SEGS[i].q;document.getElementById('pCap').textContent=SEGS[i].c;renderSegs();};
+titlesEl.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;curTitle=+b.dataset.t;renderTitles();};
+document.getElementById('revBtn').onclick=function(){rev=!rev;this.classList.toggle('ok',rev);this.textContent=rev?'已通过 ✓':'通过审核';document.getElementById('revTxt').textContent=rev?'成片与字幕已确认，可进入发布':'等待人工确认成片';};
+document.getElementById('covBtn').onclick=function(){cov=cov==='v'?'h':'v';this.textContent=cov==='v'?'切到横版封面':'切回竖版封面';document.getElementById('covTxt').textContent=cov==='v'?'当前：竖版封面 1080×1920':'当前：横版封面 1920×1080';};
+document.getElementById('pubBtn').onclick=function(){pub=!pub;this.classList.toggle('ok',pub);this.textContent=pub?'待发布队列 ✓':'设为待发布';document.getElementById('pubTxt').textContent=pub?'已加入本机待发布队列（演示模式未外发）':'仅本地生成，未推送到外部平台';};
+renderPipe();renderSegs();renderTitles();
+</script>
+</body>
+</html>

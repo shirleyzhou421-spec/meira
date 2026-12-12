@@ -3,26 +3,1414 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meira · 史丽梅 — 网站更新中</title>
-<meta name="description" content="史丽梅（Meira）的个人网站正在更新，新版即将上线。">
-<meta name="robots" content="noindex">
+<title>Meira · 史丽梅 — AI 产品经理</title>
+<meta name="claude:search" content="Personal site of Meira (史丽梅), an AI product manager. A pink glass 3D script wordmark floats over a white, pointer-reactive light field and dissolves into dots on scroll, followed by beliefs and capabilities, a vibe coding portfolio, a skills map with working principles, five AI product case studies with live demos, a prompt library with seven photo style-transfer image prompts shown as before/after pairs plus searchable text prompts with copy buttons, a scroll-driven bookshelf of 20 AI essays with a reader, and an about page with work history. Similar to a designer portfolio or personal homepage.">
+<meta name="description" content="我是史丽梅（Meira），AI 产品经理。从界面设计走到智能体落地，专注一件事：把 AI 能力转化为可衡量的业务结果。">
+<script>(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){d.classList.remove('anim')},3500)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Ms+Madi&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
+/* VOICE: playful-precise studio portfolio — white paper, pink glass light
+   IDEA: a neon sign / glass object sitting on a lightbox drafting grid
+   PICTURE: live WebGL pink glass "Meira" over a shattered blush light field
+   COLOUR and TYPE: white #fff, ink #1f0e17, hot pink #ff3d8b; Archivo (wide), Inter, JetBrains Mono, Ms Madi
+   LAYOUT: 1440×900 frame, four hairline columns, fixed nav + footer bar */
+:root{color-scheme:light;--navh:max(40px,calc(48 * var(--u)));--ux:calc(100vw / 1440);--u:min(calc(100vw / 1440),calc(100vh / 900));--ink:#1f0e17;--page:#ffffff;--grey:#8c7a84;--line:rgba(31,14,23,.13);--pink:#ff3d8b;--rose:#ff8fb8;--blush:#fff0f5;
+--sans:"Inter","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--wide:"Archivo Wide","Archivo","Noto Sans SC",system-ui,sans-serif;--mono:"JetBrains Mono","Noto Sans SC",ui-monospace,monospace}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{display:grid;place-items:center;padding:32px;background:#fff;color:#1f0e17;font-family:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;background-image:radial-gradient(60% 50% at 50% 42%,#ffe3ee 0%,#fff5f9 55%,#fff 100%)}
-main{text-align:center;max-width:32rem}
-.wm{font-size:.8125rem;font-weight:800;letter-spacing:.14em}
-h1{margin-top:1.75rem;font-size:clamp(2rem,7vw,3.25rem);font-weight:600;letter-spacing:-.01em;line-height:1.15}
-p{margin-top:1rem;font-size:1rem;line-height:1.7;color:#8c7a84}
-i{display:block;width:44px;height:3px;margin:2rem auto 0;border-radius:2px;background:#ff3d8b}
+html{background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:transparent;font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+::selection{background:#ffc9dc;color:var(--ink)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* stacking */
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 1s ease;display:block}
+#gl.on{opacity:1}
+main{position:relative;z-index:1}
+.screen{position:relative;height:100vh;height:100svh}
+.frame{position:absolute;inset:0}
+.frame>*{position:absolute}
+.mono{font-family:var(--mono);font-size:calc(16.7 * var(--u));line-height:calc(25 * var(--u));white-space:pre;font-weight:400}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;height:var(--navh);padding:0 calc(62 * var(--ux)) 0 calc(63 * var(--ux));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line);opacity:0;transition:opacity .45s}
+.nav.solid::before{opacity:1}
+.nav>*{pointer-events:auto}
+.wm{font-family:var(--wide);font-weight:800;font-stretch:100%;font-size:max(12px,calc(16 * var(--u)));letter-spacing:-.01em}
+.links{display:flex;gap:calc(50 * var(--ux));font-family:var(--mono);font-size:max(11px,calc(16.7 * var(--u)))}
+.ul{position:relative}
+.ul::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ul:hover::after,.ul[aria-current="true"]::after{transform:scaleX(1);transform-origin:left}
+.mb{display:none;font-family:var(--mono);font-size:13px;min-height:44px;padding:0 4px}
+
+/* footer bar */
+.bar{position:fixed;bottom:calc(28 * var(--u));left:0;right:0;z-index:20;height:calc(58 * var(--u));padding:0 calc(62 * var(--ux)) 0 calc(63 * var(--ux));pointer-events:none;transition:opacity .5s}
+.bar.hide{opacity:0}
+.bar-in{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-family:var(--mono);font-size:max(11px,calc(16.7 * var(--u)))}
+.clock{white-space:pre;font-variant-numeric:tabular-nums}
+.xy{font-variant-numeric:tabular-nums;white-space:pre}
+.globe{justify-self:end;width:calc(47 * var(--u));min-width:28px;height:auto;stroke:var(--ink);stroke-width:1.4;fill:none;overflow:visible}
+.globe .mer{transform-box:view-box;transform-origin:24px 14px;animation:mer 6s linear infinite}
+@keyframes mer{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+
+/* grids */
+.gridl{inset:0;pointer-events:none}
+.vl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.hz{position:absolute;left:0;right:0;height:1px;background:var(--line)}
+.x{position:absolute;width:calc(13 * var(--u));height:calc(13 * var(--u));min-width:9px;min-height:9px;transform:translate(-50%,-50%);opacity:.6}
+.x::before,.x::after{content:"";position:absolute;background:var(--ink)}
+.x::before{left:50%;top:0;bottom:0;width:1px;margin-left:-.5px}
+.x::after{top:50%;left:0;right:0;height:1px;margin-top:-.5px}
+
+/* hero */
+.lede{left:calc(63 * var(--ux));top:calc(68 * var(--u));font-size:calc(30 * var(--u));line-height:calc(37 * var(--u));letter-spacing:-.02em;font-weight:400}
+.m1{left:calc(505 * var(--ux));top:calc(70 * var(--u))}
+.m2{left:calc(957 * var(--ux));top:calc(70 * var(--u))}
+.hl{left:calc(60 * var(--ux));bottom:calc(126 * var(--u));font-family:var(--wide);font-weight:800;font-stretch:112%;font-size:calc(77 * var(--u));line-height:calc(78 * var(--u));letter-spacing:-.012em;text-transform:uppercase}
+.hl>span{display:block;overflow:hidden;padding-bottom:calc(4 * var(--u));margin-bottom:calc(-4 * var(--u))}
+.hl em{display:block;font-style:normal}
+.spacer{display:none}
+.anim .ent{opacity:0}
+.anim .hl em{transform:translateY(105%)}
+.no-gl .hero{background:radial-gradient(60% 55% at 50% 45%,#ffc6dc 0%,#ffe6ef 45%,#fff 80%)}
+.no-gl #gl{display:none}
+
+/* content sections */
+.sec{position:relative;padding:calc(150 * var(--u)) calc(62 * var(--ux)) calc(120 * var(--u)) calc(63 * var(--ux))}
+.cols{position:absolute;inset:0;pointer-events:none}
+.cols .vl{background:rgba(31,14,23,.06)}
+.cols .x{opacity:.45}
+.sh{position:relative;display:grid;grid-template-columns:calc(894 * var(--ux)) minmax(0,1fr);align-items:end;margin-bottom:calc(64 * var(--u))}
+.h2{font-family:var(--wide);font-weight:800;font-stretch:112%;font-size:max(40px,calc(96 * var(--u)));line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
+.sd{font-family:var(--mono);font-size:max(12.5px,calc(15 * var(--u)));line-height:1.7;max-width:calc(431 * var(--ux));padding-bottom:6px}
+.sub{position:relative;display:grid;grid-template-columns:calc(442 * var(--ux)) minmax(0,1fr);align-items:end;margin:calc(96 * var(--u)) 0 calc(28 * var(--u))}
+.sub h3{font-size:max(20px,calc(26 * var(--u)));font-weight:500;letter-spacing:-.01em}
+.sub p{color:var(--grey);font-size:max(14.5px,calc(16 * var(--u)));line-height:1.7}
+.lnote{position:relative;margin-top:18px;font-family:var(--mono);font-size:12.5px;color:var(--grey)}
+.tag{font-family:var(--mono);font-size:12px;padding:5px 11px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.75);white-space:nowrap}
+.st-b{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.st-b.live{background:var(--pink);border-color:var(--pink);color:#fff}
+.st-b.wip{background:var(--blush);border-color:transparent;color:#c2185b}
+.flt{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:calc(32 * var(--u))}
+.fb{font-family:var(--mono);font-size:13px;padding:0 18px;min-height:44px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.8);transition:background .25s,color .25s,border-color .25s}
+.fb:hover{border-color:var(--ink)}
+.fb[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cp,.cbtn{font-family:var(--mono);font-size:13px;padding:0 18px;min-height:44px;border:1px solid var(--ink);border-radius:99px;background:#fff;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.cp:hover,.cbtn:hover{background:var(--ink);color:#fff}
+.cp.ok,.cbtn.ok{background:var(--pink);border-color:var(--pink);color:#fff}
+
+/* home: beliefs + capabilities */
+.quotes{position:relative;padding-left:calc(442 * var(--ux));margin-bottom:calc(96 * var(--u))}
+.qlab{position:absolute;left:0;top:.9em;font-family:var(--mono);font-size:13px;color:var(--grey)}
+.q{font-size:max(22px,calc(42 * var(--u)));line-height:1.45;letter-spacing:-.01em;max-width:calc(900 * var(--ux));text-wrap:balance}
+.q+.q{margin-top:calc(26 * var(--u))}
+.q mark{background:linear-gradient(transparent 68%,#ffd3e3 68%);color:var(--pink);font-weight:600;padding:0 .06em}
+.feats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(24 * var(--ux))}
+.feat{border:1px solid var(--line);background:rgba(255,255,255,.84);padding:28px 26px 30px;transition:border-color .3s,transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+.feat:hover{border-color:var(--rose);transform:translateY(-4px);box-shadow:0 22px 44px -30px rgba(255,61,139,.55)}
+.feat h3{font-size:max(21px,calc(30 * var(--u)));font-weight:500;letter-spacing:-.02em}
+.feat small{display:block;font-family:var(--mono);font-size:12.5px;color:#d81b60;margin:8px 0 16px}
+.feat p{color:var(--grey);font-size:max(14.5px,calc(16 * var(--u)));line-height:1.75}
+
+/* vibecoding */
+.steps{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 calc(24 * var(--ux));margin-bottom:calc(72 * var(--u))}
+.step{border-top:1px solid var(--ink);padding-top:calc(20 * var(--u))}
+.step em{display:block;font-family:var(--mono);font-style:normal;font-size:13px;color:#d81b60;margin-bottom:10px}
+.step b{display:block;font-weight:500;font-size:max(18px,calc(24 * var(--u)));margin-bottom:8px}
+.step p{color:var(--grey);font-size:max(14.5px,calc(16 * var(--u)));line-height:1.7}
+.works{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(64 * var(--u)) calc(40 * var(--ux))}
+.work{position:relative}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff3f7;border:1px solid var(--line)}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.work:hover .thumb svg{transform:scale(1.045)}
+.go{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:16px;opacity:0;transform:scale(.6) rotate(-45deg);transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1)}
+.work:hover .go{opacity:1;transform:none}
+.wmeta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;margin-top:20px}
+.wt{font-size:max(21px,calc(30 * var(--u)));letter-spacing:-.02em;font-weight:500}
+.wt a{background:linear-gradient(var(--rose),var(--rose)) no-repeat left bottom/0 2px;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}
+.wt a:hover{background-size:100% 2px}
+.wy{font-family:var(--mono);font-size:12.5px;color:#d81b60;align-self:center;white-space:nowrap}
+.wd{grid-column:1/-1;color:var(--grey);font-size:max(15px,calc(17 * var(--u)));line-height:1.7;max-width:36em}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.thumb{display:block;width:100%;padding:0;cursor:pointer;text-align:left}
+.wt button{font:inherit;letter-spacing:inherit;text-align:left;background:linear-gradient(var(--rose),var(--rose)) no-repeat left bottom/0 2px;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}
+.wt button:hover{background-size:100% 2px}
+.wl{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.85);white-space:nowrap;transition:border-color .25s,background .25s,color .25s}
+.wl:hover{border-color:var(--ink)}
+.wl.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.wl.pri:hover{background:var(--pink);border-color:var(--pink)}
+.rd-l{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 30px}
+.rl{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-family:var(--mono);font-size:13px;border:1px solid var(--ink);border-radius:99px;transition:background .25s,color .25s,border-color .25s}
+.rl:hover{background:var(--ink);color:#fff}
+.rl.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+.rl.pri:hover{background:var(--ink);border-color:var(--ink)}
+.next{display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;border:1px dashed rgba(31,14,23,.25);aspect-ratio:16/10;color:var(--grey);font-size:15px}
+.next b{font-family:var(--wide);font-weight:800;font-stretch:112%;font-size:30px;color:var(--ink)}
+
+/* skills */
+.skl{position:relative;border-top:1px solid var(--line)}
+.sk{position:relative;display:grid;grid-template-columns:calc(442 * var(--ux)) calc(452 * var(--ux)) minmax(0,1fr);align-items:baseline;padding:calc(30 * var(--u)) 0;border-bottom:1px solid var(--line);isolation:isolate}
+.sk::before{content:"";position:absolute;top:0;bottom:0;left:calc(-63 * var(--ux));right:calc(-62 * var(--ux));background:var(--blush);transform:scaleX(0);transform-origin:right;transition:transform .7s cubic-bezier(.16,1,.3,1);z-index:-1}
+.sk:hover::before{transform:scaleX(1);transform-origin:left}
+.skn{font-size:max(22px,calc(40 * var(--u)));font-weight:400;letter-spacing:-.025em;line-height:1.1;transition:color .3s,transform .7s cubic-bezier(.16,1,.3,1)}
+.skn small{display:block;font-family:var(--mono);font-size:12.5px;color:var(--grey);letter-spacing:0;margin-top:10px}
+.sk:hover .skn{color:var(--pink);transform:translateX(calc(14 * var(--u)))}
+.skd{color:var(--grey);font-size:max(15px,calc(17 * var(--u)));line-height:1.7;padding-right:calc(40 * var(--ux))}
+.skt{display:flex;flex-wrap:wrap;gap:8px}
+.prs{position:relative;border-top:1px solid var(--line)}
+.pr{position:relative;display:grid;grid-template-columns:calc(442 * var(--ux)) minmax(0,1fr);align-items:baseline;padding:calc(30 * var(--u)) 0;border-bottom:1px solid var(--line)}
+.pr .ad{font-family:var(--mono);font-size:13px;color:var(--grey)}
+.pr h4{font-size:max(20px,calc(30 * var(--u)));font-weight:500;letter-spacing:-.015em;transition:color .3s,transform .7s cubic-bezier(.16,1,.3,1)}
+.pr p{color:var(--grey);font-size:max(15px,calc(17 * var(--u)));line-height:1.75;margin-top:8px;max-width:42em}
+.pr:hover h4{color:var(--pink);transform:translateX(calc(12 * var(--u)))}
+.lib{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(24 * var(--ux))}
+.skc{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.84);padding:24px 24px 26px}
+.skc code{font-family:var(--mono);font-size:12.5px;color:#d81b60}
+.skc h4{font-size:max(19px,calc(24 * var(--u)));font-weight:500}
+.skc p{color:var(--grey);font-size:15px;line-height:1.7}
+.skc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:13.5px;line-height:1.6}
+.skc dt{font-family:var(--mono);color:var(--grey)}
+.skc .st-b{align-self:flex-start;margin-top:auto}
+
+/* prompt */
+.pstr{position:relative;display:grid;grid-template-columns:calc(442 * var(--ux)) minmax(0,1fr);margin-bottom:calc(72 * var(--u))}
+.pstr h3{font-size:max(20px,calc(26 * var(--u)));font-weight:500;letter-spacing:-.01em}
+.pstr .lead{color:var(--grey);font-size:15px;line-height:1.7;margin-top:8px;max-width:15em}
+.pparts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 calc(24 * var(--ux))}
+.pparts li{border-top:1px solid var(--line);padding:16px 0 20px}
+.pparts b{display:block;font-weight:500;font-size:18px;margin-bottom:4px}
+.pparts span{color:var(--grey);font-size:15px;line-height:1.65}
+.ab{margin-top:10px;font-size:15px;line-height:1.75;background:var(--blush);padding:16px 18px;color:#4a2a3a}
+.ab b{color:#c2185b;font-weight:600}
+.ptools{position:relative;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+#pq{font:16px var(--sans);min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:99px;width:min(380px,100%);background:#fff;color:var(--ink)}
+#pq:focus{outline:2px solid var(--pink);outline-offset:2px}
+.pcount{font-family:var(--mono);font-size:13px;color:var(--grey)}
+.pg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(24 * var(--u)) calc(24 * var(--ux));align-items:start}
+.pc{display:flex;flex-direction:column;border:1px solid var(--line);background:rgba(255,255,255,.86);padding:22px;transition:border-color .3s,box-shadow .5s}
+.pc:hover{border-color:var(--rose);box-shadow:0 22px 44px -30px rgba(255,61,139,.55)}
+.pk{font-family:var(--mono);font-size:12px;color:#d81b60;margin-bottom:10px}
+.pt{font-size:max(18px,calc(22 * var(--u)));font-weight:500;letter-spacing:-.01em;margin-bottom:8px}
+.pdsc{color:var(--grey);font-size:15px;line-height:1.7}
+.pd{margin-top:12px;border-top:1px solid var(--line)}
+.pd summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:13px;min-height:44px;display:flex;align-items:center}
+.pd summary::-webkit-details-marker{display:none}
+.pd summary::before{content:"+";color:var(--pink);width:1.3em;font-size:17px}
+.pd[open] summary::before{content:"−"}
+.pp{font-family:var(--mono);font-size:12.5px;line-height:1.75;background:var(--blush);padding:14px 16px;white-space:pre-wrap;color:#4a2a3a;overflow-wrap:anywhere;max-height:420px;overflow:auto}
+.pfoot{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.pfoot small{font-family:var(--mono);font-size:11.5px;color:var(--grey)}
+.empty{grid-column:1/-1;padding:44px;text-align:center;color:var(--grey);border:1px dashed var(--line)}
+
+/* prompt tabs + style transfer */
+.ptabs{position:relative;display:flex;flex-wrap:wrap;gap:0 calc(52 * var(--ux));border-bottom:1px solid var(--line);margin-bottom:calc(26 * var(--u))}
+.ptab{position:relative;padding:0 0 calc(16 * var(--u));min-height:44px;font-size:max(24px,calc(40 * var(--u)));letter-spacing:-.02em;color:#b3a3ab;transition:color .3s}
+.ptab sup{font-family:var(--mono);font-size:13px;margin-left:6px;vertical-align:super;letter-spacing:0}
+.ptab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.ptab[aria-selected="true"]{color:var(--ink)}
+.ptab[aria-selected="true"]::after{transform:scaleX(1)}
+.ptab:hover{color:var(--ink)}
+.tdesc{position:relative;font-family:var(--mono);font-size:13.5px;line-height:1.7;color:var(--grey);margin-bottom:calc(30 * var(--u))}
+.svgrid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(52 * var(--u)) calc(24 * var(--ux))}
+.svf{position:relative;display:grid;grid-template-rows:1fr 1fr;aspect-ratio:3/4;width:100%;padding:0;overflow:hidden;border:1px solid var(--line);background:#fff3f7;cursor:pointer;transition:border-color .3s,box-shadow .5s}
+.svf:hover{border-color:var(--rose);box-shadow:0 24px 50px -30px rgba(255,61,139,.55)}
+.svh,.svfull{position:relative;overflow:hidden}
+.svh+.svh{border-top:2px solid #fff}
+.svfull{grid-row:1/3}
+.svh img,.svfull img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.svf:hover img{transform:scale(1.035)}
+.svl{position:absolute;left:10px;top:10px;z-index:2;font-family:var(--mono);font-size:11px;line-height:1;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.9);color:var(--ink)}
+.svl.pk{background:var(--pink);color:#fff}
+.svb{padding-top:18px}
+.svb h3{font-size:max(19px,calc(24 * var(--u)));font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.svb h3 span{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--grey);letter-spacing:0;margin-left:8px;white-space:nowrap}
+.svkw{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.svact{display:flex;flex-wrap:wrap;gap:10px}
+.rd-fig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}
+.rd-fig div{position:relative;aspect-ratio:3/2;overflow:hidden;border:1px solid var(--line)}
+.rd-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.rd-fig.full{grid-template-columns:minmax(0,1fr)}
+.rd-fig.full div{aspect-ratio:3/4;width:min(100%,440px);margin:0 auto}
+.rd-pre{font-family:var(--mono);font-size:13.5px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--blush);padding:20px 22px;color:#3a2230}
+
+/* thoughts: bookshelf archive */
+.jwrap{position:relative}
+.stage{position:relative;display:flex;flex-direction:column;gap:calc(14 * var(--u))}
+.js-sticky .stage{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));justify-content:center;padding:calc(10 * var(--u)) 0 calc(18 * var(--u))}
+.arch{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:10px}
+.arch b{font-weight:400;font-variant-numeric:tabular-nums}
+.shelf{position:relative;height:clamp(300px,calc(410 * var(--u)),450px);perspective:1500px;overflow:hidden;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.shelf:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.floor{position:absolute;left:16%;right:16%;bottom:8px;height:26px;background:radial-gradient(closest-side,rgba(120,20,60,.16),transparent);pointer-events:none}
+.bk{position:absolute;left:50%;bottom:26px;transform-origin:50% 100%;background:var(--p);color:var(--k);border-radius:2px 4px 4px 2px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px rgba(31,14,23,.1),inset 3px 0 0 rgba(255,255,255,.35),0 16px 26px -16px rgba(60,10,30,.45);transition:transform .8s cubic-bezier(.16,1,.3,1),width .8s cubic-bezier(.16,1,.3,1),height .8s cubic-bezier(.16,1,.3,1),opacity .5s}
+.bk .sp,.bk .cv{position:absolute;inset:0;transition:opacity .45s}
+.bk .cv{opacity:0}
+.bk.on .cv{opacity:1}
+.bk.on .sp{opacity:0}
+.bk:not(.on):hover{transform-origin:50% 100%;filter:brightness(1.05)}
+.sp{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 0 10px}
+.sp i{font-family:var(--mono);font-style:normal;font-size:10px;opacity:.8}
+.sp b{flex:1;display:flex;align-items:center;writing-mode:vertical-rl;font-family:"Noto Sans SC","PingFang SC",sans-serif;font-weight:700;font-size:clamp(12px,calc(16 * var(--u)),17px);letter-spacing:.12em;padding:8px 0}
+.sp em{width:6px;height:6px;border-radius:50%;background:var(--a)}
+.cv{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:12px 13px 14px}
+.cvt{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.04em;padding-bottom:8px;border-bottom:1px solid color-mix(in srgb,var(--k) 30%,transparent)}
+.art{position:relative;margin:12px 0;min-height:0;border-radius:2px}
+.art::before,.art::after{content:"";position:absolute;background:var(--k);opacity:.55}
+.art::before{left:50%;top:calc(50% - 6px);width:1px;height:13px}
+.art::after{top:50%;left:calc(50% - 6px);height:1px;width:13px}
+.a0{background:radial-gradient(circle at 42% 40%,#fff 0 5%,color-mix(in srgb,var(--a) 55%,#fff) 22%,var(--a) 46%,transparent 47%)}
+.a1{background:repeating-linear-gradient(-45deg,transparent 0 9px,color-mix(in srgb,var(--a) 75%,transparent) 9px 15px,transparent 15px 26px);-webkit-mask:radial-gradient(closest-side,#000 45%,transparent);mask:radial-gradient(closest-side,#000 45%,transparent)}
+.a2{background:radial-gradient(circle,var(--a) 1.7px,transparent 2.2px) 0 0/9px 9px;-webkit-mask:radial-gradient(closest-side,#000 35%,transparent);mask:radial-gradient(closest-side,#000 35%,transparent)}
+.a3{background:radial-gradient(circle at 36% 46%,color-mix(in srgb,var(--a) 85%,transparent) 0 26%,transparent 26.5%),radial-gradient(circle at 62% 56%,color-mix(in srgb,var(--a) 45%,transparent) 0 30%,transparent 30.5%)}
+.cvf strong{display:block;font-family:"Noto Sans SC","PingFang SC",sans-serif;font-weight:900;font-size:clamp(22px,calc(32 * var(--u)),36px);line-height:1.1;letter-spacing:.02em}
+.cvf span{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;opacity:.75}
+.snav{position:absolute;top:46%;z-index:200;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);font-size:18px;display:grid;place-items:center;transition:border-color .25s,background .25s}
+.snav:hover{border-color:var(--ink);background:#fff}
+.snav.prev{left:4px}.snav.next{right:4px}
+.jinfo{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:calc(136 * var(--u))}
+.jmeta{font-family:var(--mono);font-size:12.5px;color:var(--grey);letter-spacing:.04em}
+.jtitle{font-size:max(19px,calc(28 * var(--u)));font-weight:500;letter-spacing:-.01em;line-height:1.35;max-width:30em;text-wrap:balance}
+.jsum{color:var(--grey);font-size:15px;line-height:1.6}
+.jread{margin-top:4px;font-family:var(--mono);font-size:13px;min-height:44px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;transition:background .25s}
+.jread:hover{background:var(--pink)}
+.tl{position:relative;height:58px;margin:0 8px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:16px;height:12px;background:repeating-linear-gradient(90deg,rgba(31,14,23,.24) 0 1px,transparent 1px calc(100% / 32))}
+.tl::after{content:"";position:absolute;left:0;right:0;top:28px;height:1px;background:rgba(31,14,23,.3)}
+.tk{position:absolute;top:4px;width:16px;height:32px;margin-left:-8px;display:grid;place-items:center}
+.tk::before{content:"";width:2px;height:20px;border-radius:2px;background:var(--rose);transition:background .3s,height .3s}
+.tk:hover::before{background:var(--ink)}
+.tk[aria-current="true"]::before{background:var(--pink);height:30px;width:3px}
+.tdot{position:absolute;top:22px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px #fff,0 0 0 5px var(--pink);transition:left .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.ty{position:absolute;top:42px;font-family:var(--mono);font-size:11.5px;color:var(--grey);transform:translateX(-50%)}
+.ty.first{transform:none}
+
+/* reader */
+.rd{position:fixed;inset:0;z-index:60;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}
+.rd.open{opacity:1;pointer-events:auto}
+.rd-bg{position:absolute;inset:0;background:rgba(255,244,249,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rd-in{position:relative;width:min(780px,100%);height:100%;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 clamp(20px,6vw,64px) 80px;transform:translateY(24px);transition:transform .5s cubic-bezier(.16,1,.3,1);outline:none}
+.rd.open .rd-in{transform:none}
+.rd-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(-1 * clamp(20px,6vw,64px));padding:10px clamp(20px,6vw,64px);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--grey)}
+.rd-prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--pink)}
+.rd-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:20px;line-height:1;display:grid;place-items:center;color:var(--ink)}
+.rd-x:hover{border-color:var(--ink)}
+.rd-h{padding:44px 0 28px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.rd-m{font-family:var(--mono);font-size:12.5px;color:#d81b60;margin-bottom:14px}
+.rd-h h2{font-size:clamp(25px,3.4vw,36px);line-height:1.32;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.rd-s{color:var(--grey);margin-top:14px;font-size:16px;line-height:1.6}
+.rd-b p{font-size:17px;line-height:1.95;color:#2e1d26;margin:0 0 1.1em}
+.rd-b p.lead{font-size:19px;line-height:1.85;color:var(--ink)}
+.rd-b h3{font-size:20px;line-height:1.5;font-weight:700;margin:2em 0 .7em;padding-left:14px;border-left:3px solid var(--pink)}
+.rd-n{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.rd-n button{text-align:left;padding:14px 16px;border:1px solid var(--line);min-height:68px;transition:border-color .25s}
+.rd-n button:hover:not(:disabled){border-color:var(--pink)}
+.rd-n button:last-child{text-align:right}
+.rd-n button:disabled{opacity:.4;cursor:default}
+.rd-n small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--grey);margin-bottom:4px}
+.rd-n span{font-size:14.5px;line-height:1.5}
+html.rd-lock{overflow:hidden}
+
+/* mine */
+.about .vl,.about .hz{background:rgba(31,14,23,.075)}
+.about .x{opacity:.35}
+.dots{width:calc(64 * var(--u));height:calc(64 * var(--u));background-image:radial-gradient(circle,rgba(255,61,139,.6) calc(1.1 * var(--u)),transparent calc(2.5 * var(--u)));background-size:calc(8 * var(--u)) calc(8 * var(--u));-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);opacity:.45;pointer-events:none}
+.card{left:calc(62 * var(--ux));top:calc(179 * var(--u));width:calc(321 * var(--u));height:calc(323 * var(--u));background:#f7c6d8;overflow:hidden}
+.card svg{display:block;width:100%;height:100%}
+.sig{left:calc(34 * var(--ux));top:calc(172 * var(--u));font-family:"Ms Madi",cursive;font-size:calc(112 * var(--u));line-height:1;color:#ff3d8b;padding:0 calc(10 * var(--u));white-space:nowrap;transform:rotate(-17deg);transform-origin:0 50%;text-shadow:0 0 calc(1.5 * var(--u)) #ff8fbd,0 0 calc(7 * var(--u)) #ff4f94,0 0 calc(18 * var(--u)) rgba(255,61,139,.5);pointer-events:none}
+.st{left:calc(509 * var(--ux));top:calc(166 * var(--u));font-size:calc(55.5 * var(--u));line-height:calc(61 * var(--u));letter-spacing:-.005em;font-weight:400;white-space:nowrap}
+.bio{left:calc(509 * var(--ux));top:calc(300 * var(--u));width:calc(860 * var(--ux));font-size:max(15px,calc(25 * var(--u)));line-height:1.75}
+.facts{left:calc(509 * var(--ux));top:calc(440 * var(--u));width:calc(878 * var(--ux));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(24 * var(--ux))}
+.facts dt{font-family:var(--mono);font-size:max(11.5px,calc(13 * var(--u)));color:var(--grey);margin-bottom:6px}
+.facts dd{font-size:max(14.5px,calc(18 * var(--u)));line-height:1.5}
+.ct{left:calc(509 * var(--ux));top:calc(616 * var(--u))}
+.ct h3{font-size:max(22px,calc(40 * var(--u)));font-weight:400;letter-spacing:-.02em}
+.ct p{font-family:var(--mono);font-size:max(12px,calc(14.5 * var(--u)));line-height:1.6;margin:calc(6 * var(--u)) 0 calc(14 * var(--u))}
+.ctr{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.mail{font-size:max(18px,calc(26 * var(--u)));letter-spacing:-.01em;background:linear-gradient(var(--ink),var(--ink)) no-repeat left bottom/100% 1px;transition:color .3s,background-size .45s cubic-bezier(.2,.7,.2,1)}
+.mail:hover{color:var(--pink);background-size:0 1px}
+.more{padding-top:calc(30 * var(--u))}
+.sub.top{align-items:start}.sub.top h3{padding-top:.35em}
+.sub .intro{font-size:max(17px,calc(24 * var(--u)));line-height:1.8;color:var(--ink);max-width:calc(880 * var(--ux))}
+.road{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(24 * var(--ux))}
+.road::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--line)}
+.road li{position:relative;padding-top:34px}
+.road li::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:#fff;border:1.5px solid var(--pink)}
+.road li:last-child::before{background:var(--pink)}
+.road b{display:block;font-weight:500;font-size:max(18px,calc(24 * var(--u)));margin-bottom:6px}
+.road span{color:var(--grey);font-size:15px;line-height:1.6}
+.jobs{position:relative;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:calc(442 * var(--ux)) minmax(0,1fr);padding:calc(34 * var(--u)) 0;border-bottom:1px solid var(--line)}
+.job time{display:block;font-family:var(--mono);font-size:13px;color:var(--grey);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.job .org{font-size:max(16px,calc(19 * var(--u)));line-height:1.45;padding-right:24px}
+.job .org small{display:block;color:var(--grey);font-size:14px;margin-top:4px}
+.job h4{font-size:max(21px,calc(30 * var(--u)));font-weight:500;letter-spacing:-.015em;margin-bottom:12px}
+.job ul{list-style:none;display:grid;gap:8px;max-width:46em}
+.job li{position:relative;padding-left:20px;color:#4a3540;font-size:max(15px,calc(16.5 * var(--u)));line-height:1.75}
+.job li::before{content:"";position:absolute;left:2px;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.pnote{position:relative;margin:calc(48 * var(--u)) 0 0 calc(442 * var(--ux));max-width:calc(880 * var(--ux));background:var(--blush);padding:22px 24px}
+.pnote h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.pnote p{color:#5a4450;line-height:1.75;font-size:15px}
+.copy{position:relative;margin-top:calc(80 * var(--u));font-family:var(--mono);font-size:12.5px;color:var(--grey)}
+
+/* in-between widths */
+@media (max-width:1100px){.pg,.lib,.svgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* phones */
+@media (max-width:820px){
+:root{--n:calc(100vw / 430);--navh:calc(52 * var(--n))}
+.nav{padding:0 calc(18 * var(--n))}
+.wm{font-size:calc(14 * var(--n))}
+.mb{display:block}
+.links{position:fixed;top:var(--navh);left:0;right:0;flex-direction:column;gap:0;padding:4px calc(18 * var(--n)) 18px;font-size:18px;background:#fff;box-shadow:0 24px 40px -30px rgba(31,14,23,.35);border-bottom:1px solid var(--line);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.nav.open .links{opacity:1;transform:none;pointer-events:auto}
+.links a{padding:13px 0;border-bottom:1px solid var(--line)}
+.links a:last-child{border-bottom:0}
+.links .ul::after{display:none}
+.links a[aria-current="true"]{color:var(--pink)}
+.bar,.gridl,.cols,.dots{display:none}
+.screen{height:auto}
+.frame{position:relative;inset:auto;display:flex;flex-direction:column;padding:calc(76 * var(--n)) calc(18 * var(--n)) 0}
+.frame>*{position:relative;left:auto;top:auto;right:auto;bottom:auto;width:auto}
+.hero{min-height:100vh;min-height:100svh;display:flex}
+.hero .frame{flex:1;min-height:100%}
+.lede{font-size:calc(24 * var(--n));line-height:1.18}
+.m1,.m2{font-size:calc(12.5 * var(--n));line-height:1.6;white-space:normal;margin-top:calc(12 * var(--n))}
+.spacer{display:block;flex:1 0 calc(300 * var(--n))}
+.hl{font-size:calc(35 * var(--n));line-height:1.02;padding-bottom:calc(40 * var(--n))}
+.hl>span{padding-bottom:calc(3 * var(--n));margin-bottom:calc(-3 * var(--n))}
+.about .frame{padding:calc(60 * var(--n)) calc(18 * var(--n)) calc(30 * var(--n))}
+.card{width:calc(220 * var(--n));height:calc(222 * var(--n));margin:calc(40 * var(--n)) 0 0 calc(10 * var(--n))}
+.about .sig{position:absolute;left:calc(4 * var(--n));top:calc(64 * var(--n));font-size:calc(92 * var(--n))}
+.st{font-size:calc(34 * var(--n));line-height:1.15;margin-top:calc(34 * var(--n));white-space:normal}
+.bio{font-size:calc(15.5 * var(--n));line-height:1.75;margin-top:calc(14 * var(--n))}
+.facts{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:calc(24 * var(--n))}
+.ct{margin-top:calc(36 * var(--n))}
+.ct h3{font-size:calc(26 * var(--n))}
+.sec{padding:calc(96 * var(--n)) calc(18 * var(--n)) calc(72 * var(--n))}
+.more{padding-top:calc(20 * var(--n))}
+.sh,.sub,.pstr,.pr,.job{grid-template-columns:minmax(0,1fr);gap:10px}
+.sh{gap:18px;margin-bottom:36px}
+.sub{margin:56px 0 20px}
+.h2{font-size:calc(44 * var(--n))}
+.sd{max-width:none}
+.quotes{padding-left:0;margin-bottom:56px}
+.qlab{position:static;display:block;margin-bottom:14px}
+.q{font-size:calc(22 * var(--n))}
+.feats,.lib,.pg,.works,.svgrid{grid-template-columns:minmax(0,1fr);gap:16px}
+.svgrid{gap:40px}
+.ptab{font-size:calc(24 * var(--n))}
+.works{gap:44px}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+.pparts{grid-template-columns:minmax(0,1fr)}
+.sk{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 0}
+.sk::before{left:calc(-18 * var(--n));right:calc(-18 * var(--n))}
+.skd{padding-right:0}
+.pr{padding:22px 0}
+.road{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+.road::before{display:none}
+.job{padding:26px 0}
+.pnote{margin-left:0;max-width:none}
+.shelf{height:calc(340 * var(--n))}
+.snav{top:42%}
+.jtitle{font-size:calc(19 * var(--n))}
+.rd-n{grid-template-columns:minmax(0,1fr)}
+.rd-n button:last-child{text-align:left}
+}
 </style>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="nav ent">
+<a class="wm" href="#home">MEIRA</a>
+<nav class="links" aria-label="主导航">
+<a class="ul" href="#home">Home</a>
+<a class="ul" href="#vibecoding">Vibecoding</a>
+<a class="ul" href="#skills">Skills</a>
+<a class="ul" href="#prompt">Prompt</a>
+<a class="ul" href="#writing">Thoughts</a>
+<a class="ul" href="#mine">Mine</a>
+</nav>
+<button class="mb" type="button" aria-expanded="false" aria-label="打开菜单">Menu</button>
+</header>
+
+<div class="bar" aria-hidden="true"><div class="bar-in ent">
+<span class="clock">GMT+0  00:00</span>
+<span class="xy">0720 X 0450 Y</span>
+<svg class="globe" viewBox="0 0 48 28"><ellipse cx="24" cy="14" rx="22.5" ry="12.5"/><ellipse class="mer" cx="24" cy="14" rx="9" ry="12.5"/><path d="M1.5 14h45M4.5 7.5h39M4.5 20.5h39M24 1.5v25"/></svg>
+</div></div>
+
 <main>
-<div class="wm" lang="en">MEIRA</div>
-<h1>网站更新中</h1>
-<p>史丽梅（Meira）· AI 产品经理<br>新版即将上线，欢迎稍后再来。</p>
-<i aria-hidden="true"></i>
+<section class="screen hero" id="home" aria-label="Intro">
+<div class="frame">
+<div class="gridl hgrid ent" aria-hidden="true">
+<i class="vl" style="left:calc(52 * var(--ux))"></i><i class="vl" style="left:calc(494 * var(--ux))"></i><i class="vl" style="left:calc(946 * var(--ux))"></i><i class="vl" style="left:calc(1388 * var(--ux))"></i>
+<i class="hz" style="top:calc(256 * var(--u))"></i><i class="hz" style="bottom:calc(320 * var(--u))"></i><i class="hz" style="bottom:calc(30 * var(--u))"></i>
+<i class="x" style="left:calc(52 * var(--ux));top:calc(256 * var(--u))"></i><i class="x" style="left:calc(494 * var(--ux));top:calc(256 * var(--u))"></i><i class="x" style="left:calc(946 * var(--ux));top:calc(256 * var(--u))"></i><i class="x" style="left:calc(1388 * var(--ux));top:calc(256 * var(--u))"></i>
+<i class="x" style="left:calc(52 * var(--ux));top:calc(100% - 320 * var(--u))"></i><i class="x" style="left:calc(494 * var(--ux));top:calc(100% - 320 * var(--u))"></i><i class="x" style="left:calc(946 * var(--ux));top:calc(100% - 320 * var(--u))"></i><i class="x" style="left:calc(1388 * var(--ux));top:calc(100% - 320 * var(--u))"></i>
+<i class="x" style="left:calc(52 * var(--ux));top:calc(100% - 30 * var(--u))"></i><i class="x" style="left:calc(494 * var(--ux));top:calc(100% - 30 * var(--u))"></i><i class="x" style="left:calc(946 * var(--ux));top:calc(100% - 30 * var(--u))"></i><i class="x" style="left:calc(1388 * var(--ux));top:calc(100% - 30 * var(--u))"></i>
+</div>
+<p class="lede ent" lang="en">AI Product &amp;<br>Agent Design</p>
+<p class="mono m1 ent">AI 产品经理 · 设计出身
+新闻学本科</p>
+<p class="mono m2 ent">我是史丽梅（Meira），AI 产品经理。
+从界面设计走到智能体落地，专注一件事：
+把 AI 能力转化为可衡量的业务结果。</p>
+<i class="spacer" aria-hidden="true"></i>
+<h1 class="hl" lang="en"><span><em>Turning</em></span><span><em>models into</em></span><span><em>outcomes.</em></span></h1>
+</div>
+</section>
+
+<section class="sec" id="intro" data-nav="home" aria-label="理念与能力">
+<div class="quotes" data-rv>
+<span class="qlab" lang="en">What I believe</span>
+<p class="q">好的 AI 产品，不在于模型更聪明，而在于<mark>边界</mark>更清晰。</p>
+<p class="q">把一线经验沉淀为可复用的<mark>方法</mark>，再迁移到新的场景。</p>
+<p class="q">设计出身，让我始终从<mark>人</mark>出发，去重塑传统的业务流程。</p>
+</div>
+<div class="feats" data-rv>
+<article class="feat"><h3 lang="en">Agent &amp; Workflow</h3><small>智能体与工作流</small><p>搭建 Agent 与 Workflow，先划清边界：确定性交给规则，理解交给模型，高风险操作交给人确认。</p></article>
+<article class="feat"><h3 lang="en">Model craft</h3><small>微调 · 评测 · 部署</small><p>具备基座模型微调、性能评测与训练部署能力。用评测集和离线回放驱动迭代，而不是凭感觉调参。</p></article>
+<article class="feat"><h3 lang="en">Full cycle</h3><small>产品全流程</small><p>能独立跑通从用户调研、需求分析、PRD 与原型，到排期推进、上线和数据迭代的完整链路。</p></article>
+</div>
+</section>
+
+<section class="sec" id="vibecoding" aria-labelledby="h-vc">
+<div class="sh" data-rv>
+<h2 class="h2" id="h-vc">Vibecoding</h2>
+<div class="sd"><p>用自然语言写软件。我把产品经理的判断力和 AI 编程工具结合起来，把一个想法直接做成能打开、能用的东西。这里收录我的 vibe coding 作品。</p></div>
+</div>
+<ol class="steps" data-rv>
+<li class="step"><em lang="en">Spec</em><b>写清楚</b><p>先写一页需求：给谁用、在什么场景、怎样算成功。</p></li>
+<li class="step"><em lang="en">Prompt</em><b>对话生成</b><p>让 AI 先搭起骨架，我负责判断取舍与边界。</p></li>
+<li class="step"><em lang="en">Play</em><b>跑起来看</b><p>在真实设备上体验，像用户一样挑毛病并记录。</p></li>
+<li class="step"><em lang="en">Ship</em><b>收敛交付</b><p>小步修改、逐项验收，直到可以放心交给别人用。</p></li>
+</ol>
+<div class="flt" id="wflt" role="group" aria-label="按类型筛选作品"></div>
+<div class="works" id="works" data-rv></div>
+</section>
+
+<section class="sec" id="skills" aria-labelledby="h-sk">
+<div class="sh" data-rv>
+<h2 class="h2" id="h-sk">Skills</h2>
+<div class="sd"><p>我的能力图谱，以及在 AI 落地时一直坚持的三条原则。</p></div>
+</div>
+<div class="sub" data-rv><h3>能力图谱</h3><p>设计 → 产品 → AI，十余年一路叠加起来的能力。</p></div>
+<div class="skl" id="skl" data-rv></div>
+<div class="sub" data-rv><h3>我怎么做 AI 落地</h3><p>从实践里沉淀下来的三条原则。</p></div>
+<div class="prs" data-rv>
+<article class="pr"><span class="ad" lang="en">Boundaries first</span><div><h4>边界先行</h4><p>先决定哪些交给规则、哪些交给模型、哪些必须由人确认。边界清楚了，"幻觉"才有地方可管。</p></div></article>
+<article class="pr"><span class="ad" lang="en">Eval-driven</span><div><h4>评测驱动</h4><p>上线之前先有评测集和离线回放。每一次迭代都拿数据说话，而不是拿几个好看的例子说话。</p></div></article>
+<article class="pr"><span class="ad" lang="en">Make it reusable</span><div><h4>沉淀复用</h4><p>把一线经验写成知识库、操作规范和设计规范，让成熟的方案可以被团队复用，并迁移到新场景。</p></div></article>
+</div>
+</section>
+
+<section class="sec" id="prompt" aria-labelledby="h-pr">
+<div class="sh" data-rv>
+<h2 class="h2" id="h-pr">Prompt</h2>
+<div class="sd"><p>Prompt 是写给 AI 的需求文档。这里收录两类：把一张照片转换成另一种风格的图像提示词，以及日常工作中的文字提示词，均可一键复制。</p></div>
+</div>
+<div class="ptabs" role="tablist" aria-label="提示词分类">
+<button class="ptab" type="button" role="tab" id="tab-style" aria-controls="tp-style" aria-selected="true" tabindex="0" data-tab="style">风格转换<sup id="cntStyle"></sup></button>
+<button class="ptab" type="button" role="tab" id="tab-text" aria-controls="tp-text" aria-selected="false" tabindex="-1" data-tab="text">文字提示词<sup id="cntText"></sup></button>
+</div>
+<div class="tpanel" id="tp-style" role="tabpanel" aria-labelledby="tab-style">
+<p class="tdesc">同一张照片，换一种风格。每组附完整提示词，上传你的照片即可复用。</p>
+<div class="svgrid" id="svGrid" data-rv></div>
+</div>
+<div class="tpanel" id="tp-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+<p class="tdesc">日常工作里反复用到的文字提示词。点开查看，一键复制。</p>
+<div class="pstr" data-rv>
+<div><h3>一个好 Prompt 的结构</h3><p class="lead">六个部分，缺一个就多一分不确定。</p></div>
+<div>
+<ol class="pparts">
+<li><b>角色</b><span>决定回答的视角和专业深度。</span></li>
+<li><b>任务</b><span>只写一件事，动词开头，可被检验。</span></li>
+<li><b>上下文</b><span>模型不知道你知道的事，要写出来。</span></li>
+<li><b>约束</b><span>写清边界与禁区，比写"要做好"更有用。</span></li>
+<li><b>输出格式</b><span>让结果能直接进入下一个环节。</span></li>
+<li><b>示例</b><span>一个例子胜过十句描述。</span></li>
+</ol>
+<p class="ab"><b>A/B 迭代</b>：每次只改一个变量，用同一批评测输入对比两版输出，记录胜率后再决定是否替换。</p>
+</div>
+</div>
+<div class="ptools"><input id="pq" type="search" placeholder="搜索 Prompt" aria-label="搜索 Prompt" autocomplete="off"><p class="pcount" id="pcount" aria-live="polite"></p></div>
+<div class="flt" id="flt" role="group" aria-label="按分类筛选 Prompt"></div>
+<div class="pg" id="pg" data-rv></div>
+</div>
+</section>
+
+<section class="sec" id="writing" aria-labelledby="h-wr">
+<div class="sh" data-rv>
+<h2 class="h2" id="h-wr">Thoughts</h2>
+<div class="sd"><p>文章与思考 · AI 深度观察。每一篇从一次模型或行业变化出发，追问它对产品意味着什么。往下滚动翻阅书架，点开封面阅读全文。</p></div>
+</div>
+<div class="jwrap" id="jwrap">
+<div class="stage">
+<div class="arch"><span lang="en">Archive · 2024 – 2026</span><b id="jcount">01 / 20</b></div>
+<div class="shelf" id="shelf" tabindex="0" role="listbox" aria-label="文章书架：左右方向键切换，回车阅读">
+<button class="snav prev" type="button" aria-label="上一篇">←</button>
+<button class="snav next" type="button" aria-label="下一篇">→</button>
+<i class="floor" aria-hidden="true"></i>
+</div>
+<div class="jinfo" aria-live="polite"><p class="jmeta"></p><h3 class="jtitle"></h3><p class="jsum"></p><button class="jread" type="button">阅读全文 →</button></div>
+<div class="tl" id="tl"></div>
+</div>
+</div>
+</section>
+
+<section id="mine" aria-label="Mine">
+<div class="screen about">
+<div class="frame">
+<div class="gridl agrid" aria-hidden="true">
+<i class="vl" style="left:calc(52 * var(--ux))"></i><i class="vl" style="left:calc(499 * var(--ux))"></i><i class="vl" style="left:calc(942 * var(--ux))"></i><i class="vl" style="left:calc(1387 * var(--ux))"></i>
+<i class="hz" style="top:calc(270 * var(--u))"></i><i class="hz" style="top:calc(582 * var(--u))"></i><i class="hz" style="bottom:calc(28 * var(--u))"></i>
+<i class="x" style="left:calc(52 * var(--ux));top:calc(582 * var(--u))"></i><i class="x" style="left:calc(499 * var(--ux));top:calc(270 * var(--u))"></i><i class="x" style="left:calc(499 * var(--ux));top:calc(582 * var(--u))"></i><i class="x" style="left:calc(1387 * var(--ux));top:calc(270 * var(--u))"></i><i class="x" style="left:calc(1387 * var(--ux));top:calc(582 * var(--u))"></i><i class="x" style="left:calc(942 * var(--ux));top:calc(100% - 28 * var(--u))"></i><i class="x" style="left:calc(499 * var(--ux));top:calc(100% - 28 * var(--u))"></i>
+</div>
+<i class="dots" style="left:calc(303 * var(--ux));top:calc(626 * var(--u))" aria-hidden="true"></i>
+<i class="dots" style="left:calc(1240 * var(--ux));top:calc(690 * var(--u))" aria-hidden="true"></i>
+<div class="card" role="img" aria-label="Meira 的插画肖像，粉色光线下的短卷发女孩">
+<svg viewBox="0 0 320 320" aria-hidden="true">
+<defs>
+<linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeaf2"/><stop offset=".55" stop-color="#ffaacb"/><stop offset="1" stop-color="#e0487c"/></linearGradient>
+<radialGradient id="pkey" cx=".16" cy=".38" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="pskin" x1="0" y1="0" x2="1" y2=".15"><stop offset="0" stop-color="#ffdce8"/><stop offset=".5" stop-color="#ec97b6"/><stop offset="1" stop-color="#8a3358"/></linearGradient>
+<linearGradient id="phair" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#8a3560"/><stop offset=".42" stop-color="#3b1229"/><stop offset="1" stop-color="#1a0610"/></linearGradient>
+<linearGradient id="pbody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e2a4d"/><stop offset=".34" stop-color="#2b0b1d"/><stop offset="1" stop-color="#13030b"/></linearGradient>
+<filter id="pblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="pgrain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter>
+</defs>
+<rect width="320" height="320" fill="url(#pbg)"/>
+<rect width="320" height="320" fill="url(#pkey)"/>
+<circle cx="250" cy="78" r="54" fill="#fff" opacity=".18"/>
+<path d="M144 172h34l3 34h-40z" fill="#b25079"/>
+<path d="M144 186c10 8 24 8 34 0v14h-34z" fill="#7d2b52" opacity=".7"/>
+<path d="M28 320c10-52 54-78 96-86h72c42 8 86 34 96 86z" fill="url(#pbody)"/>
+<path d="M128 246c-3-22 3-38 9-48h46c6 10 12 26 9 48-20 10-44 10-64 0z" fill="url(#pbody)"/>
+<path d="M134 214c16 6 36 6 52 0M132 229c17 7 39 7 56 0" stroke="#ff9cc2" stroke-opacity=".35" stroke-width="1.5" fill="none"/>
+<ellipse cx="160" cy="134" rx="42" ry="54" fill="url(#pskin)" transform="rotate(-6 160 134)"/>
+<ellipse cx="139" cy="150" rx="13" ry="22" fill="#fff" opacity=".3" filter="url(#pblur)"/>
+<g transform="rotate(-6 160 134)" fill="none" stroke="#6a1f43" stroke-width="2.2" stroke-linecap="round" opacity=".75"><path d="M136 137q7 5 14 0"/><path d="M170 137q7 5 14 0"/><path d="M161 142q-3 12 1 16" stroke-width="1.6" opacity=".55"/></g>
+<path d="M152 168q8 4 16 0q-8 7-16 0z" fill="#c23c6e" transform="rotate(-6 160 134)" opacity=".85"/>
+<ellipse cx="139" cy="156" rx="8" ry="5" fill="#ff7fae" opacity=".28" filter="url(#pblur)"/><ellipse cx="182" cy="154" rx="7" ry="4.5" fill="#ff7fae" opacity=".22" filter="url(#pblur)"/>
+<path d="M112 184c-12-12-12-30-6-42-12-14-8-38 6-48 2-20 24-32 44-30 18-10 44-2 52 16 18 8 24 30 14 46 10 16 2 36-10 44 4 12-4 20-14 16 4-18 2-38-2-54-6-18-20-30-38-32-8 12-26 18-36 30-4 18-2 36 2 54-4 6-10 6-12 0z" fill="url(#phair)"/>
+<path d="M116 112c4-14 18-26 34-30" stroke="#ffb0cd" stroke-width="2.6" fill="none" opacity=".6" filter="url(#pblur)" stroke-linecap="round"/>
+<path d="M214 96c14 18 16 48 2 70" stroke="#ffe3ee" stroke-width="2.6" fill="none" opacity=".85" filter="url(#pblur)"/>
+<path d="M262 264c16 16 26 34 30 56" stroke="#ffd2e3" stroke-width="3" fill="none" opacity=".8" filter="url(#pblur)"/>
+<rect width="320" height="320" filter="url(#pgrain)" opacity=".16" style="mix-blend-mode:overlay"/>
+</svg>
+</div>
+<div class="sig" aria-hidden="true">Meira</div>
+<h2 class="st" lang="en">Hi, I’m Meira.</h2>
+<p class="bio">史丽梅，AI 产品经理。新闻学出身，做过 UI、UE，最后走进 AI 产品——这条路让我既会讲故事，也懂界面、懂人、懂模型。</p>
+<dl class="facts"><div><dt>角色</dt><dd>AI 产品经理</dd></div><div><dt>领域</dt><dd>商用密码安全 · 政企产品</dd></div><div><dt>背景</dt><dd>新闻学本科 · UI / UE 设计</dd></div></dl>
+<div class="ct"><h3 lang="en">Let’s build together.</h3><p>欢迎聊聊 AI 产品、Agent 设计，或任何把 AI 落到实处的事。</p><div class="ctr"><a class="mail" href="mailto:hi@shilimeiai.com">hi@shilimeiai.com</a><button class="cbtn" type="button" data-copy="hi@shilimeiai.com">复制邮箱</button></div></div>
+</div>
+</div>
+<div class="sec more">
+<div class="sub top" data-rv><h3>简介</h3><p class="intro">有丰富的 AI 产品落地经验与多年政企产品经验，曾在商用密码安全领域任 AI 产品经理，擅长将 AI 能力转化为业务结果。能独立跑通从用户调研到上线迭代的产品全流程；具备基座模型微调、性能评测与训练部署能力，能搭建 Agent 与 Workflow；善于从落地实践中沉淀可复用的 AI 赋能方法论，用 AI 重塑传统业务流程，并将成熟方案迁移到新场景。</p></div>
+<div class="sub" data-rv><h3>一路走来</h3><p>每一站都留下了一种能力。</p></div>
+<ol class="road" data-rv>
+<li><b>新闻学</b><span>学会提问、倾听和讲清楚一件事。</span></li>
+<li><b>UI 设计师</b><span>把业务需求变成界面方案。</span></li>
+<li><b>UE 设计师 · 华为</b><span>用研究与可用性测试理解人。</span></li>
+<li><b>AI 产品经理</b><span>把模型能力变成业务结果。</span></li>
+</ol>
+<div class="sub" data-rv><h3>工作经历</h3></div>
+<div class="jobs" id="jobs" data-rv></div>
+<div class="pnote" data-rv><h3>关于项目经历</h3><p>过往项目均为公司项目，涉及客户与业务信息，不在此公开。很乐意在面试中详细聊聊背景、我的思考与取舍，以及最终的结果。</p></div>
+<p class="copy">© 2026 史丽梅 · hi@shilimeiai.com</p>
+</div>
+</section>
 </main>
+
+<div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rdT" hidden>
+<div class="rd-bg" data-close></div>
+<article class="rd-in" tabindex="-1" data-lenis-prevent>
+<div class="rd-bar"><span class="rd-bt"></span><button class="rd-x" type="button" data-close aria-label="关闭文章">×</button><i class="rd-prog"></i></div>
+<header class="rd-h"><p class="rd-m"></p><h2 id="rdT"></h2><p class="rd-s"></p></header>
+<div class="rd-l" hidden></div>
+<div class="rd-b"></div>
+<nav class="rd-n" aria-label="上一篇 / 下一篇"><button type="button" data-go="-1"></button><button type="button" data-go="1"></button></nav>
+</article>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const root=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PHQ=matchMedia('(max-width: 820px)');
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const hero=$('#home'), mine=$('#mine'), nav=$('.nav'), bar=$('.bar');
+const E='cubic-bezier(.16,1,.3,1)';
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ================= 内容数据：以后新增作品 / 文章，只需要改这里 ================= */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={live:['live','已上线'],wip:['wip','构建中'],idea:['idea','构思中']};
+const stB=k=>{const s=ST[k]||ST.idea;return `<span class="st-b ${s[0]}">${s[1]}</span>`;};
+const BROWSER=(inner,bg='#fff4f8')=>`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="${bg}"/><rect x="30" y="22" width="340" height="206" rx="10" fill="#fff" stroke="#f1c6d6"/><path d="M30 32a10 10 0 0 1 10-10h320a10 10 0 0 1 10 10v12H30z" fill="#fde7ef"/><circle cx="44" cy="33" r="3.5" fill="#ff8fb8"/><circle cx="56" cy="33" r="3.5" fill="#ffc2d8"/><circle cx="68" cy="33" r="3.5" fill="#ffe0eb"/>${inner}</svg>`;
+const PHONE=(inner,bg='#fff0f5',deco='')=>`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="${bg}"/>${deco}<rect x="146" y="14" width="108" height="222" rx="18" fill="#fff" stroke="#1f0e17" stroke-width="1.5"/><rect x="183" y="22" width="34" height="6" rx="3" fill="#1f0e17"/>${inner}</svg>`;
+const ART={
+ site:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="as1" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#ff7fb0"/><stop offset=".5" stop-color="#ffd3e3"/><stop offset="1" stop-color="#fff"/></radialGradient><clipPath id="as2"><rect x="50" y="28" width="300" height="196" rx="12"/></clipPath></defs><rect width="400" height="250" fill="#fff4f8"/><g clip-path="url(#as2)"><rect x="50" y="28" width="300" height="196" fill="url(#as1)"/><g stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".4"><path d="M70 214L200 96"/><path d="M160 236L320 92"/></g><rect x="50" y="28" width="300" height="26" fill="#fff" opacity=".88"/></g><rect x="50" y="28" width="300" height="196" rx="12" fill="none" stroke="#f1c6d6"/><circle cx="66" cy="41" r="4" fill="#ff8fb8"/><circle cx="80" cy="41" r="4" fill="#ffc2d8"/><circle cx="94" cy="41" r="4" fill="#ffe0eb"/><text x="200" y="162" text-anchor="middle" font-family="Ms Madi,cursive" font-size="70" fill="#fff" stroke="#ff4f94" stroke-width="1.2">Meira</text><text x="66" y="76" font-family="JetBrains Mono,monospace" font-size="9" fill="#1f0e17">MEIRA</text></svg>`,
+ cutflow:BROWSER(`<defs><linearGradient id="ac1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fbb"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient></defs><g font-family="Inter,Noto Sans SC,sans-serif" font-size="9" text-anchor="middle"><g fill="#ff3d8b"><rect x="44" y="56" width="34" height="18" rx="9"/><rect x="82" y="56" width="34" height="18" rx="9"/><rect x="120" y="56" width="34" height="18" rx="9"/></g><rect x="158" y="56" width="34" height="18" rx="9" fill="#fff" stroke="#ff3d8b"/><g fill="#f6e3ea"><rect x="196" y="56" width="34" height="18" rx="9"/><rect x="234" y="56" width="34" height="18" rx="9"/><rect x="272" y="56" width="34" height="18" rx="9"/><rect x="310" y="56" width="34" height="18" rx="9"/></g><g fill="#fff"><text x="61" y="68">转写</text><text x="99" y="68">复盘</text><text x="137" y="68">片段</text></g><text x="175" y="68" fill="#ff3d8b">剪辑</text><g fill="#8c7a84"><text x="213" y="68">字幕</text><text x="251" y="68">文案</text><text x="289" y="68">封面</text><text x="327" y="68">发布</text></g></g><rect x="96" y="88" width="62" height="122" rx="7" fill="url(#ac1)"/><rect x="169" y="88" width="62" height="122" rx="7" fill="#1f0e17"/><rect x="242" y="88" width="62" height="122" rx="7" fill="#ffc2d8"/><g fill="#fff"><path d="M121 140l14 9-14 9z"/><path d="M194 140l14 9-14 9z"/></g><path d="M267 140l14 9-14 9z" fill="#1f0e17"/><g opacity=".9"><rect x="104" y="96" width="46" height="8" rx="2" fill="#fff" opacity=".35"/><rect x="177" y="96" width="46" height="8" rx="2" fill="#ff8fb8"/><rect x="250" y="96" width="46" height="8" rx="2" fill="#fff"/><rect x="106" y="190" width="42" height="5" rx="2.5" fill="#fff"/><rect x="179" y="190" width="42" height="5" rx="2.5" fill="#fff"/><rect x="252" y="190" width="42" height="5" rx="2.5" fill="#1f0e17"/></g>`),
+ uav:BROWSER(`<g fill="none" stroke-linecap="round"><path d="M150 132C130 100 76 100 76 132S130 164 150 132S172 100 224 132S172 164 150 132" stroke="#f3c2d4" stroke-width="10"/><path d="M150 134C131 103 80 101 79 133S129 162 152 131S175 104 222 130S170 161 150 134" stroke="#1f0e17" stroke-width="1.6" stroke-dasharray="4 3"/></g><g fill="#ff3d8b"><circle cx="76" cy="132" r="5"/><circle cx="150" cy="132" r="5"/><circle cx="224" cy="132" r="5"/></g><g transform="translate(116 104)"><path d="M-9-9L9 9M9-9L-9 9" stroke="#1f0e17" stroke-width="2"/><g fill="#fff" stroke="#1f0e17" stroke-width="1.4"><circle cx="-9" cy="-9" r="4.5"/><circle cx="9" cy="-9" r="4.5"/><circle cx="-9" cy="9" r="4.5"/><circle cx="9" cy="9" r="4.5"/></g><circle r="3.5" fill="#ff3d8b"/></g><g font-family="Inter,Noto Sans SC,sans-serif" font-size="10" fill="#1f0e17"><text x="262" y="78">悬停</text><text x="262" y="114">8 字</text><text x="262" y="150">投送</text><text x="262" y="186">接地</text></g><g fill="#f6e3ea"><rect x="262" y="84" width="88" height="6" rx="3"/><rect x="262" y="120" width="88" height="6" rx="3"/><rect x="262" y="156" width="88" height="6" rx="3"/><rect x="262" y="192" width="88" height="6" rx="3"/></g><g fill="#ff3d8b"><rect x="262" y="84" width="70" height="6" rx="3"/><rect x="262" y="120" width="52" height="6" rx="3"/><rect x="262" y="156" width="78" height="6" rx="3"/></g><rect x="262" y="192" width="40" height="6" rx="3" fill="#1f0e17"/><rect x="60" y="196" width="180" height="1" fill="#e9cfda"/><g fill="#ff3d8b"><rect x="98" y="191" width="2" height="10"/><rect x="168" y="191" width="2" height="10"/></g>`,'#fff'),
+ kaka:PHONE(`<g font-family="Inter,Noto Sans SC,sans-serif"><text x="160" y="50" font-size="9" fill="#8c7a84">12 月 11 日</text><text x="160" y="64" font-size="11" fill="#1f0e17" font-weight="700">今天也好好吃饭</text></g><rect x="168" y="76" width="34" height="9" rx="2" fill="#ffd3e3" transform="rotate(-8 185 80)"/><circle cx="182" cy="108" r="24" fill="#ffb3cf" stroke="#fff" stroke-width="5"/><circle cx="176" cy="104" r="7" fill="#fff" opacity=".7"/><circle cx="226" cy="128" r="19" fill="#ff3d8b" stroke="#fff" stroke-width="5"/><rect x="214" y="98" width="28" height="8" rx="2" fill="#ffe3ee" transform="rotate(12 228 102)"/><circle cx="190" cy="168" r="21" fill="#1f0e17" stroke="#fff" stroke-width="5"/><circle cx="196" cy="162" r="6" fill="#ff8fb8"/><circle cx="232" cy="186" r="14" fill="#ffc2d8" stroke="#fff" stroke-width="4"/><g font-family="Inter,Noto Sans SC,sans-serif" font-size="8" fill="#8c7a84"><text x="158" y="146">早餐</text><text x="210" y="160">午餐</text><text x="156" y="208">晚餐</text></g><rect x="160" y="216" width="80" height="12" rx="6" fill="#ff3d8b"/><text x="200" y="225" text-anchor="middle" font-family="Inter,Noto Sans SC,sans-serif" font-size="7.5" fill="#fff">拍一张，贴一页</text>`,'#fff0f5',`<g opacity=".9"><circle cx="70" cy="70" r="34" fill="#ffc2d8"/><circle cx="330" cy="180" r="42" fill="#ffd3e3"/><circle cx="96" cy="190" r="18" fill="#ff8fb8"/><circle cx="316" cy="62" r="14" fill="#1f0e17"/></g>`),
+ titaijing:PHONE(`<line x1="200" y1="40" x2="200" y2="222" stroke="#ff3d8b" stroke-width="1" stroke-dasharray="3 3"/><circle cx="198" cy="62" r="12" fill="#ffc2d8"/><path d="M198 76c-14 0-26 4-28 14l-4 46h8l4-34 2 44-4 64h9l7-54 7 54h9l-4-64 2-44 4 34h8l-4-46c-2-10-14-14-28-14z" fill="#ffd3e3"/><g stroke="#1f0e17" stroke-width="1.4" fill="none"><path d="M166 92L230 86"/><path d="M178 152L222 156"/></g><g fill="#ff3d8b"><circle cx="166" cy="92" r="3.5"/><circle cx="230" cy="86" r="3.5"/><circle cx="178" cy="152" r="3.5"/><circle cx="222" cy="156" r="3.5"/></g><g font-family="Inter,Noto Sans SC,sans-serif" font-size="8.5" fill="#1f0e17"><text x="232" y="82">高低肩</text><text x="226" y="162">骨盆</text></g>`,'#fff6f9',`<g font-family="Inter,Noto Sans SC,sans-serif"><rect x="38" y="70" width="88" height="110" rx="10" fill="#fff" stroke="#f1c6d6"/><text x="50" y="92" font-size="10" fill="#1f0e17" font-weight="700">体态报告</text><g fill="#f6e3ea"><rect x="50" y="104" width="64" height="5" rx="2.5"/><rect x="50" y="116" width="52" height="5" rx="2.5"/><rect x="50" y="128" width="60" height="5" rx="2.5"/></g><g fill="#ff3d8b"><rect x="50" y="146" width="40" height="5" rx="2.5"/></g><rect x="50" y="158" width="28" height="5" rx="2.5" fill="#1f0e17"/><rect x="276" y="86" width="88" height="78" rx="10" fill="#fff" stroke="#f1c6d6"/><text x="288" y="106" font-size="10" fill="#1f0e17" font-weight="700">训练重点</text><circle cx="294" cy="126" r="5" fill="#ff8fb8"/><rect x="304" y="123" width="48" height="5" rx="2.5" fill="#f6e3ea"/><circle cx="294" cy="144" r="5" fill="#ffc2d8"/><rect x="304" y="141" width="40" height="5" rx="2.5" fill="#f6e3ea"/></g>`),
+ litigation:BROWSER(`<g><rect x="52" y="66" width="104" height="132" rx="6" fill="#fff" stroke="#f1c6d6" transform="rotate(-5 104 132)"/><rect x="58" y="60" width="104" height="132" rx="6" fill="#fff" stroke="#e9b9cc"/><rect x="70" y="76" width="56" height="7" rx="3.5" fill="#1f0e17"/><g fill="#f6e3ea"><rect x="70" y="94" width="80" height="5" rx="2.5"/><rect x="70" y="106" width="64" height="5" rx="2.5"/><rect x="70" y="142" width="76" height="5" rx="2.5"/><rect x="70" y="154" width="58" height="5" rx="2.5"/></g><rect x="70" y="118" width="46" height="9" fill="#1f0e17"/><rect x="120" y="118" width="30" height="9" fill="#1f0e17"/><rect x="70" y="168" width="40" height="14" rx="7" fill="#ff3d8b"/><text x="90" y="178" text-anchor="middle" font-family="Inter,Noto Sans SC,sans-serif" font-size="8" fill="#fff">已脱敏</text></g><line x1="214" y1="64" x2="214" y2="206" stroke="#f1c6d6" stroke-width="2"/><g fill="#fff" stroke="#ff3d8b" stroke-width="2"><circle cx="214" cy="72" r="6"/><circle cx="214" cy="112" r="6"/><circle cx="214" cy="198" r="6"/></g><circle cx="214" cy="155" r="7" fill="#ff3d8b"/><g font-family="Inter,Noto Sans SC,sans-serif" font-size="10" fill="#1f0e17"><text x="230" y="76">立案</text><text x="230" y="116">举证</text><text x="230" y="159" fill="#d81b60" font-weight="700">补交证据 · 质证</text><text x="230" y="202">开庭</text></g><g fill="#f6e3ea"><rect x="230" y="84" width="96" height="5" rx="2.5"/><rect x="230" y="124" width="80" height="5" rx="2.5"/><rect x="230" y="167" width="110" height="5" rx="2.5"/></g>`,'#fff')
+};
+const VIBE=[
+ {id:'meira',t:'Meira 个人站',sub:'就是你正在看的这个网站。',cat:'Vibecoding / 个人网站',art:'site',home:true,body:'从一份设计 brief 出发，用对话做出了随指针流动的玻璃 3D 字、滚动时的点阵溶解、可搜索的 Prompt 库、书架式文章归档，以及方便长期更新的内容数据结构。'},
+ {id:'cutflow',t:'剪流 CUTFLOW · 本地视频剪辑工作流',sub:'一条长录像进去，三条能发的竖屏短片出来，你只做四个决定。',cat:'AI 产品 / 内容生产',art:'cutflow',demo:'https://118.31.122.1/cutflow/',gh:'https://github.com/shirleyzhou421-spec/cutflow',body:`一场 90 分钟的直播录像，真正能发的只有几分钟。手动剪一条短片，要在时间轴上来回拖，再转文字、找句子、加字幕、写标题、做封面、排发布时间，一条下来两三个小时，剪完也不想再剪第二条。
+
+我把这件事拆成一条固定流程：转写、复盘、挑候选片段、剪辑、字幕、文案、封面、定时发布、数据复盘，并做成一个本地工作台。每条视频走到哪一步、下一步该谁做，一眼看到；点开卡片才进详情，不放一堆参数。
+
+流程里留了四个必须由人拍板的地方：选哪几段、这条能不能发、封面用哪张、什么时候发。AI 负责跑腿，决定权留给人；这四个点也可以整体交给 AI，但默认关着。整条链路在本机跑，原始录像和转写结果不上传。
+
+我用一条 78 秒的中文口播样片，从「放录像」一路跑到「待审核发布」：1080×1920 / 30fps 成片，带顶部标题栏、6 张金句卡和单行字幕，配 3 个标题候选、3 张竖版封面和 1 张横版封面。仓库里带环境自检和流程自检，全新克隆后可按模板配置跑通。测试片用的是语音波形画面，没有真发到抖音。`},
+ {id:'uav',t:'无人机飞行培训 · AI 动作评估',sub:'把模拟飞行数据变成教员会用的评分报告。',cat:'AI 产品 / 职业教育',art:'uav',demo:'https://118.31.122.1/project-pages/01-uav.html',gh:'https://github.com/shirleyzhou421-spec/uav-flight-ai-eval',body:`面向线下无人机培训机构的学员和教员：学员在电脑模拟器上练习，教员站在旁边逐架次口头点评，不同教员的标准不一致，一名教员同时只能照看两台模拟器，练习过程也没有留下记录。
+
+我把考试评分表拆成每个科目可量化的打分项：悬停看平均水平偏差、高度波动、机头漂移和修正频率，8 字和两条投送航线看航点完成度、轨迹偏差、投放点偏差和接地速度。每个问题事件都带时间点，报告里能回放到具体哪一秒出的问题。
+
+AI 分工上，打分和问题检测用规则引擎，结果可解释，能和评分表逐项对应；大模型只负责把结构化结果写成教员口吻、可执行的建议。没有配置模型 Key 时，点评自动退回本地规则，Demo 仍能完整跑完。
+
+Demo 有 3 个场景（训练场、城市配送、山区林地）、3 种机型、4 个科目，网页打开即用，支持富斯 FS-SM600 手柄和键盘，报告可导出 CSV。我负责产品定位、科目与评分项定义、交互和提示词设计，以及 00–09 共 10 份产品文档。`},
+ {id:'kaka',t:'咔卡 Kaka · 饮食手帐',sub:'拍一张、贴一页，只记录不评判的饮食手帐。',cat:'AI 产品 / 生活记录',art:'kaka',demo:'https://118.31.122.1/project-pages/02-kaka.html',gh:'https://github.com/shirleyzhou421-spec/kaka',body:`面向不想被热量数字评判的人，把每餐拍成贴纸，贴进自己的饮食手帐。
+
+用户拍一张照片，系统识别食物并生成贴纸，可以自由排版、导出分享卡，也可以和搭子聊两句、在小队里互相见证。
+
+产品重点是“只记录事实，不计算数值，不评判”，把记录从打卡压力变成一件愿意每天做的小事。
+
+我的工作包括产品定位、核心流程、页面结构、提示词和可交互原型；识别和对话都保留了无 Key 也能演示的本地兜底。`},
+ {id:'titaijing',t:'体态镜 · AI 体态评估',sub:'两张照片，看清体态问题，拿到训练与饮食建议。',cat:'AI 产品 / 健康工具',art:'titaijing',demo:'https://118.31.122.1/project-pages/03-titaijing.html',gh:'https://github.com/shirleyzhou421-spec/titaijing-demo',body:`用户回答几个照片测不出的问题，拍正面和侧面两张全身照，就能看到高低肩、骨盆倾斜、头前伸、圆肩、膝对线等体态指标。
+
+报告由规则引擎根据指标和问卷生成，包含总体评价、训练重点和日常建议；一周饮食按档案计算；推荐按体态问题匹配运动方向。
+
+照片只在本机浏览器处理，不上传；没有账号体系，样例报告和用户数据分开。
+
+我的工作包括需求拆解、指标与阈值设计、报告规则、页面流程和可交互 Demo。`},
+ {id:'litigation',t:'证目 · 律所诉讼证据与策略工作台',sub:'把案件材料、证据链和庭审策略放进同一个工作台。',cat:'AI 产品 / 法律科技',art:'litigation',demo:'https://118.31.122.1/project-pages/04-litigation.html',gh:'https://github.com/shirleyzhou421-spec/litigation-workbench',body:`面向律所的诉讼工作台：案件和材料按律所统一归档，材料上传后先在本机脱敏，再进入证据库检索、时间线和证据链。
+
+对方临开庭补交证据时，系统先判断是否逾期，再生成三性质证意见、调整庭审策略；证据目录可以自动编号，也可以做不利点排查。
+
+产品覆盖案件管理、证据库、时间线、质证意见、快速应对和归档等流程，提供手机端和网页端两个入口。
+
+我的工作包括用户与场景调研、功能范围、主流程、页面原型和演示脚本。`}
+];
+const DEMO_LABEL='在线看流程';
+const CAP=[
+ {t:'AI 产品',en:'AI product',d:'把模型能力设计成可靠的产品形态。',tags:['Agent 设计','Workflow 编排','RAG 知识库','Human-in-the-Loop','AI 边界与置信度机制','评测体系搭建']},
+ {t:'模型能力',en:'Model craft',d:'懂模型，才能和算法团队讲同一种语言。',tags:['基座模型微调','LoRA','性能评测','离线回放','量化与本地部署','结构化 Prompt','A/B 测试']},
+ {t:'产品管理',en:'Product',d:'从调研到上线迭代，独立跑通全流程。',tags:['用户调研','需求分析','PRD 与原型','版本规划与排期','项目全周期管理','数据驱动迭代','跨团队协作']},
+ {t:'体验设计',en:'Design',d:'设计出身，在意每一个交互细节。',tags:['交互设计','视觉与界面设计','设计规范与组件体系','可用性测试','交互安全基线','设计还原与验收']}
+];
+/* 风格转换：新风格追加在数组末尾即可，页面倒序显示，最新的排在第一个 */
+const STYLES=[
+  {name:'极简旅行海报',en:'Travel Poster',art:'poetic',title:'Kamakura',kw:['扁平矢量','上下 1:1','雾蓝配色','杂志排版'],before:'media/sv-kamakura-a.jpg',after:'media/sv-kamakura-b.jpg',prompt:`每张上传照片分别制作一张独立高级设计海报，不拼接，单独输出。整体 3:4 竖版，上下严格 1:1，各占 50%。
+
+上半部分完整保留原始照片，保持主体身份、结构、姿态、比例、真实质感、自然光影与原有色彩，仅做轻微高级摄影调色，呈现高级艺术杂志与展览摄影质感。可自然扩展天空、地面或背景适配画幅，但不得拉伸、扭曲或改变主体。
+
+下半部分提取最具识别性的主体、轮廓、姿态与叙事关系，重构为 premium minimalist flat-vector travel poster 场景化插画。不要机械描摹，应根据原图提炼一个主视觉焦点，并补充 2–4 个体现环境气质、地方感、日常方式或生活状态的辅助元素。无论人物、建筑、器物、交通工具或自然景观，都应像量身定制，而非固定模板。
+
+构图根据主体气质重新组织，以明确焦点、清晰层次、适度留白和安静节奏建立画面；可转化为街道、岸边、庭院、通道、室内角落或开放景观。主体始终为第一视觉中心，其余元素只强化地方、对象或情境的独特性，避免地标堆积、明信片罗列和过度叙事。若需人物，仅保留 3–6 个小尺度人物并自然融入环境。
+
+整体采用高级极简扁平矢量插画：日系文具感、精品贴纸感、现代 editorial travel branding 气质；使用简洁几何形、柔和轮廓、统一线重、平涂色块与克制细节。避免写实、厚重阴影、水彩或纸张肌理、复杂笔触、渐变和拥挤背景。
+
+配色柔和、通透、略去饱和，从原图提炼综合色温。以浅粉蓝、雾蓝、天空蓝、冷调蓝为主，搭配象牙白、奶油白、浅米色、柔和灰绿与建筑中性色，仅少量 dusty rose 或 muted blush 点缀局部。
+
+文字从地点、对象名称、主题词、状态或氛围中提炼简短标题，置于左上或留白区，并配一句克制 tagline；排版保持 understated、editorial、spacious、premium，可少量加入坐标式注释，不得压过主体。
+
+最终呈现高级旅行海报／精品生活方式明信片：清新、优雅、安静、精致。每张下半部分必须拥有独立视觉身份，不能只替换名称而沿用同一构图、前景或物件摆法，避免模板感、复制感与重复构图。`},
+  {name:'日系游戏立绘',en:'Game Key Visual',art:'cine',title:'Scarlet Noir',kw:['二次元立绘','赛璐璐','游戏开屏','上下 1:1'],before:'media/sv-anime-a.jpg',after:'media/sv-anime-b.jpg',prompt:`【画幅】3:4 竖版海报，上下两格各占一半，中线干净利落，不留白边。
+
+【上格 · 真实】原照片原样保留：人物、神态、服饰配件、背景与光线都不改，只做轻微调色，必要时自然补足画面边缘。这一格不放任何文字。
+
+【下格 · 立绘】把同一个人画成一张二次元游戏角色宣传立绘：干净利落的彩色描线、两到三阶赛璐璐明暗、一缕缕分明的发丝，眼镜、金属、布料各有各的高光反射。机位、角度、视线方向和裁切范围与照片一致，一眼认得出是同一个人；只画这一个角色，一张完整的画面。
+
+【背景】从照片里挑出最有记忆点的 2—3 个颜色，在深色底上铺成大面积斜切色块，加入网点渐隐、细线取景框、少量速度线或光屑，营造游戏开屏的冲击感；装饰克制，不抢人物。
+
+【文字】在人物侧边的空白处排一组英文字：2—4 词的粗体主标题（与人物气质或配色相关）、一行小号副标题、若干极小的编号式辅助字，像游戏角色卡的版式。文字不压脸。主字组附近用极小字号署名 "Prompt by @Meira"。
+
+【避免】幼态 Q 版、塑料感 3D、乱码文字、多余人物、拼贴分栏、杂乱贴纸。`},
+  {name:'玻璃棱镜折射',en:'Prism Refraction',art:'prism',title:'Prism',kw:['玻璃棱柱','彩虹色散','巨型字体','空间穿插'],before:'media/sv-prism-a.jpg',after:'media/sv-prism-b.jpg',prompt:`3:4 上下双联，真实与艺术对照
+透明玻璃棱柱 × 三维空间错位
+光学折射 × 彩虹色散 × 晶体高光
+巨型英文字体与主体空间穿插
+原始背景保留，配色与排版自适应
+仅在下半区主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、杂乱装饰和无意义文字。`},
+  {name:'巨型字体杂志',en:'Editorial Type',art:'cine',title:'Horizon',kw:['巨型衬线字','前后穿插','杂志排版','通用'],before:'media/sv-type-a.jpg',after:'media/sv-type-b.jpg',prompt:`3:4 上下双联构图
+巨型艺术字体与主体前后穿插
+智能识别照片主题，自动生成英文标题
+保留原始摄影与真实背景
+超大留白 × 大师级杂志排版
+适用于人物、宠物、风景、建筑等各种照片
+仅在下半区主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、杂乱装饰和无意义文字。`},
+  {name:'包豪斯运动制图',en:'Kinetic Blueprint',art:'naive',title:'Kinetic',kw:['包豪斯','黄金比例','制图线','瑞士排版'],before:'media/sv-kinetic-a.jpg',after:'media/sv-kinetic-b.jpg',prompt:`将原照创作成 3:4 竖版上下双联海报，上半保持真实摄影和原有姿态、服饰与场景；下半在暖象牙白纸面上，将人物与环境提炼为复古扁平几何色块。融合包豪斯形态、黄金比例曲线、纤细建筑制图线与瑞士实验排版，色彩取自原图，辅以印刷颗粒和充足留白。英文标题以极细长字体呈现，每张独立构图。
+
+仅在下半区主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、杂乱装饰和无意义文字。`},
+  {name:'梦境光谱',en:'Spectrum Dream',art:'impress',title:'Spectrum',kw:['棱镜色散','多重曝光','胶片漏光','流线字体'],before:'media/sv-spectrum-a.jpg',after:'media/sv-spectrum-b.jpg',prompt:`3:4 上下双联，真实与艺术对照
+梦境光谱与棱镜色散
+半透明花影与多重曝光
+复古胶片漏光与动态柔焦
+细长流线字体与艺术排版
+仅在下半区主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、杂乱装饰和无意义文字。`},
+  {name:'潮流杂志拼贴',en:'Urban Collage',art:'cine',title:'Urban Glow',kw:['撕纸拼贴','日系动漫','笔刷大字','街头杂志'],full:'media/sv-urban.jpg',before:'x',after:'x',prompt:`3:4 竖版潮流杂志双联插画海报。上半区为真实街头摄影质感，保留原图人物身份、五官、发型、神态、服装与环境氛围，自然光影与真实肤质不精修；下半区为同一人物与场景的精致日系动漫插画，拥有细腻发丝、灵动眼神、清透光影与丰富服装质感。
+
+上下两区通过倾斜分割线或撕纸边缘自然衔接，左侧设有深色街头排版区与几何色块、手绘线条、网点与胶带装饰。
+
+主标题"URBAN GLOW"采用倾斜笔刷感粗体英文，颜色根据原图主体服饰、饮品或环境霓虹主色自适应调整；左侧搭配"VOL.07"及精简英文副标，仅在下半区主字群附近以极小字号添加"Prompt by @Meira"。
+
+整体保持原图辨识度，避免廉价卡通、塑料 3D 与乱码。`},
+];
+// 新风格追加在数组末尾即可：页面倒序显示，最新的排在第一个
+STYLES.reverse();
+const PROMPTS=[
+ {t:'PRD 评审官',c:'产品',d:'找出会导致返工或上线事故的问题，按严重程度排序。',b:`# 角色
+你是一位有 10 年经验的产品负责人，擅长发现 PRD 中的逻辑漏洞与遗漏。
+
+# 任务
+评审我提供的 PRD，找出会导致研发返工或上线事故的问题。
+
+# 评审维度
+1. 目标：要解决的问题与成功指标是否清晰、可衡量
+2. 范围：做什么、不做什么是否写明
+3. 流程：主流程是否完整，状态流转是否闭环
+4. 异常：空数据、权限不足、网络失败、并发等情况是否覆盖
+5. 验收：每条需求是否有可验证的验收标准
+
+# 约束
+- 只指出问题，不重写整份文档
+- 每个问题都引用 PRD 原文位置
+- 按「阻断 / 重要 / 建议」三级排序
+
+# 输出格式
+| 级别 | 位置 | 问题 | 修改建议 |
+
+# PRD
+{{粘贴 PRD}}`},
+ {t:'Agent 系统提示词骨架',c:'Agent',d:'身份、目标、工具、流程、边界：一个可靠 Agent 的起点。',b:`# 身份
+你是 {{产品名}} 的 {{角色}}，服务对象是 {{用户}}。
+
+# 目标
+帮助用户完成 {{核心任务}}。成功的标准是 {{可观察的结果}}。
+
+# 工具
+- {{工具 A}}：什么时候用 / 什么时候不要用
+- {{工具 B}}：……
+
+# 工作流程
+1. 先澄清：信息不足以行动时，只问一个最关键的问题
+2. 再取证：调用工具获取事实，不凭记忆下结论
+3. 后结论：给出结论时附上依据
+
+# 边界
+- 以下操作必须先请用户确认：{{高风险操作}}
+- 不确定时直接说"不确定"，并说明还需要什么信息
+- 不处理与 {{领域}} 无关的请求
+
+# 输出
+先结论，再依据，最后给出下一步建议。`},
+ {t:'评测集构建',c:'评测',d:'从真实样本出发，生成分层、可客观判定的离线评测集。',b:`你是 AI 产品的评测设计师。请基于以下真实样本，为「{{场景}}」构建一份离线评测集。
+
+要求：
+1. 覆盖分布：常见情况约 60%，边界情况约 30%，对抗或异常输入约 10%
+2. 每条用例包含：id、输入、期望行为、判定标准、难度、来源
+3. 判定标准必须可以客观判断，避免"回答得好"这类描述
+4. 期望 AI 拒答或转人工的用例单独标注
+
+输出为 JSON 数组。
+
+样本：
+{{粘贴历史工单 / 对话}}`},
+ {t:'用户访谈提纲',c:'调研',d:'只问发生过的事，不问假设；每个问题都对应一个待验证的假设。',b:`我要做一次用户访谈，主题是 {{主题}}，对象是 {{用户角色}}，时长 {{分钟}} 分钟。
+
+请帮我设计访谈提纲：
+- 开场：2 个建立信任的暖场问题
+- 现状：了解对方真实工作流程的问题，只问发生过的事，不问假设
+- 痛点：多用"上一次遇到这个问题是什么时候？当时你怎么做的？"来追问
+- 收尾：1 个开放问题
+
+每个问题后注明：想验证的假设，以及可能的追问。
+避免诱导性提问，避免一次问两个问题。`},
+ {t:'竞品速读',c:'分析',d:'只用给定资料，结构化读懂一个竞品，并落到对我们的启发。',b:`请帮我速读竞品 {{产品名}}，资料如下：
+{{官网 / 文档 / 评测内容}}
+
+按以下结构输出，每部分不超过 5 条：
+1. 一句话定位：它为谁解决什么问题
+2. 核心功能与差异点
+3. 商业模式与定价
+4. 用户口碑：好评、差评各 3 条，注明来源
+5. 对我们的启发：可借鉴 / 应避开 / 值得验证
+
+只使用资料中的信息；资料里没有的写"未知"，不要推测。`},
+ {t:'会议纪要 → 行动项',c:'效率',d:'把转写稿变成结论、决策和有人负责的行动项。',b:`以下是会议转写稿。请整理为：
+1. 三句话结论
+2. 决策清单：做了什么决定，理由是什么
+3. 行动项表格：| 事项 | 负责人 | 截止时间 | 依赖 |
+4. 未决问题：谁需要在什么时候给出答案
+
+负责人或时间不明确的，标注"待确认"，不要自行指定。
+
+转写稿：
+{{粘贴}}`}
+];
+const EXP=[
+ {t:'2018.08 – 2026.10',role:'AI 产品经理',org:'武汉信安珞珈科技有限公司',sub:'商用密码安全领域',pts:['负责公司 AI 产品的规划与落地，覆盖故障诊断、技术投标、密评测评等核心业务场景。','深入售前、售后及测评一线梳理业务痛点，输出 PRD、原型与交互方案。','负责项目全周期管理：制定版本规划与排期，协调研发、测试、售前等团队推进上线，并跟踪上线数据持续迭代。','在售前、售后团队推广 AI 工具与标准操作规范，推动公司 AI 应用落地。']},
+ {t:'2017.04 – 2018.06',role:'UE 设计师',org:'华为技术有限公司',sub:'UCD 用户体验设计中心',pts:['参与产品的用户体验设计，负责交互流程梳理、原型输出与设计规范落地。','参与用户研究与可用性测试，根据用户反馈推动体验问题改进。','与产品、研发协作，跟进设计还原与上线验收。']},
+ {t:'2014.09 – 2017.01',role:'UI 设计师',org:'Eyesright 设计公司',sub:'Web 与移动端产品',pts:['负责 Web 与移动端产品的界面与交互视觉设计，输出设计稿与切图标注。','参与客户需求沟通，将业务需求转化为界面方案，并配合开发落地。']}
+];
+/* 文章：id / 日期 / 标题 / 摘要 / 正文（段落之间空一行） */
+const POSTS=[{"id": "ai-01", "date": "2024-05-16", "title": "当AI开始看、听、说：下一代产品为什么不一定需要聊天框？", "summary": "从GPT-4o看多模态交互与任务设计的重心变化", "body": "最近研究AI产品时，我发现自己有个习惯：遇到什么问题，都先想着怎么写提示词。但仔细想想，很多真实问题其实很难靠文字说清楚。家里一台设备闪着红灯，我不知道故障部件叫什么；看到一张复杂的表格，我还得先描述哪个位置有问题。还没等AI帮上忙，我已经花了不少力气给它“翻译现场”了。\n\n2024年5月GPT-4o的发布让我开始认真思考多模态。它让人看到语音、图像、文字协同交互的方向。真正打动我的，并不是AI的声音有多像人，而是一个更朴素的可能：以后我们遇到问题，或许不用先学会怎么描述问题。\n\n第一层变化：输入框不再是唯一入口\n\n以前和AI沟通，往往像写一份简短的需求文档：背景是什么、对象长什么样、我试过哪些办法。对于懂提示词的人，这并不难；可对于只想解决问题的普通用户，表达本身就是门槛。\n\n假设我要安装一台咖啡机，过去只能打字说“左边第二个灯闪烁，旁边有三个按钮”。现在可以直接让AI看到面板，再说一句“这里应该怎么设置”。从产品设计角度看，这叫减少用户的描述成本。用户真正要做的是使用咖啡机，不是学习机器的零件名称。\n\n当然，能看到画面不代表就能判断正确。画面模糊、反光、遮挡，都可能让AI理解错。我更倾向于把多模态理解成一种新的信息入口，而不是万能眼睛。\n\n第二层变化：更自然，意味着更苛刻的体验要求\n\n有人可能觉得，既然可以语音聊天，给产品加个麦克风按钮就行了。我觉得没有这么简单。文字聊天时，用户看到“正在生成”可以接受；语音对话里，对方迟迟不接话，就会像打电话卡住一样别扭。\n\n而且，现实交流充满意外：用户说到一半停顿、忽然纠正自己的话、背景有人插话，或者让AI先别说。系统是否能识别打断，是否会把旁人的话当指令，是否能在听错以后继续完成原来的任务，这些细节直接决定好不好用。\n\n所以如果让我做一款语音学习助手，我不会只拿“识别准确率”汇报成果。我还想看到：用户有没有顺利练完一段对话？打断之后能不能接上？纠正一次错误需要几步？好的交互不是让用户适应AI，而是让AI尽量适应人的自然表达。\n\n真正考验产品经理的，是边界而不是演示效果\n\n设想一款帮助维修人员判断设备异常的视觉助手。演示时，AI看到一个警示灯，给出可能原因，非常惊艳。但进入真实工作，问题马上复杂起来：它只能看到设备外观，却不知道内部线路是否损坏；它可能指出可疑部件，却不能保证维修操作安全。\n\n我的想法是，先把回答分成三类：能够直接确认的观察事实、需要用户补拍或查询的缺失信息、必须交给专业人员判断的高风险事项。与其一口气生成十条看似专业的建议，不如先问清楚一个关键问题。\n\n产品经理还要把失败路径设计出来。看不清怎么办？误识别怎么办？用户不按步骤操作怎么办？特别是涉及用电、机械和人身安全时，不应因为模型表达很自信就放大它的操作权限。\n\n还有一个容易忽略的点：多模态不一定更适合所有人\n\n我不希望以后所有AI产品都强迫用户打开摄像头。有人在地铁里不方便说话，有人在办公室不希望镜头拍到其他资料，也有人网络条件差，实时画面反而经常卡顿。更自然的交互，应该是允许用户自己选择文字、语音或图片，而不是把新技术当成唯一入口。\n\n如果测试多模态产品，我还会关心不同用户群体的使用差异：不方便打字的人是不是更容易完成任务？不愿授权摄像头的人能否保留基本功能？当视觉识别不可靠时，能不能平滑切换到文字说明？我认为优秀的交互不是让每个人都依赖最新能力，而是让技术在恰当的时候出现、在不需要的时候退到后台。\n\n我还想把不同能力的“切换成本”列入评测：用户先拍照，再补一句话，系统是否保留原来的问题？用户关掉镜头后，能否继续用文字完成任务？这些不显眼的交互细节，比一段流畅的语音演示更容易暴露产品是否成熟。对我来说，真正的多模态体验应该让沟通变得简单，而不是让用户学习更多按钮。\n\n我会怎样验证多模态有没有价值？\n\n我会选一件真正需要“看现场”的小任务，比如指导用户完成家电的基础设置。准备三套方案：纯文字说明、图文指引、支持实时画面提问的AI辅助。让不同用户完成同一任务，记录完成率、平均耗时、重复询问次数和错误操作。\n\n如果多模态只是让对话更有趣，却没有明显降低理解成本，那就不一定值得为它支付额外计算费用。相反，如果它能让原本需要十分钟解释的场景在两分钟内解决，价值就很具体了。\n\n我越来越相信，下一代AI产品的重要竞争点不是“你能和它聊多久”，而是“它需要你解释多少”。当用户能直接展示问题，产品就有机会从一个聊天工具，变成真正理解现场的助手。技术让AI看见世界，产品设计则要让用户少费力地解决问题。"}, {"id": "ai-02", "date": "2024-06-27", "title": "一百万Token之后：长上下文为什么还不能代替企业知识系统？", "summary": "从Gemini 1.5看模型容量与可靠记忆的区别", "body": "看到“一百万Token上下文”这样的介绍时，我最初也容易产生一个直觉：既然模型能一次读那么多东西，那企业是不是把所有文件上传进去就够了？后来我发现，这种想法把两个完全不同的问题混在了一起：装得下多少资料，和能不能找到正确答案。\n\n2024年Google介绍Gemini 1.5 Pro的百万Token上下文能力，这确实是重要进步。但站在AI产品经理的角度，我更关心的是：如果用户明天问一条退款政策，系统到底应该引用哪一份规定？\n\n上下文变长，就像桌子突然变大了\n\n以前桌面只能放三份文件，现在能摊开几百份。听起来工作效率应该飞跃，但如果文件里有多个年份的制度、名字相近的合同和互相冲突的条款，我们还是要花时间辨认。\n\n大上下文也是这样。它解决了“这次请求最多能提供多少信息”的限制，却不会自动保证模型知道哪份文件最新、哪条规则适用于谁，也不保证每一次提取都准确。特别是资料很长时，遗漏中间段落或忽视某个限制条件，都可能让答案看上去合理，实际上有问题。\n\n我觉得这对产品经理有个很重要的提醒：参数规模、上下文长度是能力指标，不是业务成功指标。用户关心的不是模型读了多少字，而是最后有没有答对。\n\n企业知识最难的，不是存进去，而是管得住\n\n举个假设场景。一家培训机构要做课程咨询助手。知识库里有去年的退费办法、今年的新规定、不同课程的合同，还有用户自己的支付订单。用户问“我现在退课能退多少钱”，模型即便读过全部资料，也不能只凭大段文字给出准确金额。\n\n因为它至少需要确认合同版本、上课进度、付款情况以及适用规则。有些信息还受到访问权限限制。一个普通学员不应该因为提问技巧好，就看到别人的订单。\n\n所以我会把系统拆成几部分：有效文件由权威资料源管理；问题来了再检索相关条款；涉及真实订单则向业务系统查询；金额和资格由明确规则计算；模型负责把结果解释清楚。这样设计也许没有“把整家公司文件塞进一个超大窗口”那么炫，但更接近企业真正敢用的产品。\n\nRAG、上下文和长期记忆，不能混为一谈\n\n这三个词经常被放在一起讨论，我会用三个问题区分：当前对话里装了什么，是上下文；为了回答问题找到了什么，是检索；用户下次回来系统保留了哪些适当的信息，才涉及长期记忆。\n\n有些任务确实适合长上下文，比如对一份固定报告做整体比较。有些任务更依赖检索，比如每天更新的企业制度。有些任务需要持续跟进用户偏好，但长期记忆还涉及用户知情、修改和删除权利。\n\n如果一个产品经理把这三件事统称为“让AI记住全部资料”，需求很可能越做越模糊，最后连错误责任都分不清楚。\n\n我还会留意“知识很全”和“知识可信”的区别\n\n一套企业知识系统里，很多错误不是模型生成造成的，而是资料本身就不清楚。比如两个部门发布过相反的流程规定，谁的版本优先？一份文档虽然日期最新，却可能还没有正式生效。这类问题不是再扩大上下文就能解决的。\n\n所以我会建议企业先明确资料责任人、更新时间和废止规则，再谈模型效果。测试时不仅问“能否找到答案”，还问“资料失效后多快能撤回”“不同岗位是否看到各自有权限的内容”。如果基础信息没有治理好，AI只会把原本分散的混乱用更流畅的语言表现出来。\n\n还有一点很实际：如果系统引用了一份错误制度，谁来修正资料，多久能够让所有用户看到修正后的结果？比起展示“能读一百万Token”，我更希望产品可以回答“我们目前依据的是哪一版文件”。当答案需要承担责任时，知识来源的管理和解释本身就是产品功能。\n\n我更看重一次能复现的对比实验\n\n与其争论长上下文好，还是RAG好，我会先设计一组真实问题：一类答案明确写在资料中，一类需要跨章节拼接，一类包含新旧版本冲突，最后一类资料里根本没有答案。\n\n让两套方案回答相同问题，除了看答案对不对，还要查引用能否支持结论、是否暴露无权限资料、回答需要多长时间、每次成本是多少。尤其是最后一类，我会把“知道自己不知道”看得很重要。\n\n这个实验可能得出不同结果：对于固定小文档，全文输入更省事；对于高频更新的庞大业务资料，检索和版本管理更合适。没有必要为了追赶新技术，把已有的可靠设计全部推翻。\n\n我现在理解的企业知识产品，不是打造一个什么都背下来的“超级大脑”，而是建立一套能找到正确资料、尊重权限、允许核查、能够承认不确定的工作系统。窗口再大，如果没有这些基础能力，也只是一张更大的、容易放乱文件的桌子。"}, {"id": "ai-03", "date": "2024-09-19", "title": "AI开始为“多想一会儿”付费：推理模型改变了什么？", "summary": "从o1看质量、等待时间与商业成本的新平衡", "body": "以前我用AI时，常常觉得回复越快越好：输入一句话，最好立刻出现答案。但在研究推理模型以后，我开始怀疑这个标准。对一条朋友圈文案来说，快确实舒服；可如果AI替我检查复杂合同或排班，五秒给出错误结果，反而可能不如一分钟给出可核对的答案。\n\n2024年9月，OpenAI推出o1系列推理模型，引发了关于复杂任务推理能力的讨论。我觉得它最值得产品经理重视的，不是“模型会思考”这个宣传说法，而是AI产品开始更明确地面对三件事：质量、等待时间和成本。\n\n用户不是在买速度，而是在买最终结果\n\n假设我让AI把一句话改得礼貌一点。任务简单，延迟高一点就显得多余。但如果是给十名员工排班，要考虑请假、工时、门店人手和劳动规则，答得快不一定有用。\n\n这里最容易犯的错误是只比较首个字出现需要多少秒。真正值得算的是：用户提出需求，到拿到能直接采用的结果，中间花了多久？如果一个模型两秒出初稿，却要反复修正五次；另一个十几秒完成还附带可检查的约束说明，后者可能让整个任务更快结束。\n\n所以我更愿意把速度拆开看：模型等待时间、人工检查时间、返工时间。只报一个“首Token延迟”，很难证明体验真的好。\n\n最强模型不一定应该回答所有问题\n\n如果做企业客服，我不会让每次“营业时间几点”都调用高成本推理模型。固定信息完全可以由规则或数据库查询回答；常见问题可以使用较轻量的模型；只有复杂、多条件、需要推敲的任务才升级处理。\n\n这听起来像技术选型，其实也是商业设计。因为不同的任务难度、用户付费能力和错误代价不同。一个AI产品如果把所有问题都交给最贵的能力，可能演示很漂亮，却越受欢迎越赔钱。\n\n我会把任务分层设计成产品方案：简单问题优先快速解决，复杂问题允许稍长等待并说明进度，重要决定提供可核查依据和人工审核。用户不需要知道每一层调用了哪个模型，但需要知道为什么要等、得到的结果可靠吗。\n\n“多想一会儿”不能代替核实事实\n\n推理模型在一些复杂任务上更有优势，不意味着它不会算错、引用错或理解错。一份看起来步骤严密的答案，可能从第一步就采用了错误前提。\n\n比如用户让AI比较两家供应商，模型可以分析优缺点，却不能自行编造最新报价。如果报价还没拿到，它应该把缺失信息标出来，而不是为了让报告完整，就猜一组数字。这种“会说理却不查证”的风险，在高价值决策中尤其值得警惕。\n\n产品经理因此要区分“推理质量”和“事实可靠性”。前者可以通过复杂任务评测观察，后者还需要可靠资料、计算工具和证据检查。两者缺一不可。\n\n我觉得产品还需要管理用户的等待预期\n\n有些任务用户愿意等，是因为知道系统正在做复杂分析；有些任务用户一秒钟都不想多等，比如查看订单是否已付款。推理模型一旦用于产品，等待体验就不能用一个旋转图标敷衍过去。\n\n我会考虑让用户知道目前在处理什么、是否允许切换到较快模式、什么时候需要补充资料。对于长任务，可以先提供明确的任务计划或阶段性结果，但不能装作模型已经核实了尚未检查的内容。把等待时间变成用户可理解、可选择的过程，也是产品价值的一部分。\n\n这也意味着定价不能只卖一个“深度思考”的按钮。对于有明确任务的用户，更合理的方式可能是按可完成的服务能力设计套餐。用户买的是排班方案、代码检查或可审核的报告，而不是看起来消耗了多少计算资源。\n\n如果让我选模型，我会怎样测？\n\n我会从真实业务中抽出三类任务：简单、一般、复杂。每类准备足量测试题，设置相同输入，记录正确完成率、人工修改次数、最终耗时、单次总费用。还要对失败题做分类：是资料不够、规则没说清，还是模型真的推理错了。\n\n最后做一个真正的产品判断：复杂任务中质量提升带来的收益，能否抵消更长等待和更高成本？如果不能，也许根本不值得升级。\n\n对我来说，推理模型带来的重要变化，是产品设计从“所有问题都快速回答”，逐渐变成“把合适的计算能力分配给合适的任务”。未来让人愿意付费的，不会只是更多计算，而是更少返工、更可靠的交付，以及清楚知道什么时候该相信、什么时候还要核对。"}, {"id": "ai-04", "date": "2024-10-24", "title": "开放权重模型越来越强，企业就可以不买闭源API了吗？", "summary": "Llama 3.1带来的自由、成本与责任", "body": "学习模型选型时，我经常看到两种极端说法：一种认为闭源模型能力强、省事，企业就应该直接调用；另一种认为开放权重模型可以自己部署，从此不用再给厂商付钱。我觉得两种说法都忽略了一个现实：模型不是买回来就能稳定工作的电器，真正昂贵的可能是后面的长期运营。\n\n2024年7月，Meta发布包含405B规模版本的Llama 3.1。开放权重生态的发展，确实给了企业更多选择。但拿到模型权重，与得到一个可用、可信、可持续的AI服务，中间还有很长一段路。\n\n“免费拿模型”不等于“免费提供服务”\n\n如果通过API调用模型，企业通常不需要自己配置推理服务器，但要按调用量和使用条件付费。如果选择自部署，模型的权重也许能取得，GPU、运维工程师、网络、安全、升级、故障排查仍然需要投入。\n\n这就像买菜和开餐厅的区别。别人提供做好的菜，你按份付钱；自己采购食材，不代表一顿饭就没有成本。厨房、厨师、卫生和出餐稳定性，全都要算。\n\n还有一个容易搞混的概念：开放权重不一定等于符合传统开源定义的所有条件。不同模型的许可协议可能对商用、规模和再分发设置要求。AI产品经理不能只看“能不能下载”，还要看“能不能按计划合法使用”。\n\n成本最容易漏掉的是看不见的部分\n\n假设一家中小企业准备做内部知识助手，预期每天只有几百次问答。团队没有专门的模型运维人员，却要为自部署买服务器、处理版本更新和高峰故障。即使单次推理账面费用低，总成本也未必合适。\n\n反过来，如果一家企业每天处理大量稳定的内部任务，拥有成熟基础设施，还对数据处理地点有明确要求，自部署可能值得认真评估。关键在于使用规模、业务限制和团队能力，而不在于“开源”两个字听上去多有自由。\n\n我会把成本分成四笔：算力与调用、研发运维、安全合规、错误和人工复核。特别是第四笔，如果模型经常把企业流程理解错，便宜的推理价格可能被反复返工吃掉。\n\n企业真正需要的，是可选择而不是站队\n\n我不太赞成把模型选型当成情感选择。闭源API和开放权重各有优劣，产品经理应该做的是建立可比较的标准。\n\n例如对同一组真实业务题，两种方案分别测答案准确性、响应时间、部署限制、灾难恢复和三年总成本。如果未来供应商调整价格或服务条款，系统是否容易切换？如果模型升级导致答案变化，有没有回归测试？这些都应该进入决策。\n\n有些企业还可能采用混合方式：普通任务调用托管服务，敏感或高频场景使用受控部署。但混合并不天然更好，它会增加系统复杂度，需要确实存在收益才值得做。\n\n一个容易被忽略的变量：团队有没有长期维护能力\n\n我还会多问企业一句：今天能部署成功，半年后谁来负责？模型更新以后评测会不会重做？GPU故障了有没有备用方案？如果关键工程师离职，系统还能不能正常维护？\n\n自部署带来的控制权是优势，也意味着责任不能全部交给外部供应商。有些业务的调用量其实很小，直接使用托管服务反而更轻；另一些长期稳定且隐私要求明确的业务，自部署才可能逐渐显示价值。选型不仅是买技术，更像选择一种长期运营方式。没有人力承担的“自由”，可能反过来变成新的依赖。\n\n如果管理层要求给出选择，我不会只写“建议自部署”或“建议用API”。我会把支持这个判断的前提放在同一页：使用量达到多少、团队具备什么能力、数据有什么限制、预计多久回本。前提一旦变化，原来的结论就需要重新评估。\n\n当底座变得更容易获得，差异化去哪了？\n\n假如竞争对手也能下载相同的模型，单凭“我们接了Llama”显然不能算独特优势。用户真正留下来，可能是因为产品知道企业流程，数据可靠，权限管理清楚，出了错误有人负责，而且能够融入已有系统。\n\n这让我对AI商业模式有了一个更明确的判断：模型是关键投入，但长期护城河往往需要业务数据、流程理解和可靠交付共同建立。开放权重的意义，是让更多企业有机会加入竞争；至于谁最终能做好产品，依然要回到用户是否得到真正价值。"}, {"id": "ai-05", "date": "2024-11-14", "title": "当搜索引擎直接给答案，内容网站还靠什么被看见？", "summary": "AI Overviews背后的入口迁移与信任问题", "body": "以前搜索一个问题，我的习惯是打开好几个网页，自己比较信息，再整理答案。现在越来越多搜索产品直接把总结放在最显眼的位置。刚开始我觉得这特别方便，后来又冒出一个疑问：如果用户都不用点进原网页，那些认真做内容的人，还能得到什么？\n\n2024年5月，Google宣布将AI Overviews扩展到美国搜索用户。这件事在我看来不仅是搜索界面改版，而是信息入口的价值分配正在变化。过去搜索主要把人带去网站，AI答案可能直接把结果留在平台内。\n\n对用户是便利，对创作者未必是好消息\n\n传统搜索需要用户自己开网页、筛选来源、对照内容。AI摘要可以减少这些步骤，在很多简单问题上确实省时间。比如查一个概念定义，看一段清晰总结可能已经够了。\n\n但内容生产有成本。有人采访、测试、拍摄和核实资料，平台再将这些信息组织成几句话。如果用户看完摘要就离开，原创者的访问量、品牌触达和广告收入可能受到影响。具体影响取决于查询类型和平台设计，但商业上的矛盾真实存在。\n\n我觉得问题不该简单理解为“AI是不是抢了网站流量”，而是要问：谁创造了原始价值？谁掌握用户入口？最终怎样让高质量内容还有持续生产的动力？这是一道产品生态题，不只是一个搜索算法问题。\n\n直接给答案，更应该把证据讲清楚\n\nAI摘要很容易给人一种错觉：只要写得流畅，看起来就像已经核实过。可现实中，两个网页可能讨论的是不同国家的政策，或者一份信息已经过期，摘要却把它们合并成了一个结论。\n\n如果是旅游景点开放时间，弄错了可能白跑一趟；如果是合同条款或办事政策，代价可能更大。所以我认为AI搜索产品应该提供清楚的原始出处、时间信息和适用条件，让用户能从结论方便地回到证据。\n\n我会把“答案是否能找到”与“答案是否可核查”拆开评测。前者衡量速度和便利，后者衡量信任。缺少后者，产品就容易在重要场景里失去用户。\n\n内容创作者应该怎么调整？\n\n这是我最关心的一部分，因为AI已经能快速写出大量结构完整的科普文章。假如我们只是换个说法解释公开知识，确实可能很容易被摘要替代。尤其那种没有个人实践、没有新事实、只靠堆关键词的内容，价值可能越来越薄。\n\n但我不认为因此就不值得写文章。恰恰相反，更值得写的是自己的观察、真实测试方法、失败复盘和可以被别人验证的结论。比如同样介绍五款AI写作工具，单纯罗列功能很快就过时；如果给出相同任务、比较修改成本、说明自己为什么作出选择，读者更容易获得不可替代的帮助。\n\n我也会尝试把文章从“读完就走”变成“读完还能用”：附上评估表、流程方法、测试问题、实践模板。这样价值就不只是被阅读，还有机会被反复使用。\n\n如果我自己做内容，应该怎样避免变成“可替代的摘要”？\n\n我会给每篇文章多加一层自己能负责的东西：一次亲手测试、一套可操作的方法、一个明确的反例，或者对不同方案作出有依据的取舍。读者看完后能够真正解决问题，而不只是又知道一个概念。\n\n比如写AI模型评测，与其列出十家厂商的官方成绩，不如设计五道真实的产品任务，解释为什么这样测试，哪些结果与宣传不同。这个过程更费时间，却也更接近原创内容的价值。未来如果搜索入口继续变化，我希望读者记住的是我提供的判断方式，而不是一段随时能被AI概括的资讯。\n\n我还会把用户的实际需求分开：查询概念时，一段摘要可能足够；购买昂贵产品时，用户往往需要多方比较；制定重要决策时，还需要验证证据。搜索产品不该把这三种场景都压成同一种回答。对内容创作者来说，也需要选择自己真正能为哪类用户解决更深的问题。\n\nAI搜索最终要解决谁的信任问题？\n\n我希望未来的搜索更快，但不希望它把资料来源变成黑箱。用户需要简单答案，创作者需要合理曝光，平台需要可持续商业模式，这几方的利益未必天然一致。\n\n从产品经理视角，我更愿意设计“结论—证据—原文”的层级：简单问题先给摘要，关键事实随时可展开核查；复杂问题明确提示信息不足；内容作者得到适当的归属与展示方式。\n\n这件事给我的提醒是：越容易生成内容的时代，越应该珍惜真实信息的生产者。 AI能降低寻找答案的门槛，但我们仍需要有人去观察世界、提出问题、做实验、核实事实。方便不应该以牺牲信息生态的长期健康为代价。"}, {"id": "ai-06", "date": "2024-12-05", "title": "AI合规不是上线前盖个章，而是产品从第一天就要做的设计", "summary": "从欧盟AI法案与NIST框架看可信AI的成本", "body": "一谈AI合规，我以前容易想到厚厚的合同、法律条款和上线前的审批流程，好像那是法务和安全团队的工作，产品经理只需要把功能做出来。但换个角度想，如果一款AI招聘工具从设计第一天就决定“自动淘汰候选人”，等到上线前才讨论公平和申诉，很多核心功能恐怕都要推翻。\n\n2024年欧盟《人工智能法案》生效，美国NIST也发布了生成式AI风险管理相关资料。我对这些事件的理解不是“AI又多了几道手续”，而是AI产品经理应该更早问一句：这套系统一旦判断错误，会影响谁？\n\n同一个模型，用在不同地方，风险差很多\n\n让AI把会议纪要改得通顺，和让AI辅助判断求职者是否获得面试机会，使用的可能是同类模型，后果却完全不同。前者写错了，多半可以改；后者如果误判，可能影响一个人的职业机会。\n\n所以我不赞成只根据“是不是大模型”“是不是知名厂商”来确定风险等级。更有用的方式，是观察使用场景、数据类型、决策影响、错误后果。一个技术能力很强的模型，也未必适合直接处理高影响的判断。\n\n还要注意，不同国家和地区的法律要求不同。产品经理应该与专业合规人员合作识别适用规则，不能拿一份海外法规清单就默认国内业务都照着做。\n\n合规其实会改变产品长什么样\n\n假设我要做招聘辅助产品，如果把功能简单写成“上传简历，AI给候选人打分”，看起来效率很高，但真正做PRD还需要一连串问题。\n\n数据从哪里来？哪些字段与岗位直接相关？模型建议是否会误导面试官？如果候选人要求更正信息，入口在哪里？系统是不是允许某个工作人员下载所有简历？决定权到底在模型手里，还是在人类招聘负责人手里？\n\n这些问题不是页面做完再补的一行提示文字。它们直接影响数据结构、权限设计、界面提示、操作日志和测试范围。比如只展示一个“85分”，可能造成虚假的精确感；改成分项证据、缺失信息和人工复核入口，产品逻辑就不同了。\n\n我越来越觉得，安全不是给好产品加一圈护栏，而是好产品本身需要具备的结构。\n\n我会先做一张“后果清单”\n\n对每个AI功能，我会先写清楚四件事：它能做什么、可能错在哪里、错了谁受影响、谁有权纠正。如果影响只是文案风格，流程可以轻一些；如果涉及金钱、隐私、就业或者重要公共服务，就需要更严格的检查、审批与记录。\n\n还有一个容易被忽略的点：模型回答中的“自信语气”不是可信证明。一个让用户无法看出处、无法纠错、无法转人工的系统，就算测试集准确率不错，也很难让人安心使用。\n\n我不希望“合规”只剩下无法理解的用户协议\n\n现实中还有一种很容易自我安慰的做法：产品把所有权限写进很长的条款，用户点了同意，就认为风险已经解决。但用户到底知不知道系统会读取什么、会自动做什么？如果没有真正理解，形式上的授权可能无法建立信任。\n\n如果设计敏感数据功能，我会让重要选择尽量发生在用户能够理解的场景里。例如第一次上传履历时解释用途，在自动生成候选人建议时说明局限，涉及正式决定时提供复核入口。比起让用户一次勾选所有内容，我更认同清楚、适度、可撤销的授权体验。\n\n我觉得还有一种常见误区：把风险提醒写得越多越好。事实上，如果每个操作都出现一长段看不懂的声明，用户可能习惯性跳过。真正有效的提示应该与眼前决策有关，告诉用户具体风险和可选动作，而不是把所有责任塞进一份冗长协议。\n\n限制能力，不一定是在拖慢创新\n\n有些团队担心限制太多会让产品失去竞争力。我反而认为，在高要求行业，合规和信任可能就是进入市场的门票。企业采购AI系统时，往往不只问它会不会做，还问数据存在哪里、权限如何管理、出了事故能否追踪。\n\n当然，也不能把所有任务都设计得像办理重要审批。过重的控制会增加成本，甚至把用户逼回手工流程。关键是按风险分级，而不是一刀切。\n\n对我来说，AI合规最重要的启发是：产品经理不必充当法律专家，但必须理解自己设计的功能正在影响什么人。 越早把风险和责任想清楚，越有机会做出能够长期运行、真正被信任的AI产品。"}, {"id": "ai-07", "date": "2024-12-19", "title": "AI已经能自己点鼠标了，为什么还不能放心交给它办事？", "summary": "从Claude Computer Use到高风险行动审批", "body": "以前用AI，我总觉得自己像个操作员：AI告诉我应该去哪儿点，我再照着做。2024年Claude展示Computer Use能力之后，这个关系开始变化，AI可以观察屏幕、移动鼠标、点击按钮；2025年Operator等探索也把“替人操作网页”推到了公众视野。\n\n刚看到这类功能时，我会觉得非常方便。但认真想一想，马上出现一个问题：让AI知道下一步该点什么，与允许AI替我真的点下去，是完全不同的责任。\n\n一旦动手，错误就不只是说错一句话\n\n假设AI告诉我“可以在这个页面申请退款”，我还能核对订单。如果它直接替我提交退款请求，甚至填错账号、重复操作，后果就已经进入真实业务。\n\n而网页不像程序里的固定规则。按钮会移动，弹窗会突然出现，网速会变慢，界面可能因为用户权限而不同。甚至有页面文本可能试图诱导Agent执行与用户目标无关的操作。\n\n因此，我不太认同“能识别屏幕、能点击按钮，就等于拥有可靠执行力”。电脑操作Agent不仅需要视觉理解，还需要知道每一步的目标、限制、权限与完成条件。\n\n我会把行动分成三个等级\n\n第一类是建议：AI告诉用户应该做什么，人自己操作。第二类是准备：AI可以填写草稿、整理材料，但最后一步等待用户确认。第三类才是获准执行：在明确权限和范围内完成可追溯的操作。\n\n例如整理公开网页资料、批量格式化非敏感文档，可以先尝试自动执行。发送正式邮件、改动客户数据、支付和删除文件，则应该有清晰的确认机制。真正合理的体验，不是每点一次按钮都弹窗，而是在关键不可逆动作前给用户决定权。\n\n我尤其希望产品能把“将要执行的动作”用通俗语言显示出来。用户不需要理解技术术语，只需要知道：它现在要修改哪份资料，修改后会怎样，是否可以撤回。\n\n一个90%成功率的Agent，也可能不可用\n\n假设自动报名助手完成了90次成功报名，另外10次失败。只看任务成功率似乎还不错，可如果这10次里出现了重复付款、上传错证件或者提交给错误机构，实际风险就很高。\n\n所以评测不能把所有失败当成同样的减分项。我会单独记录：普通超时有多少，能否重试；错误填写有多少，能否恢复；涉及资金或隐私的严重错误是否出现。甚至一次高风险误操作，也可能决定产品当前不应该上线。\n\n还有一个工程细节值得产品经理了解：重复点击“提交”不能让同一笔付款发生两次。涉及外部写入时，产品需要考虑防重复执行、状态检查、操作日志和故障后的恢复机制。这些听起来像研发问题，其实都影响用户能不能放心把任务交出去。\n\n对“撤销”这件事，我会格外认真\n\n很多产品在演示自动化时，只展示顺利完成的路径。可现实中用户最担心的，往往是出错之后能不能收拾。若AI只是把资料填进草稿，撤销很容易；如果已经发送邮件、提交表单甚至付款，补救成本就完全不同。\n\n我会在需求阶段把操作分成可撤销、有限可恢复和不可逆三类。第一类允许较多自动化；第二类提供操作记录和补救方案；第三类必须在执行前获得明确确认。这样做不是阻碍Agent工作，而是避免把用户推到一个自己无法控制的结果里。\n\nAI真正成熟，也许体现在它愿意停下来\n\n如果让我设计一个代办Agent，我最希望看到的不是它一路狂点几十个按钮，而是它知道什么时候不该继续：信息不够，主动问；目标不明确，暂停确认；权限不够，不绕过限制；任务结束，给出可核对的结果。\n\n这个思路也改变了我对Agent的评价标准。过去可能问“它帮我点了多少次”，以后更该问“它有没有正确完成任务，出了问题我能不能发现并控制”。\n\n我对电脑操作AI是期待的，因为它有机会替我们承担大量机械步骤。但能替人行动，不代表可以替人承担全部后果。一个值得信任的AI助手，既要会做事，也要会请示、会停止、会交还控制权。"}, {"id": "ai-08", "date": "2024-12-28", "title": "AlphaFold拿到诺奖之后，AI的下一站还只是聊天吗？", "summary": "从蛋白质预测到科学工作流的产品价值", "body": "聊到AI，大家最容易想到的是写文章、做PPT、生成图片。可2024年诺贝尔化学奖中与蛋白质结构预测相关的成果，让我意识到，AI真正重要的价值可能不只在于帮我们更快完成办公任务，它还可能改变人类研究世界的方法。\n\n2024年Google DeepMind发布AlphaFold 3相关研究，扩展了对生物分子结构及相互作用的预测。同年，Demis Hassabis和John Jumper因蛋白质结构预测方面的工作分享了诺贝尔化学奖。这些进展很值得关注，但我觉得也最容易被误读。\n\n科学AI不是“更会聊天的专家”\n\n如果一个聊天模型说“我认为这种药物可能有效”，我们不能因此就把它当成科研结论。科学研究需要明确可测量的对象、可靠数据和实验验证。蛋白质结构预测的价值，是帮助研究者探索和检验假设，而不是一句话直接完成药物研发。\n\n我会把科研流程想成一个很长的链条：提出问题、选择候选方案、进行计算预测、设计实验、收集证据、反复验证。AI能够在某些环节显著提高效率，但不能自动跨越所有步骤。特别是实际生物实验、临床验证与监管要求，都有自己的标准。\n\n这给AI产品经理的提醒是，别把预测结果包装成已经被证明的事实。模型可以为科研提供线索，但产品必须清楚告诉用户：哪些是计算结果，哪些已经经过实验，哪些仍有不确定性。\n\nAI改变的也许是“先试什么”的顺序\n\n我觉得科研AI特别有价值的一点，是帮助人从大量可能性中挑选值得优先验证的方向。假设实验室有上万种候选分子，不可能无限制地全部试一遍。如果计算系统能更好地筛选、排序，就可能减少一部分盲目探索。\n\n但“预测更快”“实验次数更少”“最终发现更多有效成果”，是三个不同层次的目标。一个模型让实验室少做了很多测试，不代表它必然增加了最终成功的研究数量。省下来的时间是否有价值，要结合验证质量和实际研究成果一起看。\n\n如果做这类产品，我首先想问科学家：你目前最耗时间的是哪一步？数据准备、候选筛选、实验记录，还是跨团队复现？只有找到真实瓶颈，才知道AI应该放在哪里。\n\n专业产品的好坏，不能拿聊天体验当标准\n\n很多AI产品热衷做漂亮的对话页面，但在科研场景里，用户可能更在意能否批量处理数据、导出结构、重复运行同样实验、记录模型版本和追溯计算过程。\n\n假设一个预测工具每次给出很漂亮的三维图，却无法导出研究团队需要的文件格式，或者半年后无法复现之前的结果，科研人员未必愿意长期使用。反过来，一个界面很朴素的系统，只要准确、稳定、方便进入既有研究流程，就可能更有价值。\n\n所以我越来越不想把AI应用理解成“给每个行业做一个会聊天的机器人”。很多真正有价值的机会，可能藏在行业工作流程中一个非常具体的步骤里。\n\n科学成果真正走向商业，中间还有很长一条路\n\n这类新闻经常让人想象新药研发会突然大幅提速。但研究工具即使提升了某项预测能力，实验设备、专家判断、数据质量和后续监管都不会自动消失。我更愿意把它看成一个可能改善研发环节的技术，而不是保证研究结果的魔法。\n\n从产品视角看，我会先选择可测量的小环节验证价值，比如同一批候选对象由原方法和AI辅助方法分别筛选，比较验证命中情况、研究人员花费时间和最终实验成本。只有这样的数据，才能让科研团队决定是否把工具纳入日常流程。\n\n我会怎样验证科学AI的产品价值？\n\n我不会只展示几个漂亮案例，而会和领域专家共同设计评测：系统适用哪些对象，失败样本有什么共同特征，输出的不确定性如何呈现，是否能够复现同一结果，科研人员还需要多少额外工作才能进入下一步实验。\n\n如果系统节省了一天筛选时间，却让实验人员花三天核实错误候选，那就不叫真正增效。要把模型预测与后续人工、实验成本一起计算。\n\nAlphaFold给我的最大启发，不是“AI很快就能解决所有科学难题”，而是智能可以进入知识发现的过程中，帮助人类更有方向地探索未知。这也提醒做AI产品的人：不要只盯着最容易演示的聊天功能，应该去寻找那些专业、具体、能够被验证的真实问题。"}, {"id": "ai-09", "date": "2025-01-23", "title": "DeepSeek-R1带来的冲击：便宜的模型会让AI产品更容易赚钱吗？", "summary": "从模型供给变化看真正的单位经济模型", "body": "2025年DeepSeek-R1受到大量关注的时候，我看到不少人讨论模型的能力和价格。站在普通用户角度，模型更强、更便宜当然是好消息。但如果从AI产品经理角度想，我会再问一句：模型费用降了，做AI产品就更容易赚钱吗？\n\n答案并不一定。因为我们经常把“调用一次模型的价格”误认为“完成一次业务的总成本”，这两笔账其实差得很远。\n\n便宜的是模型调用，不一定是整个服务\n\n举个假设案例。一家企业每天处理大量客服咨询，原来每次AI回答的模型调用费用较高，换用更便宜的模型之后，账面上节省了一半。听起来非常成功，但如果新方案需要更多人工审核，用户也常因为答非所问而反复咨询，最后企业可能没有省下多少钱。\n\n我会把一次完整服务拆成几笔账：模型调用、检索资料、工具运行、服务器与维护、人工复核、失败返工。还要考虑一个容易被忽略的成本——错误答案造成的用户投诉和业务损失。\n\n所以我不太喜欢只拿“每百万Token单价”比较产品方案。价格当然重要，但它只是成本清单的一行。\n\n真正应该算的是“每个有效结果多少钱”\n\n假设两款模型处理同样的100次售后咨询。A方案总成本300元，成功解决60个；B方案总成本400元，却解决了90个。A更便宜，但如果只按成功解决的问题计算，B的单位有效成本反而可能更有优势。\n\n这是一个方便理解的假设，不是某个模型的实测数据。现实中还需要区分难题和简单题、客户满意度、处理速度和人工介入。如果把所有问题都简单平均，很容易得出错误结论。\n\n我最想让自己养成的习惯，是先定义“成功解决”究竟是什么：是不是用户的问题真被解决？是否符合业务规则？用户是否还要找人工？只有标准确定了，成本比较才有意义。\n\n模型降价，可能带来新的产品机会\n\n不过，便宜的模型当然很重要，因为它会改变原本不划算的业务。有些小任务价值不高，过去调用模型成本太高，不值得做；现在成本下降，就可以重新评估。\n\n比如一家连锁门店每天要整理十几条顾客意见。原来请人专门汇总成本较高，若AI能稳定分类并生成待审核的趋势摘要，可能成为有价值的小功能。类似场景单次收益很小，但频率高，累积起来就值得关注。\n\n不过模型更便宜，也意味着竞争对手更容易进入。过去“我们可以接入某个强模型”可能算一个卖点；未来别人也能用相近能力，优势就必须来自真实流程、行业数据和服务质量。\n\n降价还可能改变用户对产品的期待\n\n当用户知道底层模型更便宜时，未必愿意继续为一个简单聊天框支付很高的费用。这会迫使产品经理重新解释收费理由：是因为节省了人工流程？还是提供了专业数据、可靠接口和售后支持？\n\n我会尝试把收费与实际任务联系起来，而不是只出售模糊的“高级AI额度”。例如企业采购一个报表整理工具，更关心每月能节省多少人工核对工作、错误能否追踪。成本下降应该成为提高用户价值的机会，而不是只让价格战越打越激烈。\n\n如果要比较利润，我还会关注客户是否因为效果改善而续费。一次调用省下一分钱，与让一位客户连续使用三个月，价值可能完全不同。模型成本影响毛利，但稳定解决问题的能力影响收入和留存。两条线需要一起看。\n\n我会做一场“小范围替换实验”，而不是全面迁移\n\n如果企业正在使用原来的模型，我不会因为新模型的新闻热度就建议立刻切换。我会从真实任务中抽样，设置相同输入和评价标准，比较回答质量、错误类型、人工修改时间、响应速度和运行总费用。\n\n如果新模型只适合简单任务，那就先替换这些任务。复杂或高风险问题仍可保留其他方案。必要时，系统可以根据任务类型选择合适模型。这样的设计看似不够激进，但更容易控制风险。\n\nDeepSeek-R1带来的启发，我认为不只是一个模型取得关注，而是让更多人看到模型供给正在发生变化。AI产品经理如果只会追逐“哪家最强、哪家最便宜”，很容易跟着市场情绪跑。真正的竞争力，是把模型能力变成成本可控、结果可靠的业务服务。"}, {"id": "ai-10", "date": "2025-02-18", "title": "MCP为什么重要？AI时代真正缺的也许不是模型，而是连接", "summary": "从协议标准化到企业工具与数据权限", "body": "第一次接触MCP时，我差点把它当成又一个需要记住的技术名词。后来越研究越觉得，它讨论的其实是一个很现实的问题：AI已经很会理解我们的要求，可为什么真正想让它替我们做事时，总会卡在“拿不到数据、用不了工具”这一步？\n\n2024年11月Anthropic提出Model Context Protocol，简称MCP，试图为AI应用与外部工具、数据的连接提供更统一的方式。它不像新模型发布那么容易让普通用户感到惊艳，却可能影响很多AI产品的开发效率。\n\n会回答问题，和能完成工作，是两回事\n\n假设我对AI说：“把上周客户的投诉整理一下，挑出最紧急的三个问题，放进项目管理工具里。”这句话语言上并不难理解，但真正执行涉及客户反馈在哪里、哪些工单属于上周、优先级如何判断、能不能创建任务。\n\n一个没有工具和数据接口的模型，即使答得很流畅，最多也只能给出操作建议。要做成真正的工作助手，必须让它与业务系统发生可靠连接。\n\n过去每个AI应用对接每个工具，都可能需要单独开发。MCP尝试减少这类重复连接成本。但我理解它更像统一插座的设计思想：插头更标准，不代表插上去的机器就一定安全、一定好用。\n\n接口统一，为什么还不够？\n\n很多产品演示会强调“已经接入十几个工具”，听起来能力很强。但我会问：这些工具拿到的权限是不是过大？调用失败怎么办？工具返回的信息能不能信？有没有操作记录？\n\n例如，一个采购助手原本只是查询供应商报价，完全没必要默认拥有修改收款账号的权限。读取和写入、草稿和正式发布，风险等级也不一样。工具连接得越广，产品越需要清楚划分授权边界。\n\n还有一个更隐蔽的问题：外部网页或文档可能包含错误信息，甚至夹杂试图诱导AI越权操作的文字。模型应该把它当作待分析的数据，而不是系统命令。否则，“连接世界”就可能变成“任由外部内容指挥AI”。\n\n如果让我给一个MCP项目写需求\n\n我会先不写“支持多少种服务器”，而是从用户任务开始。首先确定用户要完成什么；然后列出完成任务必需的最少工具；接着把每个工具的读取范围、写入条件、失败返回和日志要求写清楚。\n\n比如做一个客户反馈整理助手，第一版只读工单和生成待审核的任务草稿。只有用户确认后，才真正写入项目系统。如果第三方工具连接中断，应该提示尚未保存，而不是假装已经完成。\n\n测试时也不该只看连接成功率。我更想知道整条任务有没有完成、用了多少次调用、是否发生错误写入、出现异常后能否恢复。连接标准是基础设施，用户真正购买的依然是可靠结果。\n\n接得越多，越要考虑“最少必要”\n\n我不认为一个Agent接入二十个工具就一定比接入三个更优秀。工具越多，模型选错工具、权限被误用、结果相互冲突的可能性也可能增加。用户只想整理待办，却被要求授权整个邮箱和网盘，这样的体验很难建立信任。\n\n所以我会优先做少量高价值任务，把流程真正跑通。只有当新增连接能够明显提高任务完成率，才扩大接入范围。同时给用户一张清晰的工具清单，告诉他系统能访问什么、刚刚执行了什么，以及怎样一键撤销授权。\n\n我还会把工具之间的依赖画成一张简单流程图：哪一步读取资料，哪一步形成判断，哪一步允许写入。假如第三步失败，前两步的结果还在不在？能不能安全重试？这些问题不漂亮，却能决定一个连接方案能不能走出Demo。\n\nMCP最有价值的地方，是改变开发协作方式\n\n模型、业务数据和工具服务如果能够按照共同协议协作，团队就有机会减少大量一次性的集成工作，把精力放在产品体验上。但标准化并不会自动修复企业混乱的数据字段，更不会替企业制定权限制度。\n\n在我看来，MCP值得学习，不是因为产品经理必须背下协议的每个字段，而是要理解AI产品的能力不只来自模型本身。能不能把正确的数据、正确的工具，在正确权限下交给模型，往往决定了一个Agent能不能真正办成事。"}, {"id": "ai-11", "date": "2025-04-10", "title": "一群Agent一起工作，就一定比一个Agent聪明吗？", "summary": "从A2A和多Agent研究理解团队协作的真实成本", "body": "看到“AI团队”这个概念时，我很容易兴奋：一个Agent做调研，一个写方案，一个审核，最后由主管Agent把结果交给我。听起来像免费拥有一支小团队。但再仔细想想，现实中多几个人不一定让项目更快，AI Agent也是同样的道理。\n\n2025年Google介绍A2A协议，Anthropic也公开了多Agent研究系统的经验。这让我开始区分两件事：让多个Agent能够互相发消息，是技术能力；让它们有效完成同一个目标，才是产品能力。\n\n不是所有任务都值得拆成团队\n\n假设我要写一条活动通知，内容就两百字。如果安排研究Agent、文案Agent、审核Agent轮流处理，每次交接都要传递上下文，不仅更慢，还可能把原来简单的语气改得面目全非。\n\n但如果任务是研究一个新市场，情况就不同了：竞争对手、目标客户、政策环境和渠道情况，可以相对独立地查找。多个Agent并行探索，有机会减少总耗时。\n\n所以我会先问任务能不能拆，拆开后能不能独立验收。没有明确边界的任务，只是把原本一个模型里的混乱，转移到多个模型之间。\n\nAI团队最怕的不是没人干活，而是没人负责\n\n设想三个Agent共同做活动方案。市场Agent建议把预算花在广告上，财务Agent发现预算超支，策划Agent却没有收到这条约束，仍然写出高成本方案。最后主Agent如果只是把三份文字拼起来，成果就可能互相矛盾。\n\n现实团队也会遇到这种问题，但人能开会解释，AI系统需要更明确的任务契约：每个人交付什么、依据是什么、谁审核冲突、什么条件下必须返工。对于多Agent产品，我认为“会分工”远远不够，关键是“能收敛到同一个正确结果”。\n\n我会让每个子Agent输出四个固定部分：做了什么、依据是什么、还不确定什么、需要下一步做什么。主Agent不能只看一段漂亮摘要，还要判断各部分是否遵守同一预算和目标。\n\nA2A解决沟通标准，却不会自动提供管理能力\n\nA2A等协议尝试让不同Agent系统更容易互相发现能力、交换任务。这很重要，就像公司里的团队终于有了共同的文件格式和沟通渠道。\n\n但大家都能发消息，不代表项目就会成功。一个产品仍然需要任务规划、权限管理、进度追踪、错误恢复和成本控制。特别是涉及外部工具时，每个Agent到底能读取什么、能修改什么，不应该只靠角色描述去约束。\n\n例如一个Agent负责预算估算，就未必需要拥有付款权限。一个Agent负责核对资料，也不意味着可以擅自发布最终报告。把角色权限设计清楚，比给它起一个好听的职位名称更重要。\n\n我还想提醒自己，Agent团队不是人类公司的缩小版\n\n给Agent起名叫经理、研究员、审计员，很容易让我们产生“它们会像人一样自动协商”的想象。但这些角色本质上仍是由模型、工具和规则构成的系统。它们可能重复犯相似错误，也可能因为共享同一错误资料而形成虚假的一致意见。\n\n所以我不会把“多个Agent都同意”当作事实已被证明。如果重要结论需要独立核验，就应该设计不同的数据检查方式，而不是只让几个使用相同证据的模型互相点赞。好的AI团队不是演一场公司会议，而是真的把任务质量提高。\n\n在演示AI团队时，我会特别留意“失败时怎么办”。一个Agent超时，整个任务是否卡死？其中一份资料被证明错误，主Agent会不会撤回相关结论？如果必须让人重新协调全部流程，那所谓自动协作的收益就要打折。把异常处理写进设计，才像真正的团队管理。\n\n如果让我做多Agent产品，我会先拿单Agent对照\n\n我会准备同一批任务，让单模型、固定工作流和多Agent方案都跑一遍。最后对比的不只是结果质量，还要看总成本、人工改动次数、任务完成时间，以及出错后能不能发现责任环节。\n\n如果三个Agent交付的结果只比一个Agent好一点，却多花数倍调用费，产品未必适合。相反，如果多Agent能把长研究任务拆开、并行完成，还能显著降低人工整理成本，才有理由增加系统复杂度。\n\n我对未来Team Agent很期待，但不会因为“团队”两个字就默认更聪明。真正有竞争力的AI团队，不在于成员数量，而在于目标清楚、分工合理、结果可验收。"}, {"id": "ai-12", "date": "2025-05-22", "title": "AI会写研究报告之后，真正稀缺的是什么？", "summary": "从Deep Research看信息搜集、证据链与判断权", "body": "以前要研究一个陌生行业，最麻烦的往往是查找资料、打开网页、复制内容、整理成文档。2025年Deep Research这类工具出现以后，AI开始能承担更长链条的信息搜集与汇总任务。看到一份排版完整、带着许多引用的报告，我也会感到方便，但随后就会警惕一个问题：报告写得像专家，真的就能拿来做决定吗？\n\n在我看来，AI降低了收集资料的门槛，却把另一种能力变得更重要：分辨什么是真证据，什么只是看起来很专业的文字。\n\n找到很多信息，不等于研究问题得到回答\n\n假设一家企业考虑进入某个城市的养老服务市场。AI很快整理出人口数据、行业报告、竞争企业和政策介绍，看起来内容很丰富。但老板真正关心的可能只有一句话：我们现在进去，有没有机会做好？\n\n这个问题不是多搜十篇文章就能回答。还需要判断谁会付钱、哪些人真的愿意购买、服务人员从哪里来、单个客户的成本是多少，以及企业有什么独特资源。\n\n所以我认为，一份好研究报告应该从决策问题出发，而不是从“能搜到什么资料”出发。研究越是宏大，越容易被信息量掩盖真正的判断。\n\n为什么我不再轻易被“引用很多”说服\n\n一段结论后面跟着五条链接，看上去很可信。但仔细点开，可能有的网页已经过期，有的只是在转述另一篇新闻，还有的根本没有证明那个结论。\n\n例如报告写“当地家庭愿意为上门养老服务支付某个价格”，引用的却可能只是一份全国调查；全国数据不等于目标城市，也不等于具体付费意愿。AI如果省略了这些限制，结论就会显得比证据更确定。\n\n我会要求重要结论必须能够回到原始材料，并标记时间、地域和适用条件。对于拿不准的事情，就明确写“待验证”，而不是为了让文章完整而猜测。\n\n研究助手真正应该提供的是“判断过程”\n\n如果让我设计一款AI行业研究产品，我不希望它只输出最终PDF。我更希望用户能看到：当前采用了哪些假设、哪些证据支持、哪些观点互相冲突、哪些数据缺失。\n\n假设系统建议开设十家门店，它应该允许我修改客流量、客单价、人力成本，再看看建议是否发生变化。这样用户获得的不是一个神秘结论，而是一套能够讨论和修正的分析过程。\n\n我还会增加一个功能：专门寻找反证。比如让系统问“什么情况发生时，这项投资判断会失败？”因为一味替我们搜集支持原观点的资料，很容易让研究变成包装观点的工具。\n\n报告最应该暴露的，可能是尚未确定的部分\n\n我们常把研究报告写得越完整越好，好像留白意味着工作不认真。但在复杂商业问题中，一份诚实列出未知项的报告，往往比给出所有答案更有价值。\n\n比如准备开新门店，真正值得高亮的可能是“当地愿意付费的人数尚未验证”“某项成本只能参考其他城市”。我会把这些未知项整理成下一步调研清单，优先验证最可能推翻结论的假设。这样，AI报告就不是一个终点，而是一个帮助团队安排后续行动的起点。\n\n我尤其想训练自己在阅读报告时先问一句：“如果结论是错的，我会在哪里发现？”如果整个报告只支持一种声音，没有标出不同来源之间的冲突，就说明还需要补充研究。这种反证意识，比报告字体统一、图表精美更能保护重要决策。\n\nAI越能写报告，人越要会提问题\n\n过去一个人完成研究可能需要大量机械搜集工作。现在这些步骤有机会被加速，但决策责任并没有转移给模型。研究人员仍然要确认任务范围，排除错误证据，与真实客户交流，最终承担选择的后果。\n\n对于AI产品经理，我觉得最值得练习的不是让AI写二十页报告，而是提出三个很具体的问题：这份报告要支持哪个决策？哪一项证据最可能改变结论？有哪些关键假设仍然没有验证？\n\n如果回答不了，内容再长也只是信息堆积。\n\n这让我对“知识工作自动化”有了更清楚的看法：未来稀缺的可能不是把材料写完整的人，而是能定义问题、辨别证据、敢于修正判断的人。 AI帮助我们更快走到决策门口，但推门之前，还得知道自己要去哪里。"}, {"id": "ai-13", "date": "2025-07-17", "title": "AI能帮你写完整个App，产品经理是不是更不重要了？", "summary": "从Claude Code和Codex看软件生产方式的重构", "body": "最近看AI编程工具的演示，很容易产生一种冲动：只要把想法说清楚，几分钟就能有一个能点的页面，那产品经理是不是也不用那么重要了？但我越研究这类工具，反而越觉得另一个问题变得突出：做出东西越来越容易，我们还知道什么值得做吗？\n\n2025年Claude Code、Codex等编程Agent的出现，让AI不再只是补全几行代码，也开始尝试阅读项目文件、修改程序、执行开发任务。这是工作方式的变化，但“能跑的Demo”和“能交给真实用户使用的产品”之间，仍然有很大距离。\n\n以前的瓶颈是做不出来，现在可能是做得太快\n\n过去验证一个想法，可能要排研发时间、画原型、写前端，成本让团队不得不克制。现在输入一段需求就能看到界面，很容易每出现一个点子就加一个功能。\n\n例如一款员工考勤App，看起来不过是登录、打卡、统计三个页面，AI很快可以做出样子。但如果遇到夜班跨天、请假抵扣、补卡审批、不同门店权限和工资核算，问题就来了：这些规则谁定义？发生异常时谁解释？\n\n模型会写代码，不代表理解企业所有隐含业务规则。需求越模糊，生成得越快，后面返工也可能越多。所以我现在觉得，AI编程不是取消需求分析，而是放大需求是否清楚带来的差异。\n\n产品经理不能只说“我要一个什么功能”\n\n我会尝试把需求写成更完整的任务描述。先写清楚谁在使用、在哪个场景使用、核心目标是什么；再列出数据来源、权限限制、异常情况和验收标准。\n\n比如不说“做一个订单管理系统”，而说“店员能查看当天订单，只能修改自己门店尚未完成的订单；管理员能查看汇总；重复提交不能产生重复记录；网络中断后需要明确提示保存状态”。\n\n这样，AI编程工具即使仍然会犯错，我们也更容易判断它错在哪里。一个清楚的验收标准，比几十页看似详细却没有边界的需求描述更有价值。\n\n能点击的页面只是开始，不是上线证明\n\n真实用户不会只按演示脚本操作。他们会输入奇怪的内容、反复点击、断网、上传错误文件，甚至在多个设备上同时使用。系统还要考虑数据安全、权限控制、依赖升级和故障恢复。\n\n因此，AI写出的代码需要测试和审查。产品经理虽然不一定亲自完成全部工程审计，却应该推动团队明确哪些路径必须验证、哪些错误不可接受。尤其涉及资金或个人信息的功能，不能因为Demo看起来顺畅就匆忙开放。\n\n我还会区分“技术验证”和“用户价值验证”。前者证明某个方案能实现；后者要确认用户真的有这个问题，并且愿意持续使用。两种验证缺一个，产品都可能失败。\n\n我会把MVP理解成验证问题，而不是展示代码能力\n\n现在几小时做出一个可点击原型已经不算特别稀奇，但如果用户只是说“挺好看的”，并不证明需求成立。真正的MVP应该让我们发现：目标用户愿不愿意完成核心任务？现有替代方案有什么不便？他们愿意付出时间或费用吗？\n\n如果我做一个预约App，会优先让用户完成一次真实预约，并观察失败在哪里，而不是先增加积分、社区、AI推荐等功能。AI把试错做得更便宜，反而应该让我们更频繁地面对真实反馈，而不是更快地堆砌想象中的需求。\n\n做原型时我也会保留一个“现在不做什么”的清单。比如先验证预约是否顺畅，就暂时不做会员、积分和复杂推荐。这个清单不是偷懒，而是防止开发能力突然变强以后，团队被无限增长的需求牵着走。\n\nAI让产品经理的工作往更前面、更后面延伸\n\n更前面，是判断是否值得做：这个需求有多痛、谁愿意付费、最小版本应该保留什么。更后面，是设计交付验收：任务是否完成、出现故障怎样恢复、上线后用什么指标评价。\n\n技术门槛下降，可能让更多人变成产品创造者，但也会让不必要的产品和功能更容易出现。这时候，产品经理的价值不会自动消失，而是需要从“协调开发功能”转向“定义问题并验证结果”。\n\n如果让我用一句话总结AI编程时代的PM能力，我会说：过去要证明想法能被实现，未来更要证明这个想法值得被实现。 代码变快只是手段，用户愿意用、企业值得做，才是结果。"}, {"id": "ai-14", "date": "2025-09-11", "title": "AI视频从“能动”到“能配音”，内容行业的门槛真的消失了吗？", "summary": "从Veo 3看制作成本、真实性和品牌资产", "body": "以前看到AI生成的视频，我通常最先关注画面是不是逼真。后来发现，内容生产真正复杂的地方远不止画面：人物要保持一致、声音要匹配情境、信息不能胡编，最后还要有人愿意看。\n\n2025年Google推出Veo 3，展示了视频与音频协同生成的能力。技术进步确实明显，但我不太认同“人人都会生成视频，所以内容行业没有门槛了”这种判断。更准确地说，是一部分制作环节的门槛降低了，另外一些价值反而更重要。\n\n做出一段视频，和做好一个内容账号，是两件事\n\n假设一个餐饮品牌需要为新品制作短视频。AI可以帮助构思分镜、生成镜头和声音，省去一部分拍摄与制作工作。但它无法自动知道真实菜品今天的价格、分量、口味和门店库存。\n\n如果宣传画面特别漂亮，消费者到店后却发现完全不是那样，短期流量反而可能带来投诉。品牌买的不是几秒钟炫目的视频，而是能够长期积累信任的内容服务。\n\n所以我会先问：视频要给谁看？目标是解释产品、促进到店，还是建立品牌？用户看完后应该做什么？这些问题不解决，再强的生成技术也可能只是在增加素材数量。\n\nAI降低生产成本，也可能带来更激烈的同质化\n\n当生成一段视频越来越容易，竞争对手也能使用类似工具。过去凭复杂特效获得关注的优势，可能很快就不稀缺了。大家都能生产，用户的注意力却没有同步变多。\n\n这时候我更看重几个难以完全自动化的来源：真实采访、第一手体验、长期观察、独特选题和稳定表达。比如两个人都用AI生成“某城市旅行攻略”，真正有差异的可能是一个人确实走过路线，知道哪里容易踩坑，能够给出具体且可核对的建议。\n\nAI帮助表达想法，但不自动替我们产生有价值的见解。这一点，对做公众号和短视频的人同样重要。\n\n真实性和授权，正在成为产品的一部分\n\n视频越逼真，观众越难只凭画面判断它是不是现实记录。广告、教育、新闻等场景对真实性有不同要求。生成工具需要考虑内容标识、素材授权、人物形象和声音使用许可，也要让创作者能管理可追溯的来源。\n\n另一个实际问题是连续性。一个角色在第一条视频里穿蓝衣服，下一条突然换了长相，单段效果再好，也很难用来持续做品牌内容。商业用户可能更需要角色一致、资产可复用、不同平台规格能快速适配，而不是每次随机生成惊喜。\n\n所以产品经理评测AI视频工具，不能只让评委评价“好不好看”，还要检查与真实商品是否一致、能否修改、是否可授权使用、做十条视频需要返工多少次。\n\n我会把“能生成”与“能反复生产”分开评价\n\n生成一条漂亮视频不难证明，但企业通常需要每周稳定生产，角色风格一致、修改方便、文件可交付。如果同一品牌人物每次都变样，或者文字信息难以精确修改，团队可能花更多时间返工。\n\n所以我会用一组连续任务来测试，而不是只比较最出彩的样片。比如连续生成五条关于同一产品的内容，记录人物一致性、关键信息错误率、审核用时和最终可发布比例。真正能进入业务的AI视频工具，必须经得起重复使用。\n\n如果让我做AI视频产品，我会设计完整的工作流\n\n第一步明确脚本和事实资料，第二步确定视觉规范和授权素材，第三步生成，第四步人工校对，最后发布并观察真实效果。用户需要的可能是一条从创意到交付的顺畅路径，而不是一个孤立的生成按钮。\n\n我尤其希望在生成之前就把容易出错的信息锁定，比如产品价格、门店地址、正式名称。视觉创意可以自由变化，但业务事实不能跟着随机改变。\n\n这让我对AI内容创作的判断更加明确：技术让表达变得便宜，可信的内容、独特的观点和稳定的品牌表达反而会更值钱。 视频行业的门槛没有凭空消失，它只是从一部分制作技巧，转移到了判断什么值得被制作、怎样保证内容可信。"}, {"id": "ai-15", "date": "2026-01-15", "title": "模型排行榜越来越漂亮，为什么企业反而更难选模型？", "summary": "从SWE-bench评测争议看基准分数与真实任务的差距", "body": "一开始研究模型，我也很容易被排行榜吸引：谁分数最高、谁推理更强、谁代码能力第一，好像只要找到榜首就完成了技术选型。但真正想到企业业务，我发现这条路常常走不通。一个模型会做复杂数学题，不等于能准确处理公司的售后政策；编程榜单分数高，也不代表一定适配十年前的旧系统。\n\n2026年围绕SWE-bench Verified等基准测试的讨论，让我更加关注评测本身。公开排行榜有价值，却不能直接替代企业自己的产品验收。\n\n排行榜只回答它测试过的问题\n\n任何评测都有特定题目、输入条件和评分规则。模型在这些条件下表现很好，只能说明它适合这些测试的程度。真实用户却会输入模糊问题、提供错误资料、改变目标，甚至要求系统执行外部动作。\n\n例如同样叫“AI客服”，一家企业需要处理大量物流查询，另一家要解释复杂保险条款，两者对正确率、延迟和错误代价的要求完全不同。一个统一榜单，很难同时代表这两种业务。\n\n我会把排行榜当成选候选模型的入口，而不是最后拍板的依据。真正影响上线的，是模型在自己产品里的表现。\n\n为什么评测集也可能失去参考价值？\n\n公开测试题用久了，可能与模型训练材料发生重叠；一些固定的评分规则也可能把合理但不同形式的解法判成错误。再加上模型不断更新，某份旧评测就更难代表今天真实的能力。\n\n所以评测不能一次做完永远使用。我更赞成把真实业务中出现的新错误不断加入测试集。用户今天发现模型把两个相似商品弄混，明天就应该有相应的回归用例，防止升级时同类错误重新出现。\n\n当然，也不能直接把真实用户的敏感信息丢进测试库。数据需要脱敏、授权和安全管理，评测本身也是产品运营的一部分。\n\n我会为业务建立自己的“小考场”\n\n假设我要给电商售后系统选模型。我会先整理常见咨询、模糊表达、政策冲突、信息缺失和越权请求。然后定义好每一类“什么叫正确”：必须查到真实订单、必须遵守最新规则、不能编造退款结果，必要时能够明确转人工。\n\n接着让候选模型在尽量相同的条件下测试，记录完整模型ID、提示词、知识库版本和工具配置。只改模型，不要同时改变十个条件，否则结果差了也找不到原因。\n\n评分除了准确率，还应该有人工修正成本、每个有效问题的费用和高风险错误数量。有时某模型平均分略高，但严重错误更多，就不一定适合上线。\n\n我更看重失败案例，而不是平均分\n\n两个模型平均正确率都达到不错的水平，但一种常把问题说成“不确定”，另一种偶尔会编造不存在的订单退款结果。对于售后业务，我可能宁可选择前者，因为错误的严重程度完全不同。\n\n评测时我会把错误分层：普通表达不自然、需要人工修改、违反业务规则、造成资金或隐私风险。把严重错误单独观察，才不会被平均分掩盖。对于模型选型来说，知道它在哪里失败，常常比知道它在哪里得高分更有用。\n\n我还会把对照测试做成可持续的流程，而不是选型时只跑一次。模型升级、Prompt变更、知识库更新，都需要经过同一批关键测试。这样即使模型排行榜每天变化，我们仍然能用稳定的业务标准判断自己的产品是否真的变好了。\n\n选模型的过程，也是重新理解业务的过程\n\n这是我觉得很有意思的一点。当团队认真制定评测标准时，往往会发现此前需求本身就不够清楚。比如“回答要专业”到底怎么判断？“客户满意”是否包含问题真正解决？“不能乱说”要怎么转换成具体测试？\n\n产品经理需要把这些模糊词变成可检查的行为和结果。这种能力比背出最新榜单更有价值。\n\n我现在不会再把“模型智力排行榜”当成唯一参考。企业买的不是模型分数，而是任务能够以可接受的风险和成本持续完成。 评测真正应该替用户和业务说话，而不是替模型宣传说话。"}, {"id": "ai-16", "date": "2026-03-05", "title": "AI越来越了解你，数据到底应该留在手机还是送上云？", "summary": "端侧AI、Private Cloud Compute与隐私架构选择", "body": "如果有一款AI助手真的能记住我的日程、工作习惯、聊天偏好，甚至知道哪些资料对我重要，我当然会觉得方便。但再想一步，我又会担心：这些信息到底存在哪里？是不是每次提问都要上传？谁能够查看、保存和删除它们？\n\n2024年Apple介绍Apple Intelligence与Private Cloud Compute，让“部分任务在设备端处理、部分任务借助云端算力”的思路得到更多关注。对我来说，这不只是一种技术架构，而是在提醒AI产品经理：当AI越来越贴近个人生活，隐私本身就会成为产品体验的一部分。\n\n本地处理，不是一个可以随便写上的卖点\n\n假设做一款个人日记助手，用户会记录生活、情绪和工作计划。如果所有内容都发给外部模型处理，可能获得更强的生成效果，但数据传输、存储、日志和第三方服务条款，都需要认真考虑。\n\n如果只在手机本地运行，数据外传机会可能减少，断网时某些功能也可能继续使用。但手机的算力、存储和电量有限，模型能力和处理速度可能受到影响。不同档次的设备，体验也未必一致。\n\n所以我不认同“云端一定不安全”或“本地一定更先进”的绝对判断。合理的方案取决于具体任务、数据敏感程度、设备条件以及用户对效果的要求。\n\n产品要说清楚的，是数据到底经历了什么\n\n用户可能看见一行宣传语：“我们重视隐私。”但真正需要知道的，可能是四件具体的事：哪些内容留在设备里？哪些请求会被发送？保存多久？我能不能删除或撤回授权？\n\n比如会议记录工具，如果要上传完整录音，系统应该在录音前清楚说明，并且让用户理解用途。若只需要在本地转写，为什么要上传全部音频？如果为了生成摘要需要云端计算，能否让用户选择？\n\n我会在PRD里把数据路径画出来，标注每个节点的角色、权限、保存方式和删除规则。虽然这些图不一定直接展示给用户，却会决定产品是否真正值得信任。\n\n隐私与好用，有时候需要做取舍\n\n比如一个助手要跨设备同步工作偏好。完全本地可能让不同设备之间无法自动共享；云端同步更方便，却增加数据管理责任。如果用户特别重视隐私，也许可以提供本地优先、选择性同步、敏感内容不参与长期记忆等选项。\n\n但选项不是越多越好。如果每次用户问一句话都跳出三次授权窗口，体验也会被破坏。更好的方式是默认最小必要权限，关键场景清楚提示，并提供随时查看和管理数据的入口。\n\n企业场景同样如此。一家咨询公司可能愿意为受控部署和审计能力付费，因为它处理的是客户机密；普通的公开资料总结工具，则未必需要承担同样的部署成本。\n\n让用户掌握自己的数据，也是一种产品价值\n\n假设AI助手保留了很多长期偏好，但用户不记得自己曾经授权过什么，他可能会逐渐感到不安。我希望未来的产品能像管理文件一样管理记忆：看见系统记住了什么，允许改错、暂时关闭、删除不必要内容。\n\n这不只是满足一种抽象的隐私理念，也有助于提高模型输出质量。错误的长期记忆可能让AI持续误解用户；允许纠正，既保护了用户自主权，也让系统更可靠。对我来说，真正值得信任的个性化，不是AI知道得越多越好，而是用户能够决定它该知道多少。\n\n如果让我评估一款AI助手，我会多问一层\n\n除了模型效果、价格和响应速度，我会确认其数据边界。输入是否被用于服务改进？是否有管理员权限？能否导出与删除记录？发生异常时是否留有可追踪日志？这些答案会影响产品能否用于不同业务。\n\n我认为AI越了解用户，越应该避免把信任视为理所当然。用户愿意交出更多上下文，是因为期待获得帮助，而不是默认同意无限使用个人资料。\n\n未来AI产品的竞争不一定只发生在“谁更聪明”，也可能发生在“谁更让人放心”。隐私不是功能列表底部的一行说明，而是用户敢不敢长期使用智能助手的重要前提。"}, {"id": "ai-17", "date": "2026-05-21", "title": "AI让每个人写得更快，为什么团队却可能更忙？", "summary": "从Workslop反思“产出数量”与“工作结果”的错位", "body": "以前我很容易把效率理解成速度：原来写一份报告需要三小时，现在AI十分钟生成，似乎立刻节省了两个多小时。但最近看到有关“Workslop”的讨论，我开始意识到，这只算了写报告的人，没算看报告的人。\n\n2025年以来，围绕低质量AI工作产物的讨论越来越多。它描述了一种并不罕见的现象：文件看上去非常完整，却缺少真正经过核查的信息，最后让同事花更多时间理解、追问和修正。我觉得这是AI进入企业以后特别需要警惕的效率陷阱。\n\n最容易量化的产出，不一定最有价值\n\n假设市场团队要交一份竞品分析。过去整理十页资料需要一天，现在AI能很快生成三十页，还附带表格和结论。老板看到页数增加、交付速度变快，可能觉得效率提高了。\n\n但研发同事检查后发现：竞争对手产品版本混乱、功能判断没有实际体验、价格已经过期。原本该用于产品决策的时间，最后都被拿来核对内容。\n\n这时候，材料生产速度确实提高了，但整个项目未必变快。我越来越觉得，不能只看“谁节省了时间”，还要看“他的成果有没有让下一个人更容易完成任务”。\n\nAI可能把工作量从上游转移到下游\n\n假设一份报告原来要三小时撰写、一小时审核。使用AI后，十分钟就生成了，但因为错误和模糊表述太多，需要五小时核实。只看作者就会觉得效率提高，算上审阅者反而更慢。\n\n这种问题不只发生在文章里。AI自动生成的产品需求文档、测试用例和代码都可能类似：看上去完成很多，实际缺少关键业务约束。生成环节越快，责任不清的内容越容易进入后续流程。\n\n所以我认为AI产品要衡量的是端到端效率，不是输入端的产量。真正的单位应该是有效任务，而不是文档页数、回答字数或生成次数。\n\n为什么很多团队明知道问题存在，还是会重复？\n\n因为我们的工作管理方式，常常喜欢统计可见成果：开了几场会、交了几份报告、输出了多少材料。AI恰好很擅长增加这些数字。\n\n如果团队没有定义“什么叫交付完成”，工具就可能不断生产看似完整的内容。解决办法不只是提醒大家认真检查，还要修改标准。例如竞品报告必须写明实际测试版本、资料日期、明确证据、尚未验证的观点和下一步决策。\n\n这样AI仍然可以帮助节省搜集和整理时间，但不能把“写得像真的”当作完成任务。\n\n我会重新定义团队里的“完成”\n\n如果AI只是让需求文档更长、会议纪要更快，团队可能仍然围着材料打转。我更想把交付标准写成实际行动：一个问题是否被澄清，一项决策是否形成，下一步责任人是否明确，用户的任务是否完成。\n\n例如写完一份评测报告，如果无法说明哪款模型适合当前业务、为什么、有什么风险，那么这份报告还没有完成真正的使命。让AI参与工作后，我们应该更严格地区分“内容已经生成”和“事情已经解决”，而不是放松标准。\n\n在团队里还有一个特别值得讨论的问题：谁负责核实AI生成的内容？如果作者默认审核者会检查，审核者又以为作者已经确认，错误就会顺着流程传下去。我认为每份重要交付物都应该明确事实责任和审核边界，不能因为AI参与写作就把责任变得模糊。\n\n如果让我做AI办公产品，我会优先减少返工\n\n我想做的功能可能不是“再生成十种风格的报告”，而是帮用户标出尚无出处的数字、检查不同章节是否矛盾、比较新旧版本的实质修改，并把待确认问题整理出来。\n\n例如一份PRD新增了“自动退款”，系统应该提醒权限、异常订单和业务规则是否定义，而不是只把文档排版得更漂亮。对于审批者来说，这种提醒比增加五页背景描述更有价值。\n\n我还会从接收方获取反馈：你拿到这份AI材料后，少做了什么？又多做了什么？只有把这些成本一起计算，才能知道产品是否真正帮助团队。\n\nAI当然可以提高个人表达速度，但如果只鼓励不停生成内容，组织可能会陷入另一种繁忙。我更希望AI帮我们少做无效工作，而不是让每个人更轻松地制造更多需要别人处理的工作。"}, {"id": "ai-18", "date": "2026-08-13", "title": "学生有了随身AI老师，为什么“学会”仍然这么难？", "summary": "从NotebookLM到学习成效的产品设计", "body": "学AI的过程中，我发现一个很容易发生的情况：听人解释一个概念时，我觉得完全懂了；但过两天要独立讲出来，或者换一个场景应用，就突然卡住。AI学习工具越方便，这种“我好像懂了”的错觉反而可能越强。\n\n2024年NotebookLM推出Audio Overviews，让资料可以变成便于收听的对话式内容。我觉得这类工具非常有价值，因为它降低了理解陌生知识的门槛。但它也让我思考：把知识讲得更容易听懂，和让一个人真正学会，之间到底还差什么？\n\n听懂和会做，真的不是一回事\n\n比如学习RAG，我听完十分钟讲解，能复述“先检索资料，再给模型生成答案”。但如果有人问我：一家企业的退费规定每天更新，是否适合直接使用长上下文？我可能就需要重新分析。\n\n这说明记住定义只是第一步。真正的理解往往需要迁移：换一个问题、换一个行业，还能判断原理怎么用。AI能随时生成解释，如果我们从不自己练习，就可能把“看见正确答案”误认为“已经掌握能力”。\n\n这种现象并不是AI才有的，传统学习同样可能出现。但AI让获取答案几乎没有阻力，我们就更需要主动给自己设置练习环节。\n\nAI学习助手不该永远抢先回答\n\n如果让我设计一款AI学习产品，我会先区分两种目标。用户只是临时查一个术语，那直接给清楚解释就好；用户明确想学会某项技能，就不应该每一步都把完整答案端上来。\n\n例如解一道逻辑题，系统可以先问学习者打算怎么分析，再给一个提示；仍然做不出来，就提供关键线索；最后才展示完整解法，并邀请用户换一道类似题自己完成。\n\n这样不是故意制造麻烦，而是让学习过程保留必要的思考与反馈。当然，提示层级也应当可以自由选择，不能把所有人都困在无穷无尽的提问里。\n\n不要用“聊天聊得开心”代替学习成效\n\n一款AI学习助手可能拥有很长的使用时长，用户也觉得讲解特别温柔，但他们是否真的掌握内容，需要更进一步的证据。\n\n我会用三个层次评估：学完当下能不能解释概念；换一个新题能不能独立应用；隔一段时间回来是否还记得关键方法。例如学习模型评测后，不只问“什么是准确率”，还给出一组测试结果，让用户判断为什么不能单看一个平均分。\n\n甚至我会把“越来越少依赖提示”看成一种积极变化。学习工具如果永远让用户离不开自己，不一定说明教学效果好。\n\n我还会关注AI有没有让学习者更敢犯错\n\n很多人在学习新知识时，不愿当众问基础问题。AI可以成为一个随时答疑的练习对象，这一点是实实在在的帮助。但如果助手永远只夸“你理解得很对”，就可能让人对自己的掌握程度产生误判。\n\n我希望它既能尊重初学者，也能指出具体错误。例如用户解释RAG时遗漏了权限问题，AI应该告诉他哪一步没有考虑，而不是笼统说“非常优秀”。真正有价值的鼓励，不是减少所有挫折感，而是让人在可承受的反馈中逐步变得更独立。\n\n如果用户说“给我标准答案”，产品也不应该居高临下地拒绝。关键是提供清楚的模式选择：查资料就直接答，学习训练就引导思考。一个真正理解用户的AI老师，需要知道什么时候帮忙节省时间，什么时候鼓励用户独立完成。\n\n用AI学习，我更愿意给自己设一套规则\n\n第一轮让AI解释，但尽量不用太多术语；第二轮自己复述，看看哪些地方说不清；第三轮找一个新的业务场景做练习；第四轮让AI指出我的理解漏洞，而不是直接重新写一份标准答案。\n\n例如今天学习Agent，就自己想一个订单处理流程，判断哪些步骤能用规则，哪些需要模型，哪些必须人工确认。做完再请AI挑错。这样的过程可能没有直接看完总结那么轻松，却更有机会形成真正属于自己的判断。\n\n我越来越觉得，教育AI的价值不该只是让学习更舒服，而应该让人逐渐拥有独立解决问题的能力。好老师不一定每次都给最快答案，有时候更重要的是让学生自己找到答案。"}, {"id": "ai-19", "date": "2026-10-22", "title": "为什么企业都在用AI，却不代表AI项目已经赚钱？", "summary": "从2026 AI Index看试点、流程与ROI的距离", "body": "现在打开各种行业分享，很容易看到“企业AI使用率提高”“更多部门开始部署Agent”这样的消息。听起来AI已经进入了每一家企业，但我会多想一步：员工每天打开AI工具，和老板真的从这笔投入中获得回报，究竟是不是一回事？\n\n斯坦福大学2026年《AI Index》讨论了企业AI采用的增长情况。但我觉得“开始使用”只是第一张成绩单，“持续创造价值”才是第二张，而且更难完成。\n\n开了账号，不代表业务变好了\n\n假设一家企业为所有员工购买AI订阅，使用次数快速上升。公司很容易说“我们全面拥抱AI了”。但如果审批流程没变、系统数据没打通、员工只是用来润色邮件和写会议纪要，真正影响收入与成本的环节可能几乎没有变化。\n\n这并不是说写邮件省时间没有价值，只是需要把个人感受和经营结果区分开。员工觉得方便，企业可能仍然难以直接计算收益。\n\n我更愿意从具体业务瓶颈开始：客户等回复太久、人工分单错误频繁、重复录入浪费时间、质检抽查覆盖不足。只有找到明确问题，才知道AI是否值得加入。\n\n降本增效这四个字，最容易被算错\n\n比如AI把客服每单处理时间减少两分钟。有人会直接用“节省时间×员工时薪”得出成本收益，我觉得这个算法只能作初步估计。\n\n因为节约时间不一定意味着工资支出降低。员工可能用省下来的时间服务更多客户，也可能因为AI答错而增加复核工作。真正的经营变化可能是处理能力提高、排队时间下降、满意度改善，而不一定是现金立即节省。\n\n因此我会把收益拆成几类：现金成本是否真的下降，单位员工能处理多少业务，收入或客户体验是否改善。同时把模型费用、集成改造、培训、人工审核和持续维护都加进去。\n\n如果这些东西没有统一口径，所谓ROI就容易变成一场只统计好消息的汇报。\n\n一个好试点应该小，但要能证明价值\n\n我不会建议企业第一步就建设“公司级全能智能体”。这听上去很宏大，实际会同时遇到数据、权限、流程、组织和管理的复杂问题。\n\n更实际的方式，是选一个任务范围明确、发生频率高、效果容易验证的环节。例如从大量订单邮件提取关键字段，生成待审核记录。先测不使用AI时的准确率、单笔耗时和人工成本，再做小范围试点，比较结果。\n\n如果效果有改善，再思考能否扩大；如果没有改善，就需要分析是模型不适合、数据质量不足，还是根本选错了问题。敢于停掉试点，也是一种正确的产品决策。\n\n有时候不做AI，也是一种成功的选型\n\n如果一个企业的重复操作规则非常固定，普通脚本就能可靠完成，为什么一定要调用大模型？我觉得产品经理应该敢于提出这种问题。AI项目的价值不是“证明我们也用了AI”，而是让业务更好。\n\n同样需要比较不同方案：人工流程优化、普通自动化、规则系统、AI辅助。把各自的效果、成本与风险列出来，再决定技术路线。如果最终选择不使用AI，反而解决了用户的问题，那依然是一次优秀的产品决策。对业务负责，比对某个技术潮流负责更重要。\n\n对于管理层，我更愿意汇报一个具体流程的基线与改善，而不是“全公司AI渗透率”。比如原来多少订单要人工复查，试点后减少了多少，复查错误有没有增加。这些数字未必惊艳，却更能支持下一笔预算是否值得投入。\n\nAI落地有时更像流程改造，而不是软件安装\n\n我觉得企业AI项目最难的部分，经常不在模型。员工不知道什么时候该相信AI，部门不愿共享数据，责任人不清楚，审批流程仍按原样运行——这些都会让新工具停留在演示阶段。\n\n所以产品经理需要推动的不只是上线，还包括操作培训、责任界定、错误升级和新的验收方式。尤其当AI只是建议而非最终决定时，人需要知道应该检查什么，而不是什么都重新做一遍。\n\n我对企业AI的判断越来越务实：采购了AI，不代表完成了转型；上线了功能，不代表创造了收益。 真正值得向管理层展示的，是某条业务流程在相同或更好的质量下，持续取得了可以核对的改善。"}, {"id": "ai-20", "date": "2026-12-03", "title": "当大模型越来越像，AI产品真正的护城河在哪里？", "summary": "从技术竞争转向场景、信任、渠道与交付", "body": "以前聊AI产品，最常见的问题是“你接的是什么模型”。似乎模型足够强，产品就自然有竞争力。但随着不同公司的模型能力不断进步，我开始产生一个疑问：如果明天竞争对手也能使用差不多强的模型，我们的产品还剩下什么？\n\n我觉得，这可能是2024年以来AI产品经理最值得反复追问的问题之一。模型能力当然重要，但当底层能力越来越容易获得，真正长期的差异化也许需要从其他地方建立。\n\n同样的模型，为什么做出来的产品差别很大？\n\n假设两家公司都接入同一款语言模型。第一家做一个通用聊天界面，让用户自己输入问题；第二家深入某个垂直行业，知道用户任务、常见错误、业务规则，还能接入必要的数据和工具。\n\n对于有明确工作目标的用户，第二家可能更有价值。因为用户购买的不是一段聪明回答，而是少花多少时间、减少多少错误、最终有没有完成任务。\n\n这让我不再把“模型排行榜领先”直接等同于“产品一定领先”。同一个引擎放进不同的车，驾驶体验和使用场景仍然会不同。底座是起点，不是完整答案。\n\n我认为，护城河首先来自对场景的理解\n\n如果一家产品团队长期服务企业客服，它可能逐步理解不同咨询的严重程度、人工升级条件、业务规则和数据质量问题。这些知识并不会因为换一个模型就自动消失。\n\n相反，如果产品只是把模型包装进漂亮界面，没有真正进入业务流程，竞争对手很容易做出类似体验。\n\n但“行业数据越多越好”也不准确。企业数据存在权限和质量问题，有价值的是经过授权、能够持续更新、可以用于改进服务的数据与反馈闭环，而不是无限收集用户信息。\n\n信任与交付，比一次精彩演示更难复制\n\n用户第一次被AI惊艳，可能因为它写得快、说得自然。但长期留下来，往往需要稳定、可控、出错时有办法处理。\n\n例如一家企业用AI做采购辅助，如果系统每次报价都要人工重新查一遍，还会偶尔调用错误的权限，模型再聪明也难以形成稳定价值。而另一款产品虽然回答没那么华丽，却能准确调用资料、清楚标记风险，并在需要时提供人工确认，可能更值得企业付费。\n\n我会把可靠性看成长期积累的结果。评测集、错误案例、业务流程、权限设计和客户支持一起形成服务能力，不是单纯复制一个界面就能获得。\n\n渠道和生态也会改变竞争规则\n\n有时技术并不是最强的一方，却更容易触达用户。产品如果已经嵌入企业现有工作软件，用户不需要来回切换；如果已经拥有稳定合作渠道，获客和交付成本就可能更低。\n\n但这些优势也可能随环境变化而削弱。新平台出现、新基础设施成熟、用户工作方式改变，都可能让原有渠道不再占优。所以护城河也不能理解成筑好一次就永久有效。\n\n护城河不是只做一次，而要不断维护\n\n我不希望把“我们有很多用户”当成永久优势。用户会改变工作方式，技术会降低某些能力的成本，新的分发渠道也可能出现。昨天很难被复制的功能，明天也许只需要几行配置。\n\n所以我会定期反问自己：核心任务有没有变化？用户从哪里发现我们？产品最常见的失败是什么？竞争对手如果接入相同模型，怎样才会追上我们？\n\n这不是制造焦虑，而是让团队把精力放在持续改进上。模型可以更换，页面可以重做，但长期积累的客户理解、交付信誉和真实反馈机制，需要靠每天的工作建立。\n\n我也不认为建立护城河等于把客户困住。依赖复杂迁移成本让用户离不开，可能短期奏效，却会损害长期信任。真正让我认可的优势，是即使用户能够轻松更换工具，也因为服务稳定、数据可靠、流程顺手而继续留下。\n\n如果让我做一个AI项目，我会持续问五个问题\n\n第一，用户到底要完成什么任务？第二，同样的模型换一家产品能不能轻易复制体验？第三，我们有没有独特而合法的业务资料与反馈？第四，产品能不能持续稳定交付？第五，随着模型升级，什么能力仍然属于我们？\n\n如果回答只是“我们会写更好的提示词”，我会觉得这条护城河还比较浅。提示词当然有用，但它往往需要与场景理解、产品流程、数据治理、渠道和持续服务能力组合，才有机会形成优势。\n\n最后，我对未来AI产品竞争的判断是：模型是发动机，真正的产品价值还取决于方向盘、道路、司机和服务体系。 当更多人都能获得强模型，能够把技术变成可持续、可验证的用户成果，可能比单次炫技更重要。产品经理应该努力建立的，不是永远领先的模型名称，而是用户即使有了其他选择，也愿意继续使用的理由。"}];
+const SPINE=['多模态','长记忆','慢推理','开放权重','搜索之后','合规设计','自主操作','蛋白折叠','推理成本','模型连接','智能体协作','研究判断','产品角色','影像生成','模型选择','数据边界','团队写作','学习反馈','商业回报','产品壁垒'];
+const POST_CAT='AI 深度观察';
+/* ======================================================================= */
+
+/* vibecoding */
+const wcat=w=>w.cat.split('/').pop().trim();
+let vf='全部';const vtags=['全部',...new Set(VIBE.map(wcat))];const wflt=$('#wflt');
+function drawWorks(){wflt.innerHTML=vtags.map(t=>`<button class="fb" type="button" aria-pressed="${t===vf}">${esc(t)}</button>`).join('');
+ $('#works').innerHTML=VIBE.map((w,i)=>({w,i})).filter(({w})=>vf==='全部'||wcat(w)===vf).map(({w,i})=>`<article class="work"><button class="thumb" type="button" data-w="${i}" aria-label="查看「${esc(w.t)}」详情">${ART[w.art]||''}<span class="go" aria-hidden="true">→</span></button><div class="wmeta"><h3 class="wt"><button type="button" data-w="${i}">${esc(w.t)}</button></h3><span class="wy">${esc(w.cat)}</span><p class="wd">${esc(w.sub)}</p><div class="tags"><button class="wl pri" type="button" data-w="${i}">查看详情</button>${w.demo?`<a class="wl" href="${esc(w.demo)}" target="_blank" rel="noopener">${DEMO_LABEL} ↗</a>`:''}${w.gh?`<a class="wl" href="${esc(w.gh)}" target="_blank" rel="noopener">GitHub ↗</a>`:''}</div></div></article>`).join('');}
+drawWorks();
+wflt.addEventListener('click',e=>{const b=e.target.closest('.fb');if(!b)return;vf=b.textContent;drawWorks();});
+$('#works').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)openWork(+b.dataset.w);});
+
+/* skills */
+$('#skl').innerHTML=CAP.map(c=>`<div class="sk"><h4 class="skn">${esc(c.t)}<small lang="en">${esc(c.en)}</small></h4><p class="skd">${esc(c.d)}</p><div class="skt">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`).join('');
+
+/* prompts */
+let cat='全部',pq='';const cats=['全部',...new Set(PROMPTS.map(p=>p.c))];
+const flt=$('#flt'),pg=$('#pg'),pcount=$('#pcount');
+function drawChips(){flt.innerHTML=cats.map(c=>`<button class="fb" type="button" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');}
+function drawPrompts(){const q=pq.trim().toLowerCase();const list=PROMPTS.map((p,i)=>({p,i})).filter(({p})=>(cat==='全部'||p.c===cat)&&(!q||(p.t+p.d+p.b+p.c).toLowerCase().includes(q)));
+ pcount.textContent=`共 ${PROMPTS.length} 条${list.length!==PROMPTS.length?`，当前显示 ${list.length} 条`:''}`;
+ pg.innerHTML=list.length?list.map(({p,i})=>`<article class="pc"><p class="pk">${esc(p.c)}</p><h3 class="pt">${esc(p.t)}</h3><p class="pdsc">${esc(p.d)}</p><details class="pd"><summary>查看完整 Prompt</summary><pre class="pp" data-lenis-prevent>${esc(p.b)}</pre></details><div class="pfoot"><button class="cp" type="button" data-i="${i}">复制 Prompt</button><small>{{ }} 中的内容替换为你的信息</small></div></article>`).join(''):`<div class="empty">没有找到匹配的 Prompt，换个关键词试试。</div>`;}
+drawChips();drawPrompts();
+flt.addEventListener('click',e=>{const b=e.target.closest('.fb');if(!b)return;cat=b.textContent;drawChips();drawPrompts();});
+$('#pq').addEventListener('input',e=>{pq=e.target.value;drawPrompts();});
+
+/* style transfer */
+const sslug=x=>x.en.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+function svFrame(x){if(x.full)return `<div class="svfull"><img src="${esc(x.full)}" alt="${esc(x.name)} 海报" loading="lazy"></div>`;
+ return `<div class="svh"><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图" loading="lazy"></div><div class="svh"><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图" loading="lazy"></div>`;}
+$('#svGrid').innerHTML=STYLES.map((x,i)=>`<article class="sv"><button class="svf" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x)}</button><div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`).join('');
+$('#svGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b)openStyle(+b.dataset.sv);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-scopy]');if(b)copy(STYLES[+b.dataset.scopy].prompt,b);});
+$('#cntStyle').textContent=STYLES.length;$('#cntText').textContent=PROMPTS.length;
+const ptabs=$$('.ptab');
+function selTab(k){ptabs.forEach(t=>{const on=t.dataset.tab===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;$('#tp-'+t.dataset.tab).hidden=!on;});}
+ptabs.forEach(t=>t.addEventListener('click',()=>selTab(t.dataset.tab)));
+$('.ptabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const i=ptabs.findIndex(t=>t.getAttribute('aria-selected')==='true');const n=ptabs[(i+(e.key==='ArrowRight'?1:-1)+ptabs.length)%ptabs.length];selTab(n.dataset.tab);n.focus();});
+
+/* experience */
+$('#jobs').innerHTML=EXP.map(j=>`<article class="job"><div><time>${esc(j.t)}</time><p class="org">${esc(j.org)}<small>${esc(j.sub)}</small></p></div><div><h4>${esc(j.role)}</h4><ul>${j.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('');
+
+async function copy(text,btn){const label=btn.dataset.label||(btn.dataset.label=btn.textContent);let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch(e){try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;opacity:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(_){}}
+ btn.textContent=ok?'已复制 ✓':'复制失败，请手动选择';btn.classList.toggle('ok',ok);clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=label;btn.classList.remove('ok');},1800);}
+document.addEventListener('click',e=>{const c=e.target.closest('.cp');if(c){copy(PROMPTS[+c.dataset.i].b,c);return;}const d=e.target.closest('[data-copy]');if(d)copy(d.dataset.copy,d);});
+
+/* thoughts: bookshelf archive */
+const PAL=[{p:'#ffffff',k:'#1f0e17',a:'#ff5c9a'},{p:'#fff0f5',k:'#7a1240',a:'#ff3d8b'},{p:'#ff3d8b',k:'#ffffff',a:'#ffd3e3'},{p:'#1f0e17',k:'#ffd3e3',a:'#ff5c9a'},{p:'#ffc2d8',k:'#1f0e17',a:'#ffffff'}];
+const shelf=$('#shelf'),jw=$('#jwrap'),tl=$('#tl'),NP=POSTS.length,JSTEP=110;
+const no2=i=>String(i+1).padStart(2,'0');
+shelf.insertAdjacentHTML('beforeend',POSTS.map((p,i)=>{const c=PAL[i%PAL.length],s=SPINE[i]||p.title.slice(0,4);return `<div class="bk" data-i="${i}" role="option" aria-selected="false" aria-label="${esc(p.date+' '+p.title)}" style="--p:${c.p};--k:${c.k};--a:${c.a}"><div class="sp" aria-hidden="true"><i>${no2(i)}</i><b>${esc(s)}</b><em></em></div><div class="cv" aria-hidden="true"><div class="cvt"><span>VOL. ${no2(i)}</span><span>${p.date.slice(0,4)}</span></div><div class="art a${i%4}"></div><div class="cvf"><strong>${esc(s)}</strong><span>${p.date.slice(5).replace('-','.')} · THOUGHTS</span></div></div></div>`;}).join(''));
+const books=$$('.bk',shelf);
+const T0=Date.parse('2024-05-01'),T1=Date.parse('2026-12-31'),tpos=d=>((Date.parse(d)-T0)/(T1-T0)*100);
+tl.innerHTML=POSTS.map((p,i)=>`<button class="tk" type="button" style="left:${tpos(p.date).toFixed(2)}%" data-i="${i}" aria-label="${esc(p.date+' '+p.title)}" title="${esc(p.title)}"></button>`).join('')+['2024','2025','2026'].map(y=>`<span class="ty${y==='2024'?' first':''}" style="left:${y==='2024'?0:tpos(y+'-01-01').toFixed(2)}%">${y}</span>`).join('')+'<i class="tdot" aria-hidden="true"></i>';
+let jcur=-1;
+function layoutShelf(a){if(a<0)return;const W=shelf.clientWidth,Hh=shelf.clientHeight;const ch=Math.max(200,Math.min(Hh-46,340)),cw=Math.round(ch*.72),sw=Math.max(26,Math.round(ch*.14)),gap=Math.max(4,Math.round(ch*.018));
+ const set=(i,w,h,x,rot,z,op)=>{const b=books[i];b.style.width=w+'px';b.style.height=h+'px';b.style.transform=`translateX(${(x-w/2).toFixed(1)}px) translateZ(${z}px) rotateY(${rot}deg)`;b.style.opacity=op;b.style.zIndex=String(100-Math.abs(i-a));b.classList.toggle('on',i===a);b.setAttribute('aria-selected',String(i===a));};
+ set(a,cw,ch,0,0,30,1);
+ let x=cw/2+gap*3;for(let i=a+1;i<NP;i++){const d=i-a,s=Math.max(.6,1-d*.035),w=Math.round(sw*s),h=Math.round(ch*.88*s);set(i,w,h,x+w/2,-16,-d*10,x>W/2?0:1);x+=w+gap;}
+ x=cw/2+gap*3;for(let i=a-1;i>=0;i--){const d=a-i,s=Math.max(.6,1-d*.035),w=Math.round(sw*s),h=Math.round(ch*.88*s);set(i,w,h,-(x+w/2),16,-d*10,x>W/2?0:1);x+=w+gap;}}
+function setActive(a){a=Math.max(0,Math.min(NP-1,a|0));if(a===jcur)return;jcur=a;layoutShelf(a);const p=POSTS[a];
+ $('#jcount').textContent=`${no2(a)} / ${NP}`;$('.jmeta').textContent=`${p.date} / ${POST_CAT}`;$('.jtitle').textContent=p.title;$('.jsum').textContent=p.summary;
+ $$('.tk',tl).forEach((t,i)=>t.setAttribute('aria-current',String(i===a)));$('.tdot',tl).style.left=tpos(p.date).toFixed(2)+'%';}
+const shelfSticky=()=>!PHQ.matches;
+function shelfMode(){const on=shelfSticky();root.classList.toggle('js-sticky',on);jw.style.height=on?`calc(100vh - var(--navh) + ${JSTEP*(NP-1)}px)`:'';const a=jcur;jcur=-1;setActive(a<0?0:a);}
+function goPost(a){a=Math.max(0,Math.min(NP-1,a|0));if(shelfSticky()){const r=jw.getBoundingClientRect(),y=r.top+scrollY-nav.offsetHeight+a*JSTEP+1;if(lenis)lenis.scrollTo(y,{duration:1});else scrollTo({top:y,behavior:RM?'auto':'smooth'});}else setActive(a);}
+function syncShelf(){if(!shelfSticky()||rdI>=0)return;const r=jw.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const range=JSTEP*(NP-1);setActive(Math.round(clamp((nav.offsetHeight-r.top)/range)*(NP-1)));}
+shelfMode();
+PHQ.addEventListener('change',shelfMode);
+addEventListener('resize',()=>layoutShelf(jcur));
+let swiped=false,sx=null;
+shelf.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=false;});
+shelf.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swiped=true;goPost(jcur+(dx<0?1:-1));}});
+shelf.addEventListener('click',e=>{if(swiped){swiped=false;return;}if(e.target.closest('.snav.prev')){goPost(jcur-1);return;}if(e.target.closest('.snav.next')){goPost(jcur+1);return;}const b=e.target.closest('.bk');if(!b)return;const i=+b.dataset.i;if(i===jcur)openPost(i);else goPost(i);});
+shelf.addEventListener('keydown',e=>{if(e.target!==shelf)return;if(e.key==='ArrowRight'){e.preventDefault();goPost(jcur+1);}else if(e.key==='ArrowLeft'){e.preventDefault();goPost(jcur-1);}else if(e.key==='Enter'||e.key===' '){e.preventDefault();openPost(jcur);}});
+tl.addEventListener('click',e=>{const t=e.target.closest('.tk');if(t)goPost(+t.dataset.i);});
+$('.jread').addEventListener('click',()=>openPost(jcur));
+
+/* reader: articles + works */
+const rd=$('#reader'),rdIn=$('.rd-in',rd);let rdI=-1,rdKind='post',rdFocus=null;
+function fmtBody(body){return body.split(/\n{2,}/).map((t,k)=>{t=t.trim();if(!t)return'';const head=k>0&&t.length<=32&&!t.includes('。')&&!/[！!]$/.test(t);return head?`<h3>${esc(t)}</h3>`:`<p${k===0?' class="lead"':''}>${esc(t)}</p>`;}).join('');}
+function showReader(kind,i,o){if(rdI<0)rdFocus=document.activeElement;rdKind=kind;rdI=i;
+ $('.rd-bt',rd).textContent=o.bt;$('.rd-m',rd).textContent=o.meta;$('#rdT').textContent=o.title;$('.rd-s',rd).textContent=o.sum;
+ const L=$('.rd-l',rd);L.innerHTML=o.links||'';L.hidden=!o.links;$('.rd-b',rd).innerHTML=o.html||fmtBody(o.body);
+ const[bp,bn]=$$('.rd-n button',rd);
+ bp.disabled=!o.prev;bp.innerHTML=`<small>← 上一${o.unit}</small><span>${o.prev?esc(o.prev):'已经是第一'+o.unit}</span>`;
+ bn.disabled=!o.next;bn.innerHTML=`<small>下一${o.unit} →</small><span>${o.next?esc(o.next):'已经是最后一'+o.unit}</span>`;
+ rd.hidden=false;requestAnimationFrame(()=>rd.classList.add('open'));root.classList.add('rd-lock');if(lenis)lenis.stop();
+ rdIn.scrollTop=0;$('.rd-prog',rd).style.width='0';rdIn.focus({preventScroll:true});
+ try{history.replaceState(null,'','#'+o.hash);}catch(e){}}
+function openPost(i){if(i<0||i>=NP)return;const p=POSTS[i];
+ showReader('post',i,{bt:`THOUGHTS · ${no2(i)} / ${NP}`,meta:`${p.date} / ${POST_CAT}`,title:p.title,sum:p.summary,body:p.body,unit:'篇',prev:POSTS[i-1]&&POSTS[i-1].title,next:POSTS[i+1]&&POSTS[i+1].title,hash:p.id});}
+function openWork(i){if(i<0||i>=VIBE.length)return;const w=VIBE[i];
+ const links=(w.home?'<a class="rl" href="#home" data-close>回到首页</a>':'')+(w.demo?`<a class="rl pri" href="${esc(w.demo)}" target="_blank" rel="noopener">${DEMO_LABEL} ↗</a>`:'')+(w.gh?`<a class="rl" href="${esc(w.gh)}" target="_blank" rel="noopener">GitHub ↗</a>`:'');
+ showReader('work',i,{bt:`VIBECODING · ${no2(i)} / ${VIBE.length}`,meta:w.cat,title:w.t,sum:w.sub,body:w.body,links,unit:'个作品',prev:VIBE[i-1]&&VIBE[i-1].t,next:VIBE[i+1]&&VIBE[i+1].t,hash:'work-'+w.id});}
+function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i];
+ const fig=x.full?`<figure class="rd-fig full"><div><img src="${esc(x.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图"></div></figure>`;
+ showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:x.kw.join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(x.prompt)}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
+function closePost(){if(rdI<0)return;const last=rdI,kind=rdKind;rdI=-1;rd.classList.remove('open');root.classList.remove('rd-lock');if(lenis)lenis.start();
+ setTimeout(()=>{if(rdI<0)rd.hidden=true;},420);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+ if(kind==='post'&&last!==jcur)goPost(last);if(rdFocus&&rdFocus.focus)rdFocus.focus({preventScroll:true});}
+const rdOpen=i=>({post:openPost,work:openWork,style:openStyle}[rdKind])(i);
+rd.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closePost();return;}const g=e.target.closest('[data-go]');if(g&&!g.disabled)rdOpen(rdI+ +g.dataset.go);});
+rdIn.addEventListener('scroll',()=>{const m=rdIn.scrollHeight-rdIn.clientHeight;$('.rd-prog',rd).style.width=(m>0?rdIn.scrollTop/m*100:0)+'%';},{passive:true});
+document.addEventListener('keydown',e=>{if(rdI<0)return;if(e.key==='Escape'){e.preventDefault();closePost();}else if(e.key==='ArrowRight'&&e.altKey){rdOpen(rdI+1);}else if(e.key==='ArrowLeft'&&e.altKey){rdOpen(rdI-1);}});
+document.addEventListener('focusin',e=>{if(rdI>=0&&!rd.contains(e.target))rdIn.focus({preventScroll:true});});
+function hashPost(){const id=location.hash.slice(1);if(id.startsWith('style-')){const k=STYLES.findIndex(x=>'style-'+sslug(x)===id);if(k>=0){selTab('style');openStyle(k);return;}}if(id.startsWith('work-')){const k=VIBE.findIndex(w=>'work-'+w.id===id);if(k>=0){openWork(k);return;}}
+ const i=POSTS.findIndex(p=>p.id===id);if(i>=0){if(!shelfSticky())setActive(i);openPost(i);}else if(rdI>=0)closePost();}
+addEventListener('hashchange',hashPost);
+
+/* decorative column lines for content sections */
+$$('.sec').forEach(s=>{const c=document.createElement('div');c.className='cols';c.setAttribute('aria-hidden','true');c.innerHTML=(s.id==='vibecoding'?'':'<i class="hz" style="top:0"></i>')+[52,494,946,1388].map(x=>`<i class="vl" style="left:calc(${x} * var(--ux))"></i><i class="x" style="left:calc(${x} * var(--ux));top:0"></i>`).join('');s.prepend(c);});
+
+/* ---------------- smooth scroll ---------------- */
+let lenis=null;
+if(!RM&&window.Lenis){try{lenis=new Lenis({lerp:.1,smoothWheel:true});}catch(e){lenis=null;}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');e.preventDefault();if(id.length<2)return;const el=document.querySelector(id);if(!el)return;nav.classList.remove('open');$('.mb').setAttribute('aria-expanded','false');if(lenis)lenis.scrollTo(el);else el.scrollIntoView({behavior:RM?'auto':'smooth'});});
+$('.mb').addEventListener('click',()=>{const o=nav.classList.toggle('open');$('.mb').setAttribute('aria-expanded',String(o));});
+
+/* active nav link */
+const navIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.dataset.nav||en.target.id;$$('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}});},{rootMargin:'-45% 0px -54% 0px'});
+$$('main>section').forEach(s=>navIO.observe(s));
+
+/* ---------------- clock + coordinates ---------------- */
+const clk=$('.clock'),xy=$('.xy');
+function tick(){const d=new Date(),off=-d.getTimezoneOffset()/60,h=Number.isInteger(off)?String(Math.abs(off)):Math.abs(off).toFixed(1);clk.textContent=`GMT${off<0?'-':'+'}${h}  ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
+tick();setInterval(tick,10000);
+
+/* ---------------- hero entrance ---------------- */
+let started=false;
+function intro(){if(started)return;started=true;root.classList.remove('anim');if(RM)return;
+ const A=(el,kf,o)=>el&&el.animate(kf,Object.assign({fill:'both',easing:E},o));
+ A($('.hgrid'),[{opacity:0},{opacity:1}],{duration:900,delay:300,easing:'linear'});
+ [nav,$('.bar-in')].forEach(el=>{const a=A(el,[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:900,delay:350});if(a)a.onfinish=()=>a.cancel();});
+ ['.lede','.m1','.m2'].forEach((s,i)=>A($(s),[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:1000,delay:500+110*i}));
+ $$('.hl em').forEach((el,i)=>A(el,[{transform:'translateY(105%)'},{transform:'none'}],{duration:1200,delay:650+120*i}));}
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1600))]).then(intro);
+setTimeout(intro,3500);
+
+/* ---------------- section reveals ---------------- */
+if(!RM){
+ const rv=(el,delay)=>{const a=el.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:1000,delay,easing:E,fill:'both'});a.onfinish=()=>{el.style.opacity='';a.cancel();};};
+ const groups=$$('[data-rv]');groups.forEach(g=>[...g.children].forEach(el=>el.style.opacity=0));
+ const rIO=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;rIO.unobserve(en.target);[...en.target.children].forEach((el,i)=>rv(el,90*i));}),{threshold:.08});
+ groups.forEach(g=>rIO.observe(g));
+ const card=$('.card'),sig=$('.sig'),rows=[$('.st'),$('.bio'),$('.facts'),$('.ct')];
+ [card,sig,...rows].forEach(el=>el.style.opacity=0);
+ const aIO=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;aIO.disconnect();
+  const a1=card.animate([{opacity:0,clipPath:'inset(100% 0 0 0)',transform:'translateY(20px)'},{opacity:1,clipPath:'inset(0 0 0 0)',transform:'none'}],{duration:1100,easing:E,fill:'both'});
+  a1.onfinish=()=>{card.style.opacity='1';card.style.clipPath='none';card.style.transform='none';a1.cancel();};
+  const a2=sig.animate([{opacity:0,clipPath:'inset(-60% 100% -60% -20%)'},{opacity:.4,offset:.6},{opacity:1,clipPath:'inset(-60% -20% -60% -20%)'}],{duration:1300,delay:450,easing:'cubic-bezier(.55,.1,.3,1)',fill:'both'});
+  a2.onfinish=()=>{sig.style.opacity='1';sig.style.clipPath='none';a2.cancel();sig.animate([{opacity:1},{opacity:.82},{opacity:1},{opacity:.9},{opacity:1}],{duration:4200,iterations:Infinity});};
+  rows.forEach((el,i)=>{const a=el.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:1000,delay:150+80*i,easing:E,fill:'both'});a.onfinish=()=>{el.style.opacity='';a.cancel();};});
+ },{threshold:.4});
+ aIO.observe($('.about'));
+}
+
+/* ---------------- pointer ---------------- */
+const ptr={x:innerWidth/2,y:innerHeight/2,u:.5,v:.5,inside:false,ax:0,ay:0,moved:false};
+addEventListener('pointermove',e=>{const W=innerWidth,H=innerHeight;
+ xy.textContent=`${String(Math.round(e.clientX/W*1440)).padStart(4,'0')} X ${String(Math.round(e.clientY/H*900)).padStart(4,'0')} Y`;
+ if(e.pointerType==='mouse'||e.pointerType==='pen')ptr.inside=true;
+ ptr.ax+=e.clientX-ptr.x;ptr.ay+=e.clientY-ptr.y;ptr.x=e.clientX;ptr.y=e.clientY;ptr.u=ptr.x/W;ptr.v=1-ptr.y/H;ptr.moved=true;
+ if(GLX)GLX.onMove();},{passive:true});
+const leave=()=>{ptr.inside=false;};
+document.addEventListener('pointerleave',leave);document.addEventListener('mouseleave',leave);addEventListener('blur',leave);
+
+/* ---------------- WebGL scene ---------------- */
+let GLX=null;
+const cv=$('#gl');
+try{GLX=makeGL();}catch(err){console.warn('WebGL disabled:',err);GLX=null;root.classList.add('no-gl');}
+if(!GLX)root.classList.add('no-gl');
+
+function makeGL(){
+ const gl=cv.getContext('webgl2',{antialias:true,alpha:false,depth:true,stencil:false,premultipliedAlpha:false,powerPreference:'high-performance'});
+ if(!gl)return null;
+ const halfOK=!!gl.getExtension('EXT_color_buffer_float');
+ const MAXS=gl.getParameter(gl.MAX_SAMPLES)||0;
+ const hex=h=>{const n=parseInt(h.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255];};
+ const lin=c=>c.map(v=>Math.pow(v,2.2));
+ /* tunables */
+ const T={c0:lin(hex('#ff6fa8')),c1:lin(hex('#ffd2e2')),c2:lin(hex('#ffffff')),h:.354/2,edge:.6,bloom:70,bright:.7,tal:.92,k:1,curl:8,force:3000,page:hex('#ffffff'),trail:hex('#ff8fbd'),phoneP:[.5,.18]};
+
+ /* ---- shaders ---- */
+ const VQ=`#version 300 es
+out vec2 vUv;
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));vUv=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
+ const FH=`#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 o;
+`;
+ const VF=`#version 300 es
+uniform vec2 uTx;
+out vec2 vUv,vL,vR,vT,vB;
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));vUv=p;vL=p-vec2(uTx.x,0.);vR=p+vec2(uTx.x,0.);vT=p+vec2(0.,uTx.y);vB=p-vec2(0.,uTx.y);gl_Position=vec4(p*2.-1.,0.,1.);}`;
+ const FHF=`#version 300 es
+precision highp float;
+in vec2 vUv,vL,vR,vT,vB;
+out vec4 o;
+`;
+ const S={
+ vig:FH+`uniform vec2 uRes,uP;uniform vec3 uC0,uC1,uC2;uniform float uH,uEdge;
+void main(){vec2 a=vec2(uRes.x/uRes.y,1.),s=vec2(.54,.46);float d=distance(vUv*a*s,uP*a*s);
+float f=smoothstep(uH*.5,uH*1.5,d);f=mix(f,1.,uEdge);
+vec3 c=f<.5?mix(uC0,uC1,f*2.):mix(uC1,uC2,f*2.-1.);o=vec4(c,1.);}`,
+ swirl:FH+`uniform sampler2D uT;uniform vec2 uRes,uP;uniform float uTime;
+void main(){float ar=uRes.x/uRes.y;vec2 uv=vUv,d=uv-uP;d.x*=ar;float r=length(d);
+float an=.1*10.*(1.-smoothstep(0.,.25,r))+uTime/20.;float c=cos(an),s=sin(an);
+vec2 dr=mat2(c,s,-s,c)*d;dr.x/=ar;vec2 w=uP+dr;w=mix(w,uv,smoothstep(0.,.25,r));w=mix(w,uv,.5);o=texture(uT,w);}`,
+ sine:FH+`uniform sampler2D uT;uniform vec2 uP;uniform float uTime;
+void main(){vec2 p=vUv*2.-1.;p.x+=sin((p.y+uP.y)*20.*.35+.25*uTime)*1.18*.2;o=texture(uT,p*.5+.5);}`,
+ shat:FH+`uniform sampler2D uT;uniform vec2 uRes;uniform float uTime;
+vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}
+void main(){float ar=uRes.x/uRes.y;vec2 q=(vUv-.5)*vec2(ar,1.)*16.;float an=-6.2831853*45./360.;float c=cos(an),s=sin(an);q=mat2(c,s,-s,c)*q;q.x*=.16;
+vec2 ip=floor(q),fp=fract(q);float m1=8.,m2=8.;vec2 p1=vec2(.5);
+for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 hh=h2(ip+g);vec2 pt=.5+.5*sin(5.+.2*uTime+6.2831853*hh);vec2 r=g+pt-fp;float d=dot(r,r);if(d<m1){m2=m1;m1=d;p1=pt;}else if(d<m2){m2=d;}}
+float F1=sqrt(m1),F2=sqrt(m2);vec2 off=p1*.4*.9-.2*.9;float k=smoothstep(0.,.02,F1)*smoothstep(0.,.04,F2-F1);o=texture(uT,vUv+off*k);}`,
+ bokeh:FH+`uniform sampler2D uT,uN;uniform vec2 uRes,uP;uniform float uAmt,uBloom;
+void main(){float d=distance(vUv,uP);float rad=uAmt*mix(1.-d,d,.5);vec2 st=vec2(uRes.y/uRes.x,1.)*.003*rad;
+float rot=texture(uN,gl_FragCoord.xy/128.).r*.6;vec2 dir=vec2(cos(rot),sin(rot));const float GA=2.39996;mat2 G=mat2(cos(GA),sin(GA),-sin(GA),cos(GA));
+vec3 acc=vec3(0.);float ws=0.,r=1.;
+for(int i=0;i<32;i++){r+=1./r;dir=G*dir;vec3 c=texture(uT,vUv+dir*(r-1.)*st).rgb;float w=5.+pow(clamp(c.r-c.g,0.,1.),2.)*uBloom;acc+=c*w;ws+=w;}
+o=vec4(acc/ws,1.);}`,
+ comp:FH+`uniform sampler2D uT,uN;
+void main(){vec3 c=pow(max(texture(uT,vUv).rgb,0.),vec3(1./2.2));c+=(texture(uN,gl_FragCoord.xy/128.).r-.5)/255.;o=vec4(c,1.);}`,
+ dots:FH+`uniform float uPp,uDpr,uTon;uniform vec2 uBuf;uniform vec3 uPg,uTc;uniform vec3 uTr[14];
+void main(){vec2 css=vec2(gl_FragCoord.x,uBuf.y-gl_FragCoord.y)/uDpr;float d=length(fract(css/4.)-.5);float r=.9*uPp,fw=max(fwidth(d),1e-4);
+float a=uPp>0.?1.-smoothstep(r-fw,r+fw,d):0.;vec3 c=uPg;
+if(uTon>0.){vec2 tc=floor(css/16.),tf=abs(fract(css/16.)-.5);float sq=step(max(tf.x,tf.y),.47),s=0.;
+for(int i=0;i<14;i++){vec3 t=uTr[i];if(t.z>.002&&abs(tc.x-t.x)<.5&&abs(tc.y-t.y)<.5)s=max(s,t.z);}
+s*=sq*uTon;c=mix(c,uTc,s);a=max(a,s);}
+o=vec4(c*a,a);}`,
+ disp:FH+`uniform sampler2D uS,uV;uniform vec2 uG;uniform float uK;
+void main(){vec2 ds=texture(uV,vUv).xy/uG;float m=length(ds);if(m>.5){ds*=.5/m;m=.5;}
+vec3 acc=vec3(0.),ws=vec3(0.);
+for(int i=0;i<4;i++){float k=float(i)/3.;vec3 w=vec3(1.-.2*k,.55+.45*(1.-abs(2.*k-1.)),.75+.25*k);acc+=texture(uS,vUv-ds*.3*(k+.3)*m*uK).rgb*w;ws+=w;}
+vec3 c=acc/ws;float h=sin(2.*m)*.5+.5;vec3 r=h<.5?mix(vec3(1.,.93,.96),vec3(1.,.74,.86),h*2.):mix(vec3(1.,.74,.86),vec3(.96,.45,.7),h*2.-1.);
+c=mix(c,r,smoothstep(.2,.8,m)*.25);o=vec4(c,1.);}`,
+ curl:FHF+`uniform sampler2D uV;
+void main(){float L=texture(uV,vL).y,R=texture(uV,vR).y,T=texture(uV,vT).x,B=texture(uV,vB).x;o=vec4(.5*(R-L-T+B),0.,0.,1.);}`,
+ vort:FHF+`uniform sampler2D uV,uC;uniform float uCurl,uDt;
+void main(){float L=texture(uC,vL).x,R=texture(uC,vR).x,T=texture(uC,vT).x,B=texture(uC,vB).x,C=texture(uC,vUv).x;
+vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=uCurl*C;f.y*=-1.;vec2 v=texture(uV,vUv).xy+f*uDt;o=vec4(clamp(v,-1000.,1000.),0.,1.);}`,
+ splat:FHF+`uniform sampler2D uV;uniform vec2 uPt,uF;uniform float uAsp,uRad;
+void main(){vec2 p=vUv-uPt;p.x*=uAsp;vec2 v=texture(uV,vUv).xy+uF*exp(-dot(p,p)/uRad);o=vec4(clamp(v,-1000.,1000.),0.,1.);}`,
+ div:FHF+`uniform sampler2D uV;
+void main(){float L=texture(uV,vL).x,R=texture(uV,vR).x,T=texture(uV,vT).y,B=texture(uV,vB).y;vec2 C=texture(uV,vUv).xy;
+if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;o=vec4(.5*(R-L+T-B),0.,0.,1.);}`,
+ pres:FHF+`uniform sampler2D uP,uD;
+void main(){float L=texture(uP,vL).x,R=texture(uP,vR).x,T=texture(uP,vT).x,B=texture(uP,vB).x,d=texture(uD,vUv).x;o=vec4((L+R+B+T-d)*.25,0.,0.,1.);}`,
+ grad:FHF+`uniform sampler2D uP,uV;
+void main(){float L=texture(uP,vL).x,R=texture(uP,vR).x,T=texture(uP,vT).x,B=texture(uP,vB).x;o=vec4(texture(uV,vUv).xy-vec2(R-L,T-B),0.,1.);}`,
+ adv:FHF+`uniform sampler2D uV;uniform vec2 uTx;uniform float uDt,uDiss;
+void main(){vec2 c=vUv-uDt*texture(uV,vUv).xy*uTx;o=vec4(texture(uV,c).xy/(1.+uDiss*uDt),0.,1.);}`
+ };
+ const VG=`#version 300 es
+layout(location=0) in vec3 aP;
+layout(location=1) in vec3 aN;
+uniform mat4 uM,uV,uPr;
+uniform vec2 uYR;
+out vec3 vN,vW,vVN,vVP;
+out float vY;
+void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=normalize(mat3(uM)*aN);vec4 v=uV*w;vVP=v.xyz;vVN=mat3(uV)*vN;vY=clamp((aP.y-uYR.x)/(uYR.y-uYR.x),0.,1.);gl_Position=uPr*v;}`;
+ const FG=`#version 300 es
+precision highp float;
+in vec3 vN,vW,vVN,vVP;
+in float vY;
+uniform sampler2D uEnv,uNz;
+uniform vec2 uBuf;
+uniform vec3 uCam,uL,uTA,uTB;
+uniform float uTAl,uBr;
+uniform int uLoop;
+out vec4 o;
+vec3 hl(vec3 b,vec3 s){return mix(2.*b*s,1.-2.*(1.-b)*(1.-s),step(.5,s));}
+void main(){vec2 suv=gl_FragCoord.xy/uBuf;vec3 n=normalize(vN),vn=normalize(vVN),e=normalize(uCam-vW),I=normalize(vVP);
+float nz=texture(uNz,gl_FragCoord.xy/128.).r;vec3 rr=refract(I,vn,1./1.15),rg=refract(I,vn,1./1.18),rb=refract(I,vn,1./1.22);
+vec3 c=vec3(0.);for(int i=0;i<3;i++){if(i>=uLoop)break;float s=(.72+float(i)/float(uLoop)*.1+nz*.025)*.14;
+c.r+=texture(uEnv,suv+rr.xy*s).r;c.g+=texture(uEnv,suv+rg.xy*s).g;c.b+=texture(uEnv,suv+rb.xy*s).b;}
+c/=float(uLoop);float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.2);c*=uBr;c=(c-.5)*.98+.5;
+float fac=1.-abs(dot(n,e));vec3 tn=mix(uTB,uTA,vY);c=mix(c,hl(c,tn),uTAl*mix(.4,1.,fac));
+vec3 L=normalize(uL-vW),h=normalize(L+e);c+=(pow(max(dot(n,h),0.),100.)+.05*max(dot(n,L),0.))*1.2;
+c+=pow(fac,3.)*.72*smoothstep(-.5,.5,dot(n,normalize(vec3(-1.,1.,-1.))));o=vec4(clamp(c,0.,1.),1.);}`;
+
+ function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)+'\n'+src.slice(0,400));return s;}
+ function prog(vs,fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+  const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const info=gl.getActiveUniform(p,i);u[info.name.replace(/\[0\]$/,'')]=gl.getUniformLocation(p,info.name);}return{p,u};}
+ const P={};
+ for(const k of['vig','swirl','sine','shat','bokeh','comp','dots','disp'])P[k]=prog(VQ,S[k]);
+ P.glass=prog(VG,FG);
+ let FL=halfOK&&!RM;
+ if(FL){try{for(const k of['curl','vort','splat','div','pres','grad','adv'])P[k]=prog(VF,S[k]);}catch(e){FL=false;}}
+ const VAO0=gl.createVertexArray();
+
+ /* noise */
+ const nz=new Uint8Array(128*128);for(let i=0;i<nz.length;i++)nz[i]=Math.random()*256|0;
+ const noise=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,noise);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,128,128,0,gl.RED,gl.UNSIGNED_BYTE,nz);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+
+ /* render targets */
+ function rt(w,h,o={}){w=Math.max(1,w|0);h=Math.max(1,h|0);const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+  if(o.float)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+  let rb=null;if(o.depth){rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);}
+  const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  return{tex,fb,rb,w,h,ok};}
+ function free(t){if(!t)return;gl.deleteTexture(t.tex);gl.deleteFramebuffer(t.fb);if(t.rb)gl.deleteRenderbuffer(t.rb);if(t.c)gl.deleteRenderbuffer(t.c);}
+ function msaa(w,h,s){const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);const c=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,c);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,s,gl.RGBA8,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,c);
+  const rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,s,gl.DEPTH_COMPONENT24,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);
+  const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.bindFramebuffer(gl.FRAMEBUFFER,null);return{fb,c,rb,w,h,ok,tex:null};}
+ function dbl(w,h){let a=rt(w,h,{float:true}),b=rt(w,h,{float:true});return{get r(){return a;},get w(){return b;},swap(){const t=a;a=b;b=t;},free(){free(a);free(b);},ok:a.ok&&b.ok};}
+
+ /* ---- geometry ---- */
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],sc=(a,s)=>[a[0]*s,a[1]*s,a[2]*s],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(a[0],a[1],a[2]),nrm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l];};
+ function cr(p0,p1,p2,p3,t){const d=(a,b)=>Math.max(Math.pow(len(sub(b,a)),.5),1e-4);const t0=0,t1=t0+d(p0,p1),t2=t1+d(p1,p2),t3=t2+d(p2,p3),tt=t1+(t2-t1)*t;
+  const L=(A,B,ta,tb)=>{const u=(tb-tt)/(tb-ta),v=(tt-ta)/(tb-ta);return[A[0]*u+B[0]*v,A[1]*u+B[1]*v,A[2]*u+B[2]*v];};
+  const A1=L(p0,p1,t0,t1),A2=L(p1,p2,t1,t2),A3=L(p2,p3,t2,t3),B1=L(A1,A2,t0,t2),B2=L(A2,A3,t1,t3);return L(B1,B2,t1,t2);}
+ function path(pts,closed,N){const n=pts.length,seg=closed?n:n-1,M=24;
+  const g=i=>{if(closed)return pts[((i%n)+n)%n];if(i<0)return sub(sc(pts[0],2),pts[1]);if(i>=n)return sub(sc(pts[n-1],2),pts[n-2]);return pts[i];};
+  const D=[];for(let s=0;s<seg;s++)for(let k=0;k<M;k++)D.push(cr(g(s-1),g(s),g(s+1),g(s+2),k/M));D.push(closed?pts[0]:pts[n-1]);
+  const Lc=[0];for(let i=1;i<D.length;i++)Lc.push(Lc[i-1]+len(sub(D[i],D[i-1])));const tot=Lc[Lc.length-1];const out=[];let j=0;
+  for(let i=0;i<N;i++){const tg=closed?tot*i/N:tot*i/(N-1);while(j<Lc.length-2&&Lc[j+1]<tg)j++;const t=clamp((tg-Lc[j])/((Lc[j+1]-Lc[j])||1));out.push([lerp(D[j][0],D[j+1][0],t),lerp(D[j][1],D[j+1][1],t),lerp(D[j][2],D[j+1][2],t)]);}
+  return out;}
+ function G(){return{p:[],n:[],i:[]};}
+ function merge(list){const g=G();for(const m of list){const o=g.p.length/3;g.p.push(...m.p);g.n.push(...m.n);for(const i of m.i)g.i.push(i+o);}return g;}
+ function sphere(r,W,H,c=[0,0,0]){const g=G();for(let y=0;y<=H;y++){const ph=y/H*Math.PI;for(let x=0;x<=W;x++){const th=x/W*Math.PI*2;const n=[-Math.cos(th)*Math.sin(ph),Math.cos(ph),Math.sin(th)*Math.sin(ph)];g.n.push(...n);g.p.push(c[0]+n[0]*r,c[1]+n[1]*r,c[2]+n[2]*r);}}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const a=y*(W+1)+x,b=a+W+1;g.i.push(a,b,a+1,b,b+1,a+1);}return g;}
+ function tube(pts,r,N,R,closed){const P=path(pts,closed,N),n=P.length,g=G();
+  const Tg=P.map((_,i)=>{const a=closed?P[(i-1+n)%n]:P[Math.max(0,i-1)],b=closed?P[(i+1)%n]:P[Math.min(n-1,i+1)];return nrm(sub(b,a));});
+  let nr=[0,0,1];const NN=[],BB=[];for(let i=0;i<n;i++){nr=nrm(sub(nr,sc(Tg[i],dot(nr,Tg[i]))));NN.push(nr);BB.push(cross(Tg[i],nr));}
+  for(let i=0;i<n;i++)for(let j=0;j<=R;j++){const a=j/R*Math.PI*2,c=Math.cos(a),s=Math.sin(a);const d=[NN[i][0]*c+BB[i][0]*s,NN[i][1]*c+BB[i][1]*s,NN[i][2]*c+BB[i][2]*s];g.n.push(...d);g.p.push(P[i][0]+d[0]*r,P[i][1]+d[1]*r,P[i][2]+d[2]*r);}
+  const rings=closed?n:n-1;for(let i=0;i<rings;i++){const i2=(i+1)%n;for(let j=0;j<R;j++){const a=i*(R+1)+j,b=i2*(R+1)+j;g.i.push(a,b,a+1,b,b+1,a+1);}}
+  return closed?g:merge([g,sphere(r,R,14,P[0]),sphere(r,R,14,P[n-1])]);}
+ function polar(poly,cx,cy){const D=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];for(let k=0;k<300;k++){const t=k/300;D.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}
+  const A=D.map(([x,y])=>[Math.atan2(y-cy,x-cx),Math.hypot(x-cx,y-cy)]).sort((p,q)=>p[0]-q[0]);
+  return th=>{th=Math.atan2(Math.sin(th),Math.cos(th));let lo=0,hi=A.length-1;if(th<=A[0][0]||th>=A[hi][0]){const a=A[hi],b=A[0];const span=b[0]+Math.PI*2-a[0];let t=((th<A[0][0]?th+Math.PI*2:th)-a[0])/span;return lerp(a[1],b[1],clamp(t));}
+   while(hi-lo>1){const m=(lo+hi)>>1;if(A[m][0]<=th)lo=m;else hi=m;}const a=A[lo],b=A[hi];return lerp(a[1],b[1],(th-a[0])/((b[0]-a[0])||1));};}
+ function pillow(Rf,depth,e,NT,NP){const g=G();const F=(th,ph)=>{const s=Math.sin(ph),c=Math.cos(ph);const S2=Math.sign(s)*Math.pow(Math.abs(s),e),C=Math.sign(c)*Math.pow(Math.abs(c),e),R=Rf(th);return[R*S2*Math.cos(th),R*S2*Math.sin(th),depth*C];};
+  for(let i=0;i<=NP;i++){const ph=i/NP*Math.PI;for(let j=0;j<=NT;j++){const th=j/NT*Math.PI*2;const p=F(th,ph);let n;
+   if(i===0)n=[0,0,1];else if(i===NP)n=[0,0,-1];else{const h=1e-3;n=nrm(cross(sub(F(th+h,ph),F(th-h,ph)),sub(F(th,ph+h),F(th,ph-h))));if(dot(n,p)<0)n=sc(n,-1);}
+   g.p.push(...p);g.n.push(...n);}}
+  for(let i=0;i<NP;i++)for(let j=0;j<NT;j++){const a=i*(NT+1)+j,b=a+NT+1;g.i.push(a,b,a+1,b,b+1,a+1);}return g;}
+ function capsule(r,L,W,H){const g=G();const prof=[];for(let k=0;k<=H;k++){const a=-Math.PI/2+k/H*Math.PI/2;prof.push([r*Math.cos(a),-L/2+r*Math.sin(a),Math.cos(a),Math.sin(a)]);}for(let k=0;k<=H;k++){const a=k/H*Math.PI/2;prof.push([r*Math.cos(a),L/2+r*Math.sin(a),Math.cos(a),Math.sin(a)]);}
+  for(let y=0;y<prof.length;y++){const[rho,py,nx,ny]=prof[y];for(let x=0;x<=W;x++){const th=x/W*Math.PI*2,c=Math.cos(th),s=Math.sin(th);g.p.push(rho*c,py,rho*s);g.n.push(nx*c,ny,nx*s);}}
+  for(let y=0;y<prof.length-1;y++)for(let x=0;x<W;x++){const a=y*(W+1)+x,b=a+W+1;g.i.push(a,b,a+1,b,b+1,a+1);}return g;}
+ function bake(g,fn){for(let i=0;i<g.p.length;i+=3){const p=fn([g.p[i],g.p[i+1],g.p[i+2]],0),n=fn([g.n[i],g.n[i+1],g.n[i+2]],1);g.p[i]=p[0];g.p[i+1]=p[1];g.p[i+2]=p[2];g.n[i]=n[0];g.n[i+1]=n[1];g.n[i+2]=n[2];}return g;}
+ function bounds(g){const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(let i=0;i<g.p.length;i+=3)for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],g.p[i+k]);mx[k]=Math.max(mx[k],g.p[i+k]);}return{mn,mx};}
+ function centre(g){const b=bounds(g);const c=[(b.mn[0]+b.mx[0])/2,(b.mn[1]+b.mx[1])/2,(b.mn[2]+b.mx[2])/2];return bake(g,(v,isN)=>isN?v:sub(v,c));}
+
+ /* "Meira": monoline script, built from three strokes + the dot of the i */
+ const SA=[[0,.62],[.2,.2],[.6,.04],[.98,.4],[1.28,1.3],[1.55,2.5],[1.82,3.62],[2.08,4.12],[2.4,4.22],[2.6,3.92],[2.66,3],[2.64,1.8],[2.6,.7],[2.56,.02],
+  [2.86,1.05],[3.16,2.35],[3.5,3.28],[3.9,3.72],[4.3,3.66],[4.54,3.18],[4.62,2.2],[4.62,1.05],[4.62,.02],
+  [4.9,1],[5.18,2.05],[5.52,2.86],[5.92,3.18],[6.3,3.08],[6.54,2.55],[6.62,1.55],[6.66,.62],[6.88,.12],[7.28,.02],[7.66,.3],
+  [8.2,.8],[8.8,1.4],[9.1,1.95],[8.96,2.32],[8.5,2.4],[8.02,2],[7.74,1.3],[7.8,.55],[8.12,.1],[8.64,0],[9.1,.2],[9.46,.6],
+  [9.8,1.25],[10.05,1.95],[10.18,2.24],[10.26,1.8],[10.28,.95],[10.4,.2],[10.74,0],[11.14,.22],
+  [11.42,.9],[11.62,1.74],[11.74,2.46],[11.86,2.08],[11.95,1.78],[12.1,1.96],[12.32,2.08],[12.42,1.84],[12.4,1.2],[12.4,.55],[12.52,.1],[12.86,0],[13.22,.22],[13.56,.62]];
+ const SB=[[14.98,1.85],[14.55,2.2],[14.05,2.04],[13.72,1.46],[13.68,.72],[13.92,.15],[14.38,-.02],[14.82,.22],[15.05,.8],[15.1,1.45]];
+ const SC=[[15.18,2.3],[15.18,1.4],[15.2,.55],[15.38,.05],[15.8,0],[16.24,.35],[16.58,.98]];
+ function word(){const tf=(p,z)=>[p[0]+.2*p[1],p[1]*.86,z];
+  const zz=(a,i)=>{const dy=a[Math.min(a.length-1,i+1)][1]-a[Math.max(0,i-1)][1];return .3*Math.tanh(dy*2.5)-.05;};
+  const mk=(a,flat)=>a.map((p,i)=>tf(p,flat?0:zz(a,i)));const r=.32;
+  let g=merge([tube(mk(SA),r,1100,28,false),tube(mk(SB,true),r,300,28,true),tube(mk(SC),r,200,28,false),sphere(.4,32,20,tf([10.3,3.15],.12))]);
+  g=centre(g);const b=bounds(g),s=15.3/(b.mx[0]-b.mn[0]);return bake(g,(v,isN)=>isN?v:sc(v,s));}
+ function star(){const q=(a,c,b,t)=>[(1-t)*(1-t)*a[0]+2*t*(1-t)*c[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*t*(1-t)*c[1]+t*t*b[1]];
+  const segs=[[[0,1],[.16,.16],[1,0]],[[1,0],[.16,-.16],[0,-1]],[[0,-1],[-.16,-.16],[-1,0]],[[-1,0],[-.16,.16],[0,1]]];const poly=[];
+  for(const[a,c,b]of segs)for(let k=0;k<64;k++)poly.push(q(a,c,b,k/64));return centre(pillow(polar(poly,0,0),.22,.45,256,56));}
+ function arrow(){const poly=[[0,0],[0,-3.1],[.82,-2.38],[1.42,-3.62],[1.98,-3.36],[1.4,-2.16],[2.42,-2.16]];return centre(pillow(polar(poly,.9,-1.9),.455,.45,384,56));}
+ function pill(){const a=110*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return bake(capsule(.5,1.3,48,16),v=>[v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]]);}
+ function upload(g){const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  const b0=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b0);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.p),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
+  const b1=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.n),gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,0,0);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(g.i),gl.STATIC_DRAW);gl.bindVertexArray(null);
+  const b=bounds(g);return{vao,count:g.i.length,yr:[b.mn[1],b.mx[1]]};}
+ const OB=[
+  {m:upload(word()),ta:'#fff2f7',tb:'#ff5c9a',pos:[-.1,.7,2],mpos:[0,.4,2],s:1,ms:19/22,be:[0,240,0],re:[0,4,0],af:[0,90,0]},
+  {m:upload(star()),ta:'#ffffff',tb:'#ffd0e1',pos:[-6.9,3.9,1],mpos:[-4.6,3.9,1],s:.82,ms:.62,be:[0,-200,8],re:[0,-14,8],af:[0,360,0]},
+  {m:upload(pill()),ta:'#ffd6e6',tb:'#ff4f8f',pos:[6.3,3.35,0],mpos:[4.7,3.7,0],s:1,ms:.75,be:[0,0,-140],re:[0,0,0],af:[0,0,180]},
+  {m:upload(sphere(.76,64,40)),ta:'#fff7fa',tb:'#ffcfe1',pos:[9.7,-.1,.5],mpos:[5.2,-2.8,.5],s:1,ms:.75,be:[0,0,0],re:[0,0,0],af:[0,0,0]},
+  {m:upload(arrow()),ta:'#ffe8f0',tb:'#ff86b3',pos:[8.9,-2.95,-1],mpos:[3.6,-5.2,-1],s:.58,ms:.46,be:[0,-170,8],re:[0,10,8],af:[0,720,0],tilt:45}
+ ];
+ OB.forEach(o=>{o.rot=o.be.slice();o.TA=hex(o.ta);o.TB=hex(o.tb);});
+
+ /* ---- matrices ---- */
+ function persp(fy,a,n,f){const t=1/Math.tan(fy/2),nf=1/(n-f);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(f+n)*nf,-1,0,0,2*f*n*nf,0]);}
+ function look(e,c){const z=nrm(sub(e,c)),x=nrm(cross([0,1,0],z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]);}
+ function m3mul(a,b){const o=new Array(9);for(let c=0;c<3;c++)for(let r=0;r<3;r++)o[c*3+r]=a[r]*b[c*3]+a[3+r]*b[c*3+1]+a[6+r]*b[c*3+2];return o;}
+ function eul(x,y,z){const a=Math.cos(x),b=Math.sin(x),c=Math.cos(y),d=Math.sin(y),e=Math.cos(z),f=Math.sin(z),ae=a*e,af=a*f,be=b*e,bf=b*f;
+  return[c*e,af+be*d,bf-ae*d,-c*f,ae-bf*d,be+af*d,d,-b*c,a*c];}
+ function modelM(pos,rot,s,tilt){const D=Math.PI/180;let R=eul(rot[0]*D,rot[1]*D,rot[2]*D);if(tilt){R=m3mul(eul(0,0,tilt*D),m3mul(R,eul(0,0,-tilt*D)));}
+  return new Float32Array([R[0]*s,R[1]*s,R[2]*s,0,R[3]*s,R[4]*s,R[5]*s,0,R[6]*s,R[7]*s,R[8]*s,0,pos[0],pos[1],pos[2],1]);}
+ function bez(x1,y1,x2,y2){const f=(a,b,t)=>3*a*(1-t)*(1-t)*t+3*b*(1-t)*t*t+t*t*t;return x=>{if(x<=0)return 0;if(x>=1)return 1;let lo=0,hi=1,t=.5;for(let i=0;i<26;i++){t=(lo+hi)/2;if(f(x1,x2,t)<x)lo=t;else hi=t;}return f(y1,y2,t);};}
+ const dolly=bez(.66,0,.01,1);
+
+ /* ---- sizing ---- */
+ let W=0,H=0,dpr=1,bw=1,bh=1,bgA=null,bgB=null,env=null,scn=null,ms=null,fl=null,curlT=null,divT=null,prs=null,gw=1,gh=1,dirty=true;
+ function resize(force){const nw=innerWidth,nh=innerHeight;if(!force&&nw===W&&Math.abs(nh-H)<140&&W)return;
+  W=nw;H=nh;dpr=Math.min(devicePixelRatio||1,2);bw=Math.round(W*dpr);bh=Math.round(H*dpr);cv.width=bw;cv.height=bh;
+  [bgA,bgB,env,scn,ms,curlT,divT].forEach(free);if(fl)fl.free();if(prs)prs.free();
+  bgA=rt(Math.ceil(W*.3),Math.ceil(H*.3));bgB=rt(Math.ceil(W*.3),Math.ceil(H*.3));env=rt(bw>>1,bh>>1,{float:halfOK});if(!env.ok){free(env);env=rt(bw>>1,bh>>1);}
+  scn=null;ms=null;fl=null;curlT=null;divT=null;prs=null;
+  if(FL){if(W>=H){gh=160;gw=Math.round(160*W/H);}else{gw=160;gh=Math.round(160*H/W);}
+   fl=dbl(gw,gh);prs=dbl(gw,gh);curlT=rt(gw,gh,{float:true});divT=rt(gw,gh,{float:true});
+   if(!(fl.ok&&prs.ok&&curlT.ok&&divT.ok))FL=false;
+   if(FL){if(MAXS>0){ms=msaa(bw,bh,Math.min(4,MAXS));scn=rt(bw,bh);if(!ms.ok){free(ms);ms=null;free(scn);scn=rt(bw,bh,{depth:true});}}else scn=rt(bw,bh,{depth:true});}
+   clearVel();}
+  dirty=true;bgDirty=true;}
+ function clearVel(){if(!fl)return;for(const t of[fl.r,fl.w]){gl.bindFramebuffer(gl.FRAMEBUFFER,t.fb);gl.viewport(0,0,t.w,t.h);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);}}
+
+ /* ---- passes ---- */
+ let U=0;
+ function tx(loc,tex){gl.activeTexture(gl.TEXTURE0+U);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(loc,U);U++;}
+ function bindT(t){if(t){gl.bindFramebuffer(gl.FRAMEBUFFER,t.fb);gl.viewport(0,0,t.w,t.h);}else{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,bw,bh);}}
+ function run(Pp,t,set){gl.useProgram(Pp.p);bindT(t);U=0;set(Pp.u);gl.bindVertexArray(VAO0);gl.drawArrays(gl.TRIANGLES,0,3);}
+ function frun(Pp,t,set){gl.useProgram(Pp.p);bindT(t);U=0;gl.uniform2f(Pp.u.uTx,1/gw,1/gh);set(Pp.u);gl.bindVertexArray(VAO0);gl.drawArrays(gl.TRIANGLES,0,3);}
+
+ const st={P:[.5,.5],ox:0,oy:0,la:Math.atan2(9,4),ready:false,rendered:0,introT:-1,solid:false,frame:0,lastMove:-1e9,fd:[0,0],fWas:false,fOff:0,trail:[],trailOn:0,lastP:-1,lastShow:true};
+ let bgDirty=true;
+ const LR=Math.hypot(4,9),LREST=Math.atan2(9,4);
+
+ function renderBg(t){const R=[bgA.w,bgA.h],Pc=st.P;
+  run(P.vig,bgA,u=>{gl.uniform2f(u.uRes,R[0],R[1]);gl.uniform2f(u.uP,Pc[0],Pc[1]);gl.uniform3fv(u.uC0,T.c0);gl.uniform3fv(u.uC1,T.c1);gl.uniform3fv(u.uC2,T.c2);gl.uniform1f(u.uH,T.h);gl.uniform1f(u.uEdge,T.edge);});
+  run(P.swirl,bgB,u=>{tx(u.uT,bgA.tex);gl.uniform2f(u.uRes,R[0],R[1]);gl.uniform2f(u.uP,Pc[0],Pc[1]);gl.uniform1f(u.uTime,t);});
+  run(P.sine,bgA,u=>{tx(u.uT,bgB.tex);gl.uniform2f(u.uP,Pc[0],Pc[1]);gl.uniform1f(u.uTime,t);});
+  run(P.shat,bgB,u=>{tx(u.uT,bgA.tex);gl.uniform2f(u.uRes,R[0],R[1]);gl.uniform1f(u.uTime,t);});
+  run(P.bokeh,bgA,u=>{tx(u.uT,bgB.tex);tx(u.uN,noise);gl.uniform2f(u.uRes,R[0],R[1]);gl.uniform2f(u.uP,Pc[0],Pc[1]);gl.uniform1f(u.uAmt,3.125*.754);gl.uniform1f(u.uBloom,T.bloom);});}
+ function drawComp(){gl.useProgram(P.comp.p);U=0;tx(P.comp.u.uT,bgA.tex);tx(P.comp.u.uN,noise);gl.bindVertexArray(VAO0);gl.drawArrays(gl.TRIANGLES,0,3);}
+ function drawDots(p,w,h,edpr){if(p<=0&&st.trailOn<=0)return;gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  const u=P.dots.u;gl.useProgram(P.dots.p);gl.uniform1f(u.uPp,p);gl.uniform1f(u.uDpr,edpr);gl.uniform1f(u.uTon,st.trailOn);gl.uniform2f(u.uBuf,w,h);gl.uniform3fv(u.uPg,T.page);gl.uniform3fv(u.uTc,T.trail);
+  const a=new Float32Array(42);st.trail.forEach((c,i)=>{if(i<14){a[i*3]=c[0];a[i*3+1]=c[1];a[i*3+2]=c[2];}});gl.uniform3fv(u.uTr,a);
+  gl.bindVertexArray(VAO0);gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.BLEND);}
+ function drawLayer0(t,p,edpr){bindT(t);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);drawComp();drawDots(p,t?t.w:bw,t?t.h:bh,edpr);}
+ function drawMain(t,p,cam,show,ph){bindT(t);const w=t?t.w:bw,h=t?t.h:bh;gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);drawComp();
+  if(show){gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);const u=P.glass.u;gl.useProgram(P.glass.p);U=0;tx(u.uEnv,env.tex);tx(u.uNz,noise);
+   gl.uniformMatrix4fv(u.uV,false,cam.view);gl.uniformMatrix4fv(u.uPr,false,cam.proj);gl.uniform2f(u.uBuf,w,h);gl.uniform3fv(u.uCam,cam.eye);gl.uniform3fv(u.uL,cam.light);
+   gl.uniform1i(u.uLoop,ph?2:3);gl.uniform1f(u.uTAl,T.tal);gl.uniform1f(u.uBr,T.bright);
+   for(const o of OB){gl.uniformMatrix4fv(u.uM,false,o.M);gl.uniform2f(u.uYR,o.m.yr[0],o.m.yr[1]);gl.uniform3fv(u.uTA,o.TA);gl.uniform3fv(u.uTB,o.TB);gl.bindVertexArray(o.m.vao);gl.drawElements(gl.TRIANGLES,o.m.count,gl.UNSIGNED_INT,0);}
+   gl.disable(gl.DEPTH_TEST);}
+  drawDots(p,w,h,dpr*(w/bw));}
+ function fluidStep(){const fd=st.fd;
+  frun(P.curl,curlT,u=>tx(u.uV,fl.r.tex));
+  frun(P.vort,fl.w,u=>{tx(u.uV,fl.r.tex);tx(u.uC,curlT.tex);gl.uniform1f(u.uCurl,T.curl);gl.uniform1f(u.uDt,.016);});fl.swap();
+  frun(P.splat,fl.w,u=>{tx(u.uV,fl.r.tex);gl.uniform2f(u.uPt,ptr.x/W,1-ptr.y/H);gl.uniform2f(u.uF,fd[0]/bw*T.force,fd[1]/bh*T.force);gl.uniform1f(u.uAsp,W/H);gl.uniform1f(u.uRad,.003);});fl.swap();
+  frun(P.div,divT,u=>tx(u.uV,fl.r.tex));
+  gl.bindFramebuffer(gl.FRAMEBUFFER,prs.r.fb);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
+  for(let i=0;i<4;i++){frun(P.pres,prs.w,u=>{tx(u.uP,prs.r.tex);tx(u.uD,divT.tex);});prs.swap();}
+  frun(P.grad,fl.w,u=>{tx(u.uP,prs.r.tex);tx(u.uV,fl.r.tex);});fl.swap();
+  frun(P.adv,fl.w,u=>{tx(u.uV,fl.r.tex);gl.uniform1f(u.uDt,.016);gl.uniform1f(u.uDiss,3);});fl.swap();}
+
+ resize(true);
+ addEventListener('resize',()=>resize(false));
+ let lost=false;
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;root.classList.add('no-gl');});
+
+ function onMove(){if(!st.solid||PHQ.matches||RM)return;const cx=Math.floor(ptr.x/16),cy=Math.floor(ptr.y/16);const hd=st.trail[0];
+  if(!hd||hd[0]!==cx||hd[1]!==cy){st.trail.unshift([cx,cy,1]);if(st.trail.length>14)st.trail.length=14;}}
+
+ function render(now,dt,t,sy,vh,hr,p){
+  if(lost)return;
+  const ph=PHQ.matches;
+  /* pointer centre for the background */
+  if(ph){st.P=T.phoneP.slice();}
+  else if(ptr.inside&&!RM){st.P[0]+=(ptr.u-st.P[0])*.1;st.P[1]+=(ptr.v-st.P[1])*.1;}
+  else{st.P[0]+=(.5-st.P[0])*.05;st.P[1]+=(.5-st.P[1])*.05;}
+  if(p>=.9)st.solid=true;else if(p<=.82)st.solid=false;
+  /* trail */
+  const tOn=st.solid&&!ph&&!RM?1:0;st.trailOn=tOn;
+  let trailAct=false;
+  st.trail.forEach((c,i)=>{if(i>0||!ptr.inside){c[2]*=Math.exp(-2*dt);}if(c[2]>.003&&(i>0||!ptr.inside))trailAct=true;});
+  st.trail=st.trail.filter(c=>c[2]>.002);
+  if(!tOn)st.trail.length=0;
+  /* fluid input */
+  if(ptr.moved){st.fd=[ptr.ax*dpr,-ptr.ay*dpr];}else{st.fd[0]*=.9;st.fd[1]*=.9;}
+  const moved=ptr.moved;ptr.ax=0;ptr.ay=0;ptr.moved=false;
+  if(st.fd[0]*st.fd[0]+st.fd[1]*st.fd[1]>1&&moved)st.lastMove=now;
+  const fOn=FL&&!!fl&&!ph&&!st.solid&&ptr.inside&&(now-st.lastMove<900);
+  const heroVis=hr.bottom>0&&hr.top<vh;
+  /* idle skip */
+  if(!dirty&&p>=1&&st.lastP>=1&&!st.lastShow&&!heroVis&&!fOn&&!trailAct&&!moved&&st.ready&&!st.fWas)return;
+  dirty=false;
+  /* camera */
+  const hf=(W>=1024?60:38)*Math.PI/180,asp=W/H,vf=2*Math.atan(Math.tan(hf/2)/asp);
+  const base=lerp(24,32,p);let k=1;if(!RM)k=st.introT<0?0:clamp((now-st.introT)/1200);
+  const camZ=lerp(base+8,base,dolly(k));
+  if(!ph&&!RM){const tx2=ptr.inside?(.5-ptr.u)*2*1.4:0,ty2=ptr.inside?(.5-ptr.v)*2*1.4*.6:0,e=ptr.inside?.18:.05;st.ox+=(tx2-st.ox)*e;st.oy+=(ty2-st.oy)*e;}
+  else{st.ox+=(0-st.ox)*.1;st.oy+=(0-st.oy)*.1;}
+  const eye=[st.ox,st.oy,camZ],tgt=[-.12*st.ox,-.12*st.oy,0];const view=look(eye,tgt),proj=persp(vf,asp,.1,200);
+  /* light orbit */
+  let la=LREST;
+  if(!ph&&ptr.inside&&!RM){const nx=ptr.u*2-1,ny=ptr.v*2-1,tH=Math.tan(hf/2),tV=Math.tan(vf/2);const X=[view[0],view[4],view[8]],Y=[view[1],view[5],view[9]],Z=[view[2],view[6],view[10]];
+   const dir=[X[0]*nx*tH+Y[0]*ny*tV-Z[0],X[1]*nx*tH+Y[1]*ny*tV-Z[1],X[2]*nx*tH+Y[2]*ny*tV-Z[2]];if(Math.abs(dir[2])>1e-4){const s=-eye[2]/dir[2];la=Math.atan2(-(eye[1]+dir[1]*s),-(eye[0]+dir[0]*s));}}
+  let dA=la-st.la;dA=Math.atan2(Math.sin(dA),Math.cos(dA));st.la+=RM?dA:dA*(1-Math.exp(-6*dt));
+  const light=[LR*Math.cos(st.la),LR*Math.sin(st.la),.5];
+  /* objects */
+  const heroTopDoc=hr.top+sy,entryRaw=(sy+vh-heroTopDoc)/vh,entry=clamp(entryRaw),after=clamp(entryRaw-1),heroC=heroTopDoc+hr.height/2;
+  const damp=1-Math.exp(-6*dt);
+  for(const o of OB){const tg=[0,1,2].map(i=>lerp(lerp(o.be[i],o.re[i],entry),o.af[i],after));
+   for(let i=0;i<3;i++){if(!st.ready)o.rot[i]=o.be[i];else if(RM)o.rot[i]=tg[i];else o.rot[i]+=(tg[i]-o.rot[i])*damp;}
+   const bp=ph?o.mpos:o.pos,s=ph?o.ms:o.s;const Hz=2*(camZ-bp[2])*Math.tan(vf/2);
+   let y=bp[1]+(.5-heroC/vh)*Hz+sy/vh*Hz*.72;if(!ph&&!RM)y+=.18*Math.sin(1.2*t)+.06*Math.sin(.6*t);
+   o.M=modelM([bp[0],y,bp[2]],o.rot,s,o.tilt);}
+  const cam={view,proj,eye,light};
+  const show=st.ready&&heroVis;
+  /* background + environment */
+  const bgEvery=p>.75?4:2;
+  if(p<.98&&(st.frame%bgEvery===0||bgDirty)){renderBg(t);bgDirty=false;}
+  const envEvery=ph?3:(p>.75?4:p>.5?2:1);
+  if(heroVis&&p<.99&&(st.frame%envEvery===0||st.rendered<3))drawLayer0(env,p,dpr*.5);
+  /* main */
+  if(fOn&&scn){
+   if(!st.fWas&&now-st.fOff>1000)clearVel();
+   const tg2=ms||scn;drawMain(tg2,p,cam,show,ph);
+   if(ms){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,ms.fb);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,scn.fb);gl.blitFramebuffer(0,0,bw,bh,0,0,bw,bh,gl.COLOR_BUFFER_BIT,gl.NEAREST);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);}
+   fluidStep();
+   run(P.disp,null,u=>{tx(u.uS,scn.tex);tx(u.uV,fl.r.tex);gl.uniform2f(u.uG,gw,gh);gl.uniform1f(u.uK,T.k);});
+  }else{if(st.fWas)st.fOff=now;drawMain(null,p,cam,show,ph);}
+  st.fWas=fOn;st.frame++;st.lastP=p;st.lastShow=show;
+  if(!st.ready){st.rendered++;if(st.rendered>=5){st.ready=true;cv.classList.add('on');st.introT=now;}}
+ }
+ return{render,onMove,T,st};
+}
+
+/* ---------------- main loop ---------------- */
+const aboutEl=$('.about');let last=performance.now();const t0=last;
+function loop(now){requestAnimationFrame(loop);
+ const dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;const t=(now-t0)/1000;
+ if(lenis)lenis.raf(now);
+ const vh=innerHeight,hr=hero.getBoundingClientRect(),sy=scrollY;
+ const p=clamp((vh-hr.bottom)/(vh-.25*vh));
+ nav.classList.toggle('solid',p>.55);
+ const ab=aboutEl.getBoundingClientRect();
+ bar.classList.toggle('hide',!(p<.5||(ab.top<vh*.35&&ab.bottom>vh*.65)));
+ syncShelf();
+ if(GLX)GLX.render(now,dt,t,sy,vh,hr,p);}
+requestAnimationFrame(loop);
+window.__meira=GLX;
+if(location.hash.length>1)setTimeout(hashPost,700);
+}
+</script>
 </body>
 </html>

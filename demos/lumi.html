@@ -80,6 +80,19 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
 .capc .mx .r em{font-style:normal;color:var(--pink);font-weight:700}
 
 .card-box{width:min(540px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.macwin{position:relative;width:min(560px,100%);height:310px;background:#fff;border:1px solid var(--line2);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:132px 1fr;box-shadow:0 16px 36px -24px rgba(31,14,23,.25)}
+.macside{background:#f7f4f6;border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--grey)}
+.macside .hdr{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);font-size:13px;padding:2px 4px 8px}
+.macside .hdr img{width:22px;height:22px;object-fit:contain}
+.macside .nav{padding:5px 8px;border-radius:6px;white-space:nowrap}
+.macside .nav.on{background:#eadce4;color:var(--ink);font-weight:600}
+.macside .foot{margin-top:auto;font-size:10.5px;color:#7c3aed;padding:4px 6px}
+.macmain{padding:16px 18px;overflow:hidden;position:relative}
+.macmain h5{font-size:14px;font-weight:700;margin-bottom:10px}
+.macgroup{background:#faf8f9;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:12px}
+.macrow{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+.macrow+.macrow{border-top:1px solid var(--line)}
+.macpet{position:absolute;right:8px;bottom:6px;width:82px;height:82px;object-fit:contain;pointer-events:none}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:14.5px}
 .kv dt{color:var(--grey);font-family:var(--mono);font-size:12.5px}.kv dd{color:var(--ink);font-weight:500}
 .pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--blush);color:#c2185b;font-size:12px;font-family:var(--mono)}
@@ -214,22 +227,26 @@ input:focus{border-color:var(--pink)}
 </section>
 
 <script>
-const RAIL=[["📖","桌角陪伴","Idle"],["⌨️","⌥空格呼出","Popover"],["💬","本机记忆","Memory"],["📝","待办日程","Tasks"],["⏱️","专注计时","Focus"],["💧","喝水提醒","Water"],["📅","日历联动","Calendar"]];
+const macWin=(active,body,pet='../media/lumi-reading.png')=>{
+ const navs=['今天','日程与待办','专注','喝水','对话','记忆本','设置'];
+ return `<div class="macwin"><aside class="macside"><div class="hdr"><img src="../media/lumi-reading.png" alt="Lumi">Lumi</div>${navs.map(n=>`<div class="nav${n===active?' on':''}">${n}</div>`).join('')}<div class="foot">🔒 仅在本机</div></aside><div class="macmain">${body}<img class="macpet" src="${pet}" alt="Lumi"></div></div>`;
+};
+const RAIL=[["📖","桌角陪伴","Idle"],["⌨️","⌥空格呼出","Popover"],["💬","记忆本","Memory"],["📝","日程与待办","Tasks"],["⏱️","专注","Focus"],["💧","喝水","Water"],["⚙️","设置与日历","Settings"]];
 const SIM=[
- {who:"Idle",say:"默认原地看书、看电视、抱熊或睡觉，可调整 80–240pt 站立高度",h:`<div class="card-box"><dl class="kv"><dt>默认姿态</dt><dd>看书 / 看电视 / 抱熊 / 睡觉（可固定姿势）</dd><dt>窗口穿透</dt><dd><span class="pill ok">透明边缘可直接点击后方窗口 ✓</span></dd><dt>快捷隐藏</dt><dd>⌥ H 隐藏或显示，隐藏时暂缓提醒</dd></dl></div>`,
-  apiSay:"即使接入模型，桌角陪伴姿态依然完全在本地渲染，零延迟",tag:"安静陪伴",title:"不抢注意力的桌宠",body:"可关闭翻页和星光动效，在右下角安静陪伴而不分散工作焦点。",mx:[["适用系统","macOS 14+"],["芯片架构","Apple Silicon"]]},
- {who:"Popover",say:"单击人物或按 ⌥ 空格呼出小窗；双击人物打开完整管理窗口",h:`<div class="card-box"><dl class="kv"><dt>四种模式</dt><dd>聊天 · 待办 · 日程 · 专注</dd><dt>草稿保护</dt><dd>聊天、待办、日程分别保留本次运行的草稿</dd><dt>点小熊</dt><dd><span class="pill">一屏查看今日安排、饮水与专注时长</span></dd></dl></div>`,
-  apiSay:"小窗与完整窗口共享同一套对话与草稿状态",tag:"单击即用",title:"随叫随到的轻量入口",body:"不用切换桌面或打开浏览器，在当前工作窗口上方就能直接记一笔。",mx:[["呼出快捷键","⌥ 空格"],["展开完整窗","双击人物"]]},
- {who:"Memory",say:"默认完全离线：输入「记住 我喜欢喝茶」，随时问「我平时喜欢喝什么？」",h:`<div class="card-box"><dl class="kv"><dt>当前模式</dt><dd><span class="pill ok">完全离线 · 本机检索记忆 ✓</span></dd><dt>存储位置</dt><dd>~/Library/Application Support/Lumi/</dd><dt>上下文透明</dt><dd>可在完整对话中预览将发送的上下文</dd></dl></div>`,
-  apiSay:"联网模式：将问题、检索选中的记忆与部分近期对话发往你配置的兼容模型",tag:"记忆与隐私",title:"默认离线，联网可控",body:"密钥与联网开关仅对本次运行生效；日历与待办不会自动附带给外部模型。",mx:[["近期对话缓存","200 轮"],["默认联网","关闭"]]},
- {who:"Tasks",say:"在小窗输入「整理照片」或「明天下午三点开会」，回车打开草稿核对保存",h:`<div class="card-box"><dl class="kv"><dt>自然语言草稿</dt><dd>自动提取日期、重复频率、提前量与优先级</dd><dt>防误触设计</dt><dd>回车先进入草稿核对，确认后再正式入库</dd><dt>状态管理</dt><dd><span class="pill ok">支持截止日与完成记录 ✓</span></dd></dl></div>`,
-  apiSay:"自然语言解析待办与日程后，同样先出草稿由人核对再保存",tag:"待办与日程",title:"先草稿核对，再保存",body:"不替你盲目写入错误时间，把最终确认权留给用户。",mx:[["草稿保留","各模式独立"],["重复与提前量","支持"]]},
- {who:"Focus",say:"小窗直接开始专注计时：自动暂停喝水、暂缓待办，仅保留日程提醒",h:`<div class="card-box"><dl class="kv"><dt>打扰屏蔽</dt><dd><span class="pill ok">专注期间暂停喝水与待办气泡 ✓</span></dd><dt>重要例外</dt><dd>日程提醒依然保留，防止错过会议</dd><dt>休眠保护</dt><dd>Mac 休眠时自动暂停计时，唤醒后继续</dd></dl></div>`,
+ {who:"Idle",say:"默认原地看书、看电视、抱熊或睡觉，透明边缘可穿透点击后方窗口",h:`<div class="macwin" style="grid-template-columns:1fr;background:linear-gradient(135deg,#fff8fb,#fff)"><div class="macmain" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px"><span class="pill ok" style="margin-bottom:10px">透明边缘穿透 · 不打扰工作 ✓</span><div style="font-size:16px;font-weight:700;margin-bottom:6px">桌角安静陪伴（80–240pt 可调）</div><div style="font-size:13px;color:var(--grey);max-width:290px">可固定看书/看电视姿势，关闭翻页与星光动效；按 ⌥ H 一键隐藏或显示。</div><img src="../media/lumi-tv.png" alt="Lumi 看电视" style="position:absolute;right:18px;bottom:10px;width:155px;height:155px;object-fit:contain"></div></div>`,
+  apiSay:"即使接入模型，桌角陪伴姿态依然完全在本地渲染，零延迟",tag:"安静陪伴",title:"不抢注意力的桌宠",body:"在桌面右下角安静看书或陪小熊看电视，需要时再点开。",mx:[["适用系统","macOS 14+"],["芯片架构","Apple Silicon"]]},
+ {who:"Popover",say:"单击人物或按 ⌥ 空格呼出小窗（聊天 / 待办 / 日程 / 专注四合一）",h:`<div style="width:min(560px,100%);border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff"><img src="../media/lumi-modes.png" alt="Lumi 四种小窗" style="width:100%;height:310px;object-fit:contain;display:block;background:#fcfafc"></div>`,
+  apiSay:"小窗与完整窗口共享同一套对话与草稿状态",tag:"单击即用",title:"真实四模式小窗",body:"聊天、待办、日程、专注各自分别保留本次运行草稿，双击人物可展开完整窗口。",mx:[["呼出快捷键","⌥ 空格"],["展开完整窗","双击人物"]]},
+ {who:"Memory",say:"默认完全离线：输入「记住 我喜欢喝茶」，在记忆本里管理条目",h:macWin('记忆本',`<h5>记忆本</h5><div class="macgroup"><div class="macrow"><span>我喜欢喝乌龙茶</span><span class="pill">本机记忆</span></div><div class="macrow"><span>周三下午 3 点产品评审</span><span class="pill">本机记忆</span></div></div><div class="macgroup"><div class="macrow"><span>存储路径</span><span style="font-family:var(--mono);font-size:11px">~/Library/Application Support/Lumi/</span></div><div class="macrow"><span>联网开关</span><span class="pill ok">默认关闭 · 仅本机</span></div></div>`),
+  apiSay:"联网模式：将问题、检索选中的记忆与部分近期对话发往你配置的兼容模型",tag:"记忆与隐私",title:"默认离线，联网可控",body:"最近 200 轮对话与记忆本均存于本机，可在完整对话中预览发送上下文。",mx:[["近期对话缓存","200 轮"],["默认联网","关闭"]]},
+ {who:"Tasks",say:"输入「明天下午三点开会」，回车先出草稿核对时间、重复频率后再保存",h:macWin('日程与待办',`<h5>日程与待办</h5><div class="macgroup"><div class="macrow"><span>整理照片</span><span class="pill">今天 · 待办</span></div><div class="macrow"><span>明天下午三点开会</span><span class="pill ok">草稿已解析 15:00 ✓</span></div></div><div class="macgroup"><div class="macrow"><span>防误触机制</span><span style="color:var(--grey)">回车先核对日期与提前量再入库</span></div></div>`),
+  apiSay:"自然语言解析待办与日程后，同样先出草稿由人核对再保存",tag:"待办与日程",title:"先草稿核对，再保存",body:"支持截止日、优先级与完成记录，把最终确认权留给用户。",mx:[["草稿保留","各模式独立"],["重复与提前量","支持"]]},
+ {who:"Focus",say:"专注计时中：自动暂停喝水与待办气泡，仅保留重要日程提醒",h:macWin('专注',`<h5>专注计时</h5><div class="macgroup" style="text-align:center;padding:16px 12px"><div style="font-family:var(--mono);font-size:30px;font-weight:700;color:var(--pink)">24:58</div><div style="font-size:11.5px;color:var(--grey);margin-top:4px">Mac 休眠时自动暂停计时</div></div><div class="macgroup"><div class="macrow"><span>喝水与待办提醒</span><span class="pill">已暂缓</span></div><div class="macrow"><span>日程提醒</span><span class="pill ok">保留通知 ✓</span></div></div>`,'../media/lumi-tv.png'),
   apiSay:"专注期间同样屏蔽非紧急弹窗，保持工作流连贯",tag:"专注模式",title:"知道什么时候不该打扰你",body:"区分「可推迟的喝水/待办」与「不可错过的日程」，减少心流中断。",mx:[["自定义时长","完整窗口支持"],["休眠处理","自动暂停"]]},
- {who:"Water",say:"默认 09:00–22:00 每小时提醒喝水，午休与忙碌时段自动暂停",h:`<div class="card-box"><dl class="kv"><dt>提醒时段</dt><dd>09:00 – 22:00 每小时一次</dd><dt>灵活操作</dt><dd>记录一杯 · 推迟 10 分钟 · 暂停到明天</dd><dt>全屏避让</dt><dd><span class="pill ok">全屏模式下默认暂缓气泡 ✓</span></dd></dl></div>`,
-  apiSay:"轻量化本地定时提醒，不依赖任何云端推送服务",tag:"喝水提醒",title:"温和但不唠叨",body:"推迟 10 分钟或暂停到明天一键完成，点小熊即可查看今日饮水杯数。",mx:[["快捷推迟","10 分钟"],["当日统计","点小熊查看"]]},
- {who:"Calendar",say:"可在设置中授权读取未来 7 天安排，并逐条复制本地日程到系统日历",h:`<div class="card-box"><dl class="kv"><dt>系统联动</dt><dd>授权读取从今天起 7 天的系统日程</dd><dt>数据边界</dt><dd><span class="pill">两份记录分别管理，不覆盖系统日历</span></dd><dt>补提醒</dt><dd>恢复后可补提醒结束未满 24h 的未通知日程</dd></dl></div>`,
-  apiSay:"即使开启联网对话，系统日历与待办默认也不会自动发往外部模型",tag:"日历联动",title:"尊重系统原生能力",body:"逐条复制写入系统日历，由系统负责其自身的原生通知。",mx:[["读取窗口","未来 7 天"],["权限控制","按需授权"]]}
+ {who:"Water",say:"默认 09:00–22:00 每小时提醒喝水，午休与全屏看片时自动暂缓",h:macWin('喝水',`<h5>喝水提醒</h5><div class="macgroup"><div class="macrow"><span>今日已记录</span><span style="font-weight:700;color:var(--pink)">3 / 8 杯</span></div><div class="macrow"><span>提醒时段</span><span>09:00 – 22:00 每小时</span></div></div><div class="macgroup"><div class="macrow"><span>快捷操作</span><span class="pill">记一杯 · 推迟 10 分钟 · 暂停到明天</span></div><div class="macrow"><span>全屏避让</span><span class="pill ok">全屏自动暂缓 ✓</span></div></div>`),
+  apiSay:"轻量化本地定时提醒，点小熊即可查看今日饮水杯数",tag:"喝水提醒",title:"温和但不唠叨",body:"不制造弹窗焦虑，忙碌时一键推迟 10 分钟或暂停到明天。",mx:[["快捷推迟","10 分钟"],["当日统计","点小熊查看"]]},
+ {who:"Settings",say:"设置页可配置语音唤醒、内置三段原创旋律，以及连接 Mac 系统日历",h:macWin('设置',`<h5>设置</h5><div class="macgroup"><div class="macrow"><span>语音唤醒（正在监听 Lumi / 露米）</span><span class="pill ok">本机中文识别 ✓</span></div><div class="macrow"><span>音乐</span><span>内置三段原创旋律</span></div></div><div class="macgroup"><div class="macrow"><span>系统日历</span><span class="pill">连接 Mac 日历（未来 7 天）</span></div><div class="macrow"><span>数据策略</span><span>两份记录分别管理，不覆盖系统日历</span></div></div>`),
+  apiSay:"即使开启联网对话，系统日历与待办默认也不会自动发往外部模型",tag:"设置与日历",title:"尊重系统原生能力",body:"按需授权读取未来 7 天日程，可逐条复制本地日程到系统日历。",mx:[["读取窗口","未来 7 天"],["权限控制","按需授权"]]}
 ];
 
 const rail=document.getElementById("rail"),scr=document.getElementById("screen"),sayEl=document.getElementById("say"),sayt=document.getElementById("sayt"),prog=document.getElementById("sprog"),pp=document.getElementById("pp"),tg=document.getElementById("tg"),capw=document.getElementById("capw");

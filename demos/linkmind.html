@@ -1,136 +1,267 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>知脉 LinkMind · 交互原型演示</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知脉 LinkMind · AI 随身速记与双链星盘交互演示</title>
 <style>
-:root{--ink:#1f0e17;--grey:#8c7a84;--line:rgba(31,14,23,.12);--pink:#ff3d8b;--blush:#fff0f5;--sans:"Inter","Noto Sans SC","PingFang SC",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root{
+  --page:#ffffff;--bg2:#fcfafc;--card:#ffffff;--line:rgba(31,14,23,.13);--line2:rgba(31,14,23,.24);
+  --ink:#1f0e17;--grey:#8c7a84;--muted:#b3a3ab;
+  --pink:#ff3d8b;--rose:#ff8fb8;--blush:#fff0f5;
+  --me:#2563eb;--mebg:#eff6ff;--ok:#059669;
+  --sans:"Inter","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Noto Sans SC",ui-monospace,monospace;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.back{font-family:var(--mono);font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:99px}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.pink{color:var(--pink)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:58px;gap:18px}
+.back{font-family:var(--mono);font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);transition:border-color .2s}
 .back:hover{border-color:var(--ink)}
-.badge{font-family:var(--mono);font-size:12px;color:#d81b60;background:var(--blush);padding:5px 12px;border-radius:99px}
-.wrap{max-width:1180px;margin:0 auto;padding:36px 24px 64px}
-h1{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em}
-.sub{color:var(--grey);margin-top:8px;font-size:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
-.card{border:1px solid var(--line);padding:24px;background:#fff}
-.card h2{font-size:17px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.mono{font-family:var(--mono);font-size:12px;color:var(--grey);font-weight:400}
-textarea{width:100%;min-height:96px;border:1px solid var(--line);padding:12px 14px;font:14.5px/1.6 var(--sans);color:var(--ink);resize:vertical;outline:none}
-textarea:focus{border-color:var(--pink)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
-.btn{font-family:var(--mono);font-size:12.5px;padding:8px 16px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
-.btn.sec{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn.sec:hover{border-color:var(--ink)}
-.mode{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:99px;background:var(--blush);color:#c2185b}
-.out{margin-top:16px;padding:16px;background:var(--blush);border-left:3px solid var(--pink);font-size:14px}
-.out b{display:block;margin-bottom:6px}
-.cosmos{position:relative;height:280px;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,#fff5f9 0%,#fff 72%);overflow:hidden}
+.logo{font-weight:700;font-size:15px;letter-spacing:-.01em}
+nav .links{display:flex;gap:22px;margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--grey)}
+nav .links a:hover{color:var(--ink)}
+
+header.hero{padding:64px 0 36px;border-bottom:1px solid var(--line);background:radial-gradient(60% 90% at 85% 20%,var(--blush) 0%,#fff 70%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:#d81b60;margin-bottom:14px}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--pink)}
+h1{font-size:clamp(30px,4.5vw,48px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.lead{font-size:17px;color:var(--grey);max-width:700px}
+
+section{padding:52px 0 72px;position:relative}
+h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacing:-.015em;margin-bottom:10px}
+
+.sim{position:relative;margin-top:26px;background:var(--card);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 28px 70px -40px rgba(31,14,23,.2)}
+.simbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2);font-family:var(--mono);font-size:12.5px;color:var(--grey);flex-wrap:wrap}
+.simbar .dots{display:flex;gap:6px}.simbar .dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.simbar .dots i:nth-child(2){background:#febc2e}.simbar .dots i:nth-child(3){background:#28c840}
+.simbar .ctl{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sbtn{padding:5px 12px;border-radius:99px;border:1px solid var(--line2);background:#fff;color:var(--ink);font-size:12.5px;cursor:pointer;font-family:var(--mono)}
+.sbtn:hover{border-color:var(--ink)}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);cursor:pointer;user-select:none}
+.toggle .sw{width:38px;height:21px;border-radius:999px;background:#e5dce1;position:relative;transition:background .25s;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:2.5px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s}
+.toggle.on .sw{background:var(--pink)}
+.toggle.on .sw::after{transform:translateX(16px)}
+
+.rail{display:grid;grid-template-columns:repeat(8,minmax(92px,1fr));gap:6px;padding:14px 16px;overflow-x:auto;border-bottom:1px solid var(--line);background:#fff;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rc{position:relative;border-radius:10px;padding:10px 4px 8px;text-align:center;border:1px solid var(--line);background:#fff;cursor:pointer;transition:all .25s;font-size:12px;color:var(--grey)}
+.rc .e{font-size:17px;display:block;filter:grayscale(1);opacity:.55;transition:all .25s}
+.rc .n{display:block;font-weight:600;margin-top:4px;white-space:nowrap;color:var(--ink)}
+.rc .w{display:block;font-family:var(--mono);font-size:10.5px;margin-top:2px;color:var(--grey)}
+.rc.done{background:var(--bg2)}.rc.done .e{filter:none;opacity:.85}
+.rc.done::after{content:"✓";position:absolute;top:3px;right:6px;font-size:10px;color:var(--ok)}
+.rc.cur{border-color:var(--pink);background:var(--blush);transform:translateY(-2px)}
+.rc.cur .e{filter:none;opacity:1}
+
+.stage{position:relative;padding:24px 26px 28px;min-height:420px;background:var(--bg2)}
+.say{display:flex;align-items:center;gap:10px;font-size:15.5px;margin-bottom:18px;min-height:30px;color:var(--ink);font-weight:500}
+.say .who{font-family:var(--mono);font-size:12px;padding:3px 10px;border-radius:99px;background:var(--blush);color:#c2185b;font-weight:600;flex:none}
+.sbody{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:center}
+.screen{min-height:320px;display:flex;align-items:center;justify-content:center}
+.screen>*{animation:pop .4s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.sprog{height:3px;background:var(--line)}
+.sprog i{display:block;height:100%;width:0;background:var(--pink);transition:width .5s}
+
+.capc{width:100%;background:#fff;border:1px solid rgba(255,61,139,.4);border-radius:14px;padding:18px;box-shadow:0 20px 44px -28px rgba(255,61,139,.35)}
+.ctag{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#fff;background:var(--pink);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.capc h4{font-size:17px;margin-bottom:6px;line-height:1.4}
+.capc p{font-size:13.5px;color:var(--grey);line-height:1.7}
+.capc .mx{margin-top:12px;background:var(--blush);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.capc .mx .r{display:flex;justify-content:space-between;padding:2px 0}
+.capc .mx .r em{font-style:normal;color:var(--pink);font-weight:700}
+
+/* 演示组件 */
+.card-box{width:min(540px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:14.5px}
+.kv dt{color:var(--grey);font-family:var(--mono);font-size:12.5px}.kv dd{color:var(--ink);font-weight:500}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--blush);color:#c2185b;font-size:12px;font-family:var(--mono)}
+.pill.ok{background:#ecfdf5;color:var(--ok)}
+.cosmos{position:relative;width:min(540px,100%);height:280px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 50%,#fff5f9 0%,#fff 72%);overflow:hidden}
 .node{position:absolute;transform:translate(-50%,-50%);padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:12.5px;cursor:pointer;transition:all .2s;white-space:nowrap}
 .node:hover,.node.on{border-color:var(--pink);background:var(--pink);color:#fff;box-shadow:0 8px 20px -10px rgba(255,61,139,.8)}
 .node.rel{border-color:var(--pink);background:var(--blush);color:#c2185b}
 svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.detail{margin-top:14px;padding:14px 16px;border:1px solid var(--line);font-size:13.5px}
-.detail small{font-family:var(--mono);color:#d81b60;display:block;margin-bottom:4px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
+
+/* 交互试玩区 */
+.try-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.try-card{border:1px solid var(--line);padding:24px;background:#fff;border-radius:14px}
+.try-card h3{font-size:17px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:14.5px/1.6 var(--sans);color:var(--ink);resize:vertical;outline:none}
+textarea:focus{border-color:var(--pink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.btn{font-family:var(--mono);font-size:12.5px;padding:8px 16px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--line)}
+.out{margin-top:14px;padding:14px 16px;background:var(--blush);border-left:3px solid var(--pink);font-size:14px;border-radius:0 10px 10px 0}
+.safe{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.safe>div{background:#fff;border:1px solid var(--line);padding:20px;font-size:14px}
+.safe b{display:block;margin:8px 0 4px;font-size:15.5px}
+.safe p{color:var(--grey);line-height:1.65}
+
+@media (max-width:1000px){.sbody,.try-grid{grid-template-columns:1fr}.safe{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){nav .links{display:none}.safe{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="back" href="../index.html#vibecoding">← 返回 Meira 个人站</a>
-  <span class="badge">LINKMIND · 速记与双链星盘演示</span>
-</header>
-<main class="wrap">
-  <h1>知脉 LinkMind · 3 秒随身速记与双链星盘</h1>
-  <p class="sub">体验核心机制：&lt; 150 字短闪念免扩写直通入库；长文自动提炼四段式精华并织就双向链接图谱。</p>
+<nav>
+  <div class="wrap">
+    <a class="back" href="../index.html#vibecoding">← 返回 Meira 个人站</a>
+    <span class="logo">知脉 LinkMind</span>
+    <div class="links">
+      <a href="#sim">六步闭环演示</a>
+      <a href="#try">在线试记</a>
+      <a href="#safe">核心指标</a>
+    </div>
+  </div>
+</nav>
 
-  <div class="grid">
-    <section class="card">
-      <h2><span>01 · 3 秒捕星与体量自适应提炼</span><span class="mode" id="modeTag">短闪念直通模式（&lt;150字）</span></h2>
-      <textarea id="inp" placeholder="输入任意闪念或粘贴一段长文……">通勤想到：Agent 的权限边界必须在产品第一天划清，高风险写入动作一定要留人工确认。</textarea>
-      <div class="row">
-        <span class="mono" id="cnt">0 字</span>
-        <div style="display:flex;gap:8px">
-          <button class="btn sec" id="fillLong" type="button">填入长文样例</button>
-          <button class="btn" id="saveBtn" type="button">✦ 存入星轨</button>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI QUICK NOTE &amp; BI-LINK COSMOS · 交互原型演示</div>
+    <h1>3 秒随身捕星，<span class="pink">自动织就双向链接星盘。</span></h1>
+    <p class="lead">面向成年学习者的 AI 随身速记与知识库平台。把微信转发、iOS 分享与通勤闪念变成「捕星 → 分类 → 提炼 → 洞察 → 星图 → 输出」闭环，告别“存完即死”。</p>
+  </div>
+</header>
+
+<section id="sim">
+  <div class="wrap">
+    <h2>全链路交互演示（可点击任意步骤）</h2>
+    <p class="lead">点击上方 8 个节点自由切换，或打开「长文 / PDF 精析模式」查看体量自适应提炼的差异。</p>
+
+    <div class="sim">
+      <div class="simbar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span>知脉 LinkMind · 六步价值闭环演示</span>
+        <div class="ctl">
+          <div class="toggle" id="tg" role="switch" aria-checked="false" tabindex="0"><span>长文 / PDF 精析模式</span><i class="sw"></i></div>
+          <button class="sbtn" id="pp">⏸ 暂停</button>
+          <button class="sbtn" id="rp">↻ 从头看</button>
         </div>
       </div>
-      <div class="out" id="out">
-        <b>AI 分类：AI 产品设计 / 边界与安全</b>
-        短闪念（41 字）触发免扩写直通车：保留原汁原味，已自动关联星卡 [[AI 高风险操作审批]]。
+      <div class="rail" id="rail"></div>
+      <div class="stage">
+        <div class="say" id="say"><span class="who">Capture</span><span id="sayt"></span></div>
+        <div class="sbody">
+          <div class="screen" id="screen"></div>
+          <div id="capw"></div>
+        </div>
       </div>
-    </section>
-
-    <section class="card">
-      <h2><span>02 · 星图 Cosmos（点击星卡查看双链）</span><span class="mono">点击任意节点</span></h2>
-      <div class="cosmos" id="cosmos">
-        <svg class="lines" id="lines"></svg>
-      </div>
-      <div class="detail" id="detail">
-        <small>星云目录：AI 产品设计 · [P.14 / 14:28]</small>
-        <div id="dtxt">点击上方星图节点，查看它自动发现的双向链接与原件溯源锚点。</div>
-      </div>
-    </section>
+      <div class="sprog"><i id="sprog"></i></div>
+    </div>
   </div>
-</main>
+</section>
+
+<section id="try" style="padding-top:10px">
+  <div class="wrap">
+    <h2>亲自试试：短闪念直通 vs 长文提炼 &amp; 星图探索</h2>
+    <div class="try-grid">
+      <div class="try-card">
+        <h3><span>随身速记测试</span><span class="pill" id="modeTag">短闪念直通（&lt;150字）</span></h3>
+        <textarea id="inp">通勤想到：Agent 的权限边界必须在产品第一天划清，高风险写入动作一定要留人工确认。</textarea>
+        <div class="row">
+          <span style="font-family:var(--mono);font-size:12px;color:var(--grey)" id="cnt">0 字</span>
+          <div style="display:flex;gap:8px">
+            <button class="btn sec" id="fillLong" type="button">填入长文样例</button>
+            <button class="btn" id="saveBtn" type="button">✦ 存入星轨</button>
+          </div>
+        </div>
+        <div class="out" id="out"><b>AI 分类：AI 产品设计 / 边界与安全</b>短闪念保留原汁原味，已自动关联星卡 [[Agent 高风险操作审批]]。</div>
+      </div>
+      <div class="try-card">
+        <h3><span>星图 Cosmos（点击节点查看双链）</span><span style="font-family:var(--mono);font-size:12px;color:var(--grey)" id="dcat">AI 产品设计</span></h3>
+        <div class="cosmos" id="cosmos"><svg class="lines" id="lines"></svg></div>
+        <div class="out" id="dtxt" style="margin-top:12px">点击星图任意节点，查看它自动发现的双向链接与原件溯源锚点。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="safe" style="padding-top:10px">
+  <div class="wrap">
+    <div class="eyebrow">PRD v3.1 · 核心体验护栏</div>
+    <h2>为成年学习者设计的克制指标</h2>
+    <div class="safe">
+      <div><span>⚡</span><b>&lt; 800ms 极速落笔</b><p>免登录游客即可 1 步记事，300ms 本地草稿防丢机制。</p></div>
+      <div><span>📌</span><b>≥ 97% 原文溯源</b><p>长文提炼强制绑定页码或视频时间戳，不编造结论。</p></div>
+      <div><span>🔒</span><b>私密暗盒物理隔离</b><p>Face ID 解锁隔离空间，对常规列表、小组件与 AI 隐身。</p></div>
+      <div><span>🌿</span><b>无红点温和唤醒</b><p>每日封顶 3–5 张精华卡通过小组件偶遇，零打卡压迫。</p></div>
+    </div>
+  </div>
+</section>
+
 <script>
-const inp=document.getElementById('inp'),cnt=document.getElementById('cnt'),modeTag=document.getElementById('modeTag'),out=document.getElementById('out');
-function updateCount(){
-  const len=inp.value.trim().length;
-  cnt.textContent=`${len} 字`;
-  const isShort=len<150;
-  modeTag.textContent=isShort?'短闪念直通模式（<150字）':'长文四段式提炼模式（≥150字）';
+const RAIL=[["⚡","1步捕星","Capture"],["🗂️","星云分类","Classify"],["✨","自适应提炼","Distill"],["🔍","个人RAG洞察","Insight"],["🌌","双链星图","Cosmos"],["📱","小组件唤醒","Recall"],["📄","大纲输出","Output"],["🔒","私密暗盒","Vault"]];
+const SIM=[
+ {who:"Capture",say:"3 秒捕星：锁屏按下操作按钮或微信转发「知脉助手」秒存",h:`<div class="card-box"><dl class="kv"><dt>录入耗时</dt><dd>≤ 800ms · 免登录游客直通</dd><dt>支持来源</dt><dd>语音闪念 / iOS 原生分享 / 微信转发 / PDF</dd><dt>离线快照</dt><dd><span class="pill ok">已固化纯净快照，防原帖 404 ✓</span></dd></dl></div>`,
+  longSay:"批量拖拽上传 PDF 研报与 1 小时分享录音，自动固化只读原件",tag:"全场景捕星",title:"解决“存完即死”",body:"过去 78% 收藏在微信文件传输助手的链接从未被二次打开。知脉把采集压缩到 3 秒内。",mx:[["冷启动 TTI","< 500ms"],["原生分享回执","≤ 3.5s"]]},
+ {who:"Classify",say:"告别手动建文件夹：AI 自动归入受控 5–9 个一级星云目录",h:`<div class="card-box"><dl class="kv"><dt>归入目录</dt><dd>AI 产品方法论 → 智能体设计</dd><dt>归一化标签</dt><dd><span class="pill">#Agent边界</span> <span class="pill">#人工确认</span></dd><dt>人工纠偏</dt><dd>每次手动改分类都会写入个人偏好权重</dd></dl></div>`,
+  longSay:"多维标签归一化 + 受控两级星云目录自动归类",tag:"智能分类",title:"免手动建目录焦虑",body:"一级目录锁定 5–9 个防止失控膨胀，AI 自动打标并记录人工纠偏。",mx:[["免修改准确率","≥ 85%"],["目录层级","受控两级"]]},
+ {who:"Distill",say:"< 150 字短闪念触发“免扩写直通车”，原汁原味保留你的思考",h:`<div class="card-box"><dl class="kv"><dt>判定规则</dt><dd>41 字（&lt; 150 字）→ 闪念直通</dd><dt>处理方式</dt><dd>仅去口水词，严禁 AI 过度扩写失真</dd><dt>生成实体</dt><dd><span class="pill ok">quick_note 星卡已入库 ✓</span></dd></dl></div>`,
+  longSay:"长文 / 录音自动提炼「四段式精华卡」，强制绑定 [P.14 / 14:28] 溯源锚点",tag:"体量自适应",title:"短不扩写，长有溯源",body:"v3.0 专门修复了短闪念被 AI 强行扩写的痛点；长文档则抽出原子概念星并带页码锚点。",mx:[["溯源准确率","≥ 97%"],["草稿丢失率","0%"]]},
+ {who:"Insight",say:"结合历史旧知做 Personal RAG：找出与半年前笔记的印证与冲突",h:`<div class="card-box"><dl class="kv"><dt>跨卡印证</dt><dd>与《Agent 系统提示词骨架》结论一致</dd><dt>冲突提醒</dt><dd>补充了「高风险写入前必须人工审批」边界</dd><dt>洞察透镜</dt><dd><span class="pill">产品经理视角</span> <span class="pill">绑定个人背景卡</span></dd></dl></div>`,
+  longSay:"双栏对照原件与 AI 洞察，支持自定义洞察透镜与跨文档观点碰撞",tag:"深度洞察",title:"让旧知识参与新思考",body:"不只是总结当前一篇文章，而是调用你的个人历史星卡做增量印证。",mx:[["检索策略","Personal RAG"],["背景绑定","支持"]]},
+ {who:"Cosmos",say:"高置信度自动织就 [[双向链接]]，在昼夜星盘中涌现知识脉络",h:`<div class="card-box"><dl class="kv"><dt>自动双链</dt><dd>[[边界先行]] ↔ [[Agent 审批]] ↔ [[评测集]]</dd><dt>原子概念星</dt><dd>跨文档共现抽取核心方法论枢纽节点</dd><dt>图谱视图</dt><dd><span class="pill ok">昼光星盘 / 日食视界双主题 ✓</span></dd></dl></div>`,
+  longSay:"全屏 2.5D/3D 双向链接星图漫游，零手动维护 [[双链]] 负担",tag:"星盘图谱",title:"Obsidian 级图谱，零维护成本",body:"AI 自动计算语义引力边，你只需点开或确认推荐的双链。",mx:[["双链采纳率","≥ 40%"],["图谱视图","星轨/星库/星图"]]},
+ {who:"Recall",say:"iOS / macOS 桌面小组件零压力唤醒：没有未读红点，只有偶遇",h:`<div class="card-box"><dl class="kv"><dt>桌面常驻</dt><dd>WidgetKit 滚动展示「精华提炼卡」</dd><dt>推送上限</dt><dd>每日封顶 3–5 张，绝不制造打卡焦虑</dd><dt>关闭率</dt><dd><span class="pill ok">&lt; 3% · 温和内化 ✓</span></dd></dl></div>`,
+  longSay:"结合遗忘曲线与桌面小组件，在工作间隙温柔唤醒沉睡的精华星卡",tag:"温和唤醒",title:"比“做考题复习”更轻盈",body:"不像传统闪卡软件逼你每天打卡背题，知脉把温故放进桌面偶遇。",mx:[["小组件渗透率","≥ 35%"],["推送点击率","≥ 18%"]]},
+ {who:"Output",say:"周末写方案时：框选星卡一键导出树状大纲与带出处观点弹药库",h:`<div class="card-box"><dl class="kv"><dt>输出形态 1</dt><dd>树状逻辑大纲 / Markdown 方案初稿</dd><dt>输出形态 2</dt><dd>正反方观点汇编（附原博客段落 / 视频秒数）</dd><dt>可用性</dt><dd><span class="pill ok">一键复制进入写作工具 ✓</span></dd></dl></div>`,
+  longSay:"在大屏框选多张关联星卡，直接生成带原件页码出处的结构化大纲与观点弹药",tag:"生产力输出",title:"输入是为了更好的输出",body:"每条引用的观点都自带原件出处，写方案、写文章可直接核验。",mx:[["大纲导出","Markdown / 树状"],["观点出处","精准到段/秒"]]},
+ {who:"Vault",say:"敏感日记与核心机密存入「私密暗盒」：物理隐身，禁 AI 读取",h:`<div class="card-box"><dl class="kv"><dt>解锁方式</dt><dd>Face ID / 独立二级密码</dd><dt>隔离策略</dt><dd>对常规列表、桌面小组件与 AI 管家物理隐身</dd><dt>安全基线</dt><dd><span class="pill ok">零越权泄漏 ✓</span></dd></dl></div>`,
+  longSay:"标记为私密暗盒的星卡与原件，彻底退出 AI 索引与云端同步",tag:"隐私主权",title:"把控制权留给用户",body:"支持单卡设置「禁 AI 同步态」，真正尊重个人数据边界。",mx:[["权限隔离","物理隐身"],["越权泄漏","0"]]}
+];
+
+const rail=document.getElementById("rail"),scr=document.getElementById("screen"),sayEl=document.getElementById("say"),sayt=document.getElementById("sayt"),prog=document.getElementById("sprog"),pp=document.getElementById("pp"),tg=document.getElementById("tg"),capw=document.getElementById("capw");
+rail.innerHTML=RAIL.map(([e,n,w],i)=>`<div class="rc" data-i="${i}"><span class="e">${e}</span><span class="n">${n}</span><span class="w">${w}</span></div>`).join("");
+const rcs=[...rail.children];
+let idx=0,playing=false,longOn=false,timer=null;
+
+function show(i){
+  clearTimeout(timer);idx=i;const s=SIM[i];
+  rcs.forEach((r,k)=>{r.classList.toggle("done",k<i);r.classList.toggle("cur",k===i);});
+  const r=rcs[i];rail.scrollTo({left:r.offsetLeft-rail.clientWidth/2+r.clientWidth/2,behavior:"smooth"});
+  sayEl.querySelector(".who").textContent=s.who;
+  sayt.textContent=longOn?s.longSay:s.say;
+  scr.innerHTML=s.h;
+  capw.innerHTML=`<div class="capc"><span class="ctag">${s.tag}</span><h4>${s.title}</h4><p>${s.body}</p><div class="mx">${s.mx.map(([k,v])=>`<div class="r"><span>${k}</span><em>${v}</em></div>`).join("")}</div></div>`;
+  prog.style.width=((i+1)/SIM.length*100)+"%";
+  if(playing)timer=setTimeout(()=>show((i+1)%SIM.length),3600);
 }
+function setPlay(p){playing=p;pp.textContent=p?"⏸ 暂停":"▶ 继续";if(p)show(idx);else clearTimeout(timer);}
+pp.onclick=()=>setPlay(!playing);
+document.getElementById("rp").onclick=()=>{idx=0;setPlay(true);};
+rcs.forEach(r=>r.onclick=()=>{idx=+r.dataset.i;setPlay(true);});
+tg.onclick=()=>{longOn=!longOn;tg.classList.toggle("on",longOn);tg.setAttribute("aria-checked",longOn);show(idx);};
+show(0);setPlay(true);
+
+/* 在线试玩 */
+const inp=document.getElementById('inp'),cnt=document.getElementById('cnt'),modeTag=document.getElementById('modeTag'),out=document.getElementById('out');
+function updateCount(){const len=inp.value.trim().length;cnt.textContent=`${len} 字`;modeTag.textContent=len<150?'短闪念直通（<150字）':'长文四段式提炼（≥150字）';}
 inp.addEventListener('input',updateCount);
-document.getElementById('fillLong').onclick=()=>{
-  inp.value='长上下文窗口虽然能一次塞入几十万字，但并不等于可靠的企业知识系统。真实业务里往往存在新旧制度版本冲突、多部门口径不一致以及访问权限隔离的问题。如果只是把所有文档一股脑塞进提示词，模型既无法判断哪份文件最新，也可能在回答中越权泄露敏感订单信息。因此企业知识库必须拆分权威数据源、检索召回、业务规则校验与权限拦截。';
-  updateCount();
-};
-document.getElementById('saveBtn').onclick=()=>{
-  const txt=inp.value.trim();if(!txt)return;
-  const isShort=txt.length<150;
-  out.innerHTML=isShort
-    ?`<b>AI 分类：产品方法论 / 闪念</b>短闪念（${txt.length} 字）已直通存入「星轨」，保留原文未扩写，自动推荐双链 [[边界先行]]。`
-    :`<b>AI 分类：知识系统 / RAG 架构（四段式提炼）</b>① 核心结论：长上下文不能替代权限与版本治理。<br>② 关键依据：新旧制度冲突 + 越权风险。<br>③ 溯源锚点：[原文快照 · 第 1 段]`;
-};
+document.getElementById('fillLong').onclick=()=>{inp.value='长上下文窗口虽然能一次塞入几十万字，但并不等于可靠的企业知识系统。真实业务里往往存在新旧制度版本冲突、多部门口径不一致以及访问权限隔离的问题。如果只是把所有文档一股脑塞进提示词，模型既无法判断哪份文件最新，也可能在回答中越权泄露敏感订单信息。因此企业知识库必须拆分权威数据源、检索召回、业务规则校验与权限拦截。';updateCount();};
+document.getElementById('saveBtn').onclick=()=>{const txt=inp.value.trim();if(!txt)return;out.innerHTML=txt.length<150?`<b>AI 分类：产品方法论 / 闪念</b>短闪念（${txt.length} 字）已直通存入「星轨」，保留原文未扩写，自动推荐双链 [[边界先行]]。`:`<b>AI 分类：知识系统 / RAG 架构（四段式提炼）</b>① 核心结论：长上下文不能替代权限与版本治理。<br>② 关键依据：新旧制度冲突 + 越权风险。<br>③ 溯源锚点：[原文快照 · 第 1 段]`;};
 
 const NODES=[
-  {id:0,name:'✦ 边界先行',x:50,y:48,cat:'AI 产品设计 · [P.14]',desc:'确定性交给规则，理解交给模型，高风险动作交给人确认。关联星卡：长上下文局限、Agent 审批。',links:[1,2,3]},
-  {id:1,name:'长上下文局限',x:22,y:26,cat:'RAG 架构 · [08:12]',desc:'窗口变大不等于知识可信，仍需版本管理与权限隔离。',links:[0,4]},
-  {id:2,name:'Agent 审批',x:78,y:28,cat:'交互安全 · [P.06]',desc:'将外部写入动作分为建议、草稿、获准执行三级。',links:[0,3]},
-  {id:3,name:'离线评测集',x:74,y:76,cat:'工程质量 · [19:40]',desc:'60% 常见 + 30% 边界 + 10% 对抗样本，拒绝凭感觉调参。',links:[0,2]},
-  {id:4,name:'短闪念直通',x:24,y:74,cat:'产品定位 · [闪念]',desc:'< 150 字原样保留，消除过度扩写带来的失真感。',links:[1]}
+ {id:0,name:'✦ 边界先行',x:50,y:48,cat:'AI 产品设计 · [P.14]',desc:'确定性交给规则，理解交给模型，高风险动作交给人确认。',links:[1,2,3]},
+ {id:1,name:'长上下文局限',x:22,y:26,cat:'RAG 架构 · [08:12]',desc:'窗口变大不等于知识可信，仍需版本管理与权限隔离。',links:[0,4]},
+ {id:2,name:'Agent 审批',x:78,y:28,cat:'交互安全 · [P.06]',desc:'将外部写入动作分为建议、草稿、获准执行三级。',links:[0,3]},
+ {id:3,name:'离线评测集',x:74,y:76,cat:'工程质量 · [19:40]',desc:'60% 常见 + 30% 边界 + 10% 对抗样本，拒绝凭感觉调参。',links:[0,2]},
+ {id:4,name:'短闪念直通',x:24,y:74,cat:'产品定位 · [闪念]',desc:'< 150 字原样保留，消除过度扩写带来的失真感。',links:[1]}
 ];
-const cosmos=document.getElementById('cosmos'),lines=document.getElementById('lines');
-let cur=0;
+const cosmos=document.getElementById('cosmos'),lines=document.getElementById('lines');let cur=0;
 function drawCosmos(){
-  const w=cosmos.clientWidth,h=cosmos.clientHeight;
-  const active=NODES[cur];
-  let svg='';
-  NODES.forEach(a=>a.links.forEach(bi=>{
-    if(a.id<bi){
-      const b=NODES[bi],hi=(cur===a.id||cur===b.id);
-      svg+=`<line x1="${a.x/100*w}" y1="${a.y/100*h}" x2="${b.x/100*w}" y2="${b.y/100*h}" stroke="${hi?'#ff3d8b':'rgba(31,14,23,.15)'}" stroke-width="${hi?2:1}" stroke-dasharray="${hi?'':'3 3'}"/>`;
-    }
-  }));
-  lines.innerHTML=svg;
-  cosmos.querySelectorAll('.node').forEach(n=>n.remove());
-  NODES.forEach(n=>{
-    const el=document.createElement('button');
-    el.type='button';
-    el.className='node'+(n.id===cur?' on':(active.links.includes(n.id)?' rel':''));
-    el.style.left=n.x+'%';el.style.top=n.y+'%';el.textContent=n.name;
-    el.onclick=()=>{cur=n.id;drawCosmos();};
-    cosmos.appendChild(el);
-  });
-  document.querySelector('#detail small').textContent=`星云目录：${active.cat}`;
-  document.getElementById('dtxt').textContent=active.desc;
+  const w=cosmos.clientWidth,h=cosmos.clientHeight,active=NODES[cur];let svg='';
+  NODES.forEach(a=>a.links.forEach(bi=>{if(a.id<bi){const b=NODES[bi],hi=(cur===a.id||cur===b.id);svg+=`<line x1="${a.x/100*w}" y1="${a.y/100*h}" x2="${b.x/100*w}" y2="${b.y/100*h}" stroke="${hi?'#ff3d8b':'rgba(31,14,23,.15)'}" stroke-width="${hi?2:1}" stroke-dasharray="${hi?'':'3 3'}"/>`;}}));
+  lines.innerHTML=svg;cosmos.querySelectorAll('.node').forEach(n=>n.remove());
+  NODES.forEach(n=>{const el=document.createElement('button');el.type='button';el.className='node'+(n.id===cur?' on':(active.links.includes(n.id)?' rel':''));el.style.left=n.x+'%';el.style.top=n.y+'%';el.textContent=n.name;el.onclick=()=>{cur=n.id;drawCosmos();};cosmos.appendChild(el);});
+  document.getElementById('dcat').textContent=active.cat;document.getElementById('dtxt').textContent=active.desc;
 }
-addEventListener('resize',drawCosmos);
-updateCount();drawCosmos();
+addEventListener('resize',drawCosmos);updateCount();drawCosmos();
 </script>
 </body>
 </html>

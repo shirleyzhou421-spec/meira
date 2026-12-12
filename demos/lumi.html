@@ -1,24 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lumi · 安静的 Mac 桌宠交互演示</title>
 <style>
-:root{--ink:#1f0e17;--grey:#8c7a84;--line:rgba(31,14,23,.12);--pink:#ff3d8b;--blush:#fff0f5;--sans:"Inter","Noto Sans SC","PingFang SC",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root{
+  --page:#ffffff;--bg2:#fcfafc;--card:#ffffff;--line:rgba(31,14,23,.13);--line2:rgba(31,14,23,.24);
+  --ink:#1f0e17;--grey:#8c7a84;--muted:#b3a3ab;
+  --pink:#ff3d8b;--rose:#ff8fb8;--blush:#fff0f5;
+  --ok:#059669;
+  --sans:"Inter","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Noto Sans SC",ui-monospace,monospace;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.back{font-family:var(--mono);font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:99px}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.pink{color:var(--pink)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:58px;gap:18px}
+.back{font-family:var(--mono);font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);transition:border-color .2s}
 .back:hover{border-color:var(--ink)}
-.badge{font-family:var(--mono);font-size:12px;color:#d81b60;background:var(--blush);padding:5px 12px;border-radius:99px}
-.wrap{max-width:1100px;margin:0 auto;padding:36px 24px 64px}
-h1{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em}
-.sub{color:var(--grey);margin-top:8px;font-size:15px}
-.desk{margin-top:28px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#fff8fb 0%,#fff 55%,#fdf2f7 100%)}
-.mbar{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:rgba(255,255,255,.85);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px}
-.stage{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding:28px;align-items:end;min-height:380px}
-.pop{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 20px 44px -26px rgba(31,14,23,.25)}
+.logo{font-weight:700;font-size:15px;letter-spacing:-.01em}
+nav .links{display:flex;gap:22px;margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--grey)}
+nav .links a:hover{color:var(--ink)}
+.gh{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--ink);border-radius:999px;font-family:var(--mono);font-size:12.5px;transition:background .2s,color .2s}
+.gh:hover{background:var(--ink);color:#fff}
+
+header.hero{padding:64px 0 36px;border-bottom:1px solid var(--line);background:radial-gradient(60% 90% at 85% 20%,var(--blush) 0%,#fff 70%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:#d81b60;margin-bottom:14px}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--pink)}
+h1{font-size:clamp(30px,4.5vw,48px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.lead{font-size:17px;color:var(--grey);max-width:700px}
+
+section{padding:52px 0 72px;position:relative}
+h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacing:-.015em;margin-bottom:10px}
+
+.sim{position:relative;margin-top:26px;background:var(--card);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 28px 70px -40px rgba(31,14,23,.2)}
+.simbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2);font-family:var(--mono);font-size:12.5px;color:var(--grey);flex-wrap:wrap}
+.simbar .dots{display:flex;gap:6px}.simbar .dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.simbar .dots i:nth-child(2){background:#febc2e}.simbar .dots i:nth-child(3){background:#28c840}
+.simbar .ctl{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sbtn{padding:5px 12px;border-radius:99px;border:1px solid var(--line2);background:#fff;color:var(--ink);font-size:12.5px;cursor:pointer;font-family:var(--mono)}
+.sbtn:hover{border-color:var(--ink)}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);cursor:pointer;user-select:none}
+.toggle .sw{width:38px;height:21px;border-radius:999px;background:#e5dce1;position:relative;transition:background .25s;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:2.5px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s}
+.toggle.on .sw{background:var(--pink)}
+.toggle.on .sw::after{transform:translateX(16px)}
+
+.rail{display:grid;grid-template-columns:repeat(7,minmax(98px,1fr));gap:6px;padding:14px 16px;overflow-x:auto;border-bottom:1px solid var(--line);background:#fff;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rc{position:relative;border-radius:10px;padding:10px 4px 8px;text-align:center;border:1px solid var(--line);background:#fff;cursor:pointer;transition:all .25s;font-size:12px;color:var(--grey)}
+.rc .e{font-size:17px;display:block;filter:grayscale(1);opacity:.55;transition:all .25s}
+.rc .n{display:block;font-weight:600;margin-top:4px;white-space:nowrap;color:var(--ink)}
+.rc .w{display:block;font-family:var(--mono);font-size:10.5px;margin-top:2px;color:var(--grey)}
+.rc.done{background:var(--bg2)}.rc.done .e{filter:none;opacity:.85}
+.rc.done::after{content:"✓";position:absolute;top:3px;right:6px;font-size:10px;color:var(--ok)}
+.rc.cur{border-color:var(--pink);background:var(--blush);transform:translateY(-2px)}
+.rc.cur .e{filter:none;opacity:1}
+
+.stage{position:relative;padding:24px 26px 28px;min-height:400px;background:var(--bg2)}
+.say{display:flex;align-items:center;gap:10px;font-size:15.5px;margin-bottom:18px;min-height:30px;color:var(--ink);font-weight:500}
+.say .who{font-family:var(--mono);font-size:12px;padding:3px 10px;border-radius:99px;background:var(--blush);color:#c2185b;font-weight:600;flex:none}
+.sbody{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:center}
+.screen{min-height:300px;display:flex;align-items:center;justify-content:center}
+.screen>*{animation:pop .4s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.sprog{height:3px;background:var(--line)}
+.sprog i{display:block;height:100%;width:0;background:var(--pink);transition:width .5s}
+
+.capc{width:100%;background:#fff;border:1px solid rgba(255,61,139,.4);border-radius:14px;padding:18px;box-shadow:0 20px 44px -28px rgba(255,61,139,.35)}
+.ctag{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#fff;background:var(--pink);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.capc h4{font-size:17px;margin-bottom:6px;line-height:1.4}
+.capc p{font-size:13.5px;color:var(--grey);line-height:1.7}
+.capc .mx{margin-top:12px;background:var(--blush);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.capc .mx .r{display:flex;justify-content:space-between;padding:2px 0}
+.capc .mx .r em{font-style:normal;color:var(--pink);font-weight:700}
+
+.card-box{width:min(540px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:14.5px}
+.kv dt{color:var(--grey);font-family:var(--mono);font-size:12.5px}.kv dd{color:var(--ink);font-weight:500}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--blush);color:#c2185b;font-size:12px;font-family:var(--mono)}
+.pill.ok{background:#ecfdf5;color:var(--ok)}
+
+/* 桌宠实时沙盒 */
+.desk{margin-top:24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#fff8fb 0%,#fff 55%,#fdf2f7 100%)}
+.mbar{display:flex;justify-content:space-between;align-items:center;padding:9px 18px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px}
+.desk-stage{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding:28px;align-items:end;min-height:360px}
+.pop{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 20px 44px -26px rgba(31,14,23,.2)}
 .tabs{display:flex;gap:6px;margin-bottom:14px}
 .tab{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -37,63 +108,168 @@ input:focus{border-color:var(--pink)}
 .pbtn{font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .pbtn.on{border-color:var(--pink);background:var(--blush);color:#c2185b}
 .timer{font-family:var(--mono);font-size:36px;font-weight:700;letter-spacing:.04em}
-@media(max-width:820px){.stage{grid-template-columns:1fr}}
+.safe{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.safe>div{background:#fff;border:1px solid var(--line);padding:20px;font-size:14px}
+.safe b{display:block;margin:8px 0 4px;font-size:15.5px}
+.safe p{color:var(--grey);line-height:1.65}
+
+@media (max-width:1000px){.sbody,.desk-stage{grid-template-columns:1fr}.safe{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){nav .links{display:none}.safe{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="back" href="../index.html#vibecoding">← 返回 Meira 个人站</a>
-  <span class="badge">LUMI · macOS 桌宠交互演示</span>
+<nav>
+  <div class="wrap">
+    <a class="back" href="../index.html#vibecoding">← 返回 Meira 个人站</a>
+    <span class="logo">Lumi · 安静的 Mac 桌宠</span>
+    <div class="links">
+      <a href="#sim">功能流演示</a>
+      <a href="#try">桌面小窗试玩</a>
+      <a href="#safe">隐私与边界</a>
+    </div>
+    <a class="gh" href="https://github.com/shirleyzhou421-spec/Lumi" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">MACOS DESK PET · SWIFTUI + APPKIT</div>
+    <h1>她会在桌角看书、<span class="pink">点一下一起专注一会儿。</span></h1>
+    <p class="lead">克制、安静的 macOS（Apple Silicon，macOS 14+）原生桌面宠物。单击或按 ⌥ 空格呼出小窗，支持离线本地记忆、待办日程草稿、专注计时与喝水提醒。</p>
+  </div>
 </header>
-<main class="wrap">
-  <h1>Lumi · 安静的 Mac 桌宠</h1>
-  <p class="sub">按 ⌥ 空格或点击桌宠呼出小窗：支持本地记忆、待办/日程草稿、专注计时与喝水提醒（网页交互演示版）。</p>
 
-  <div class="desk">
-    <div class="mbar"><span> &nbsp; Lumi · ⌥ 空格呼出小窗</span><span id="stat">今日饮水 3 杯 · 专注 25 分钟</span></div>
-    <div class="stage">
-      <section class="pop">
-        <div class="tabs" id="tabs">
-          <button class="tab on" data-t="chat">聊天 / 记忆</button>
-          <button class="tab" data-t="todo">待办 / 日程</button>
-          <button class="tab" data-t="focus">专注计时</button>
-        </div>
-        <div class="panel" id="panel"></div>
-      </section>
+<section id="sim">
+  <div class="wrap">
+    <h2>桌面使用流程演示（可点击任意步骤）</h2>
+    <p class="lead">点击上方 7 个场景自由跳转，或切换「接入自有 API 对话」查看离线本机与联网模式的区别。</p>
 
-      <aside class="pet-area">
-        <div class="pet-card" id="petCard" title="点击切换小窗">
-          <svg viewBox="0 0 120 110" width="130" height="120">
-            <circle cx="60" cy="46" r="24" fill="#ffd3e3"/>
-            <circle cx="52" cy="44" r="2.5" fill="#1f0e17"/><circle cx="68" cy="44" r="2.5" fill="#1f0e17"/>
-            <path d="M56 52q4 3 8 0" stroke="#1f0e17" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            <path d="M36 92c3-22 45-22 48 0z" fill="#ff8fb8"/>
-            <rect x="40" y="76" width="40" height="22" rx="3" fill="#fff" stroke="#1f0e17" stroke-width="1.5"/>
-            <line x1="60" y1="76" x2="60" y2="98" stroke="#1f0e17" stroke-width="1.2"/>
-          </svg>
-          <div style="font-weight:600;margin-top:4px" id="poseTitle">正在桌角看书</div>
-          <div style="font-size:12px;color:var(--grey)" id="poseSub">透明边缘可穿透点击后方窗口</div>
+    <div class="sim">
+      <div class="simbar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span>Lumi · macOS 桌角交互演示</span>
+        <div class="ctl">
+          <div class="toggle" id="tg" role="switch" aria-checked="false" tabindex="0"><span>接入自有 API 对话</span><i class="sw"></i></div>
+          <button class="sbtn" id="pp">⏸ 暂停</button>
+          <button class="sbtn" id="rp">↻ 从头看</button>
         </div>
-        <div class="pose-btns" id="poses">
-          <button class="pbtn on" data-p="看书">看书</button>
-          <button class="pbtn" data-p="看电视">陪小熊看电视</button>
-          <button class="pbtn" data-p="抱熊">抱熊</button>
-          <button class="pbtn" data-p="睡觉">睡觉</button>
-          <button class="pbtn" id="drinkBtn">+1 杯水</button>
+      </div>
+      <div class="rail" id="rail"></div>
+      <div class="stage">
+        <div class="say" id="say"><span class="who">Lumi</span><span id="sayt"></span></div>
+        <div class="sbody">
+          <div class="screen" id="screen"></div>
+          <div id="capw"></div>
         </div>
-      </aside>
+      </div>
+      <div class="sprog"><i id="sprog"></i></div>
     </div>
   </div>
-</main>
+</section>
+
+<section id="try" style="padding-top:10px">
+  <div class="wrap">
+    <h2>桌面小窗实时试玩（单击小窗或切换桌宠姿态）</h2>
+    <div class="desk">
+      <div class="mbar"><span> &nbsp; Lumi · ⌥ 空格呼出小窗</span><span id="stat">今日饮水 3 杯 · 专注 25 分钟</span></div>
+      <div class="desk-stage">
+        <section class="pop">
+          <div class="tabs" id="tabs">
+            <button class="tab on" data-t="chat">聊天 / 记忆</button>
+            <button class="tab" data-t="todo">待办 / 日程</button>
+            <button class="tab" data-t="focus">专注计时</button>
+          </div>
+          <div class="panel" id="panel"></div>
+        </section>
+        <aside class="pet-area">
+          <div class="pet-card" id="petCard" title="点击切换小窗">
+            <svg viewBox="0 0 120 110" width="120" height="110">
+              <circle cx="60" cy="46" r="24" fill="#ffd3e3"/>
+              <circle cx="52" cy="44" r="2.5" fill="#1f0e17"/><circle cx="68" cy="44" r="2.5" fill="#1f0e17"/>
+              <path d="M56 52q4 3 8 0" stroke="#1f0e17" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <path d="M36 92c3-22 45-22 48 0z" fill="#ff8fb8"/>
+              <rect x="40" y="76" width="40" height="22" rx="3" fill="#fff" stroke="#1f0e17" stroke-width="1.5"/>
+              <line x1="60" y1="76" x2="60" y2="98" stroke="#1f0e17" stroke-width="1.2"/>
+            </svg>
+            <div style="font-weight:600;margin-top:4px" id="poseTitle">正在桌角看书</div>
+            <div style="font-size:12px;color:var(--grey)">透明边缘可穿透点击后方窗口</div>
+          </div>
+          <div class="pose-btns" id="poses">
+            <button class="pbtn on" data-p="看书">看书</button>
+            <button class="pbtn" data-p="陪小熊看电视">看电视</button>
+            <button class="pbtn" data-p="抱熊">抱熊</button>
+            <button class="pbtn" data-p="睡觉">睡觉</button>
+            <button class="pbtn" id="drinkBtn">+1 杯水</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="safe" style="padding-top:10px">
+  <div class="wrap">
+    <div class="eyebrow">本地运行 · 克制边界</div>
+    <h2>不打扰工作，也不上传隐私</h2>
+    <div class="safe">
+      <div><span>🪶</span><b>透明边缘穿透</b><p>平时在桌角看书或看电视，鼠标点到透明区域直接穿透到下方窗口。</p></div>
+      <div><span>💾</span><b>本机明文存储</b><p>记忆、近期 200 轮对话与提醒存于本地目录，不强制注册登录。</p></div>
+      <div><span>🔕</span><b>专注与全屏避让</b><p>全屏看片或专注计时时自动暂缓喝水与待办气泡，不打断心流。</p></div>
+      <div><span>📦</span><b>DMG 免费下载</b><p>GitHub Releases 提供 Apple Silicon 安装包与 SHA256 校验。</p></div>
+    </div>
+  </div>
+</section>
+
 <script>
+const RAIL=[["📖","桌角陪伴","Idle"],["⌨️","⌥空格呼出","Popover"],["💬","本机记忆","Memory"],["📝","待办日程","Tasks"],["⏱️","专注计时","Focus"],["💧","喝水提醒","Water"],["📅","日历联动","Calendar"]];
+const SIM=[
+ {who:"Idle",say:"默认原地看书、看电视、抱熊或睡觉，可调整 80–240pt 站立高度",h:`<div class="card-box"><dl class="kv"><dt>默认姿态</dt><dd>看书 / 看电视 / 抱熊 / 睡觉（可固定姿势）</dd><dt>窗口穿透</dt><dd><span class="pill ok">透明边缘可直接点击后方窗口 ✓</span></dd><dt>快捷隐藏</dt><dd>⌥ H 隐藏或显示，隐藏时暂缓提醒</dd></dl></div>`,
+  apiSay:"即使接入模型，桌角陪伴姿态依然完全在本地渲染，零延迟",tag:"安静陪伴",title:"不抢注意力的桌宠",body:"可关闭翻页和星光动效，在右下角安静陪伴而不分散工作焦点。",mx:[["适用系统","macOS 14+"],["芯片架构","Apple Silicon"]]},
+ {who:"Popover",say:"单击人物或按 ⌥ 空格呼出小窗；双击人物打开完整管理窗口",h:`<div class="card-box"><dl class="kv"><dt>四种模式</dt><dd>聊天 · 待办 · 日程 · 专注</dd><dt>草稿保护</dt><dd>聊天、待办、日程分别保留本次运行的草稿</dd><dt>点小熊</dt><dd><span class="pill">一屏查看今日安排、饮水与专注时长</span></dd></dl></div>`,
+  apiSay:"小窗与完整窗口共享同一套对话与草稿状态",tag:"单击即用",title:"随叫随到的轻量入口",body:"不用切换桌面或打开浏览器，在当前工作窗口上方就能直接记一笔。",mx:[["呼出快捷键","⌥ 空格"],["展开完整窗","双击人物"]]},
+ {who:"Memory",say:"默认完全离线：输入「记住 我喜欢喝茶」，随时问「我平时喜欢喝什么？」",h:`<div class="card-box"><dl class="kv"><dt>当前模式</dt><dd><span class="pill ok">完全离线 · 本机检索记忆 ✓</span></dd><dt>存储位置</dt><dd>~/Library/Application Support/Lumi/</dd><dt>上下文透明</dt><dd>可在完整对话中预览将发送的上下文</dd></dl></div>`,
+  apiSay:"联网模式：将问题、检索选中的记忆与部分近期对话发往你配置的兼容模型",tag:"记忆与隐私",title:"默认离线，联网可控",body:"密钥与联网开关仅对本次运行生效；日历与待办不会自动附带给外部模型。",mx:[["近期对话缓存","200 轮"],["默认联网","关闭"]]},
+ {who:"Tasks",say:"在小窗输入「整理照片」或「明天下午三点开会」，回车打开草稿核对保存",h:`<div class="card-box"><dl class="kv"><dt>自然语言草稿</dt><dd>自动提取日期、重复频率、提前量与优先级</dd><dt>防误触设计</dt><dd>回车先进入草稿核对，确认后再正式入库</dd><dt>状态管理</dt><dd><span class="pill ok">支持截止日与完成记录 ✓</span></dd></dl></div>`,
+  apiSay:"自然语言解析待办与日程后，同样先出草稿由人核对再保存",tag:"待办与日程",title:"先草稿核对，再保存",body:"不替你盲目写入错误时间，把最终确认权留给用户。",mx:[["草稿保留","各模式独立"],["重复与提前量","支持"]]},
+ {who:"Focus",say:"小窗直接开始专注计时：自动暂停喝水、暂缓待办，仅保留日程提醒",h:`<div class="card-box"><dl class="kv"><dt>打扰屏蔽</dt><dd><span class="pill ok">专注期间暂停喝水与待办气泡 ✓</span></dd><dt>重要例外</dt><dd>日程提醒依然保留，防止错过会议</dd><dt>休眠保护</dt><dd>Mac 休眠时自动暂停计时，唤醒后继续</dd></dl></div>`,
+  apiSay:"专注期间同样屏蔽非紧急弹窗，保持工作流连贯",tag:"专注模式",title:"知道什么时候不该打扰你",body:"区分「可推迟的喝水/待办」与「不可错过的日程」，减少心流中断。",mx:[["自定义时长","完整窗口支持"],["休眠处理","自动暂停"]]},
+ {who:"Water",say:"默认 09:00–22:00 每小时提醒喝水，午休与忙碌时段自动暂停",h:`<div class="card-box"><dl class="kv"><dt>提醒时段</dt><dd>09:00 – 22:00 每小时一次</dd><dt>灵活操作</dt><dd>记录一杯 · 推迟 10 分钟 · 暂停到明天</dd><dt>全屏避让</dt><dd><span class="pill ok">全屏模式下默认暂缓气泡 ✓</span></dd></dl></div>`,
+  apiSay:"轻量化本地定时提醒，不依赖任何云端推送服务",tag:"喝水提醒",title:"温和但不唠叨",body:"推迟 10 分钟或暂停到明天一键完成，点小熊即可查看今日饮水杯数。",mx:[["快捷推迟","10 分钟"],["当日统计","点小熊查看"]]},
+ {who:"Calendar",say:"可在设置中授权读取未来 7 天安排，并逐条复制本地日程到系统日历",h:`<div class="card-box"><dl class="kv"><dt>系统联动</dt><dd>授权读取从今天起 7 天的系统日程</dd><dt>数据边界</dt><dd><span class="pill">两份记录分别管理，不覆盖系统日历</span></dd><dt>补提醒</dt><dd>恢复后可补提醒结束未满 24h 的未通知日程</dd></dl></div>`,
+  apiSay:"即使开启联网对话，系统日历与待办默认也不会自动发往外部模型",tag:"日历联动",title:"尊重系统原生能力",body:"逐条复制写入系统日历，由系统负责其自身的原生通知。",mx:[["读取窗口","未来 7 天"],["权限控制","按需授权"]]}
+];
+
+const rail=document.getElementById("rail"),scr=document.getElementById("screen"),sayEl=document.getElementById("say"),sayt=document.getElementById("sayt"),prog=document.getElementById("sprog"),pp=document.getElementById("pp"),tg=document.getElementById("tg"),capw=document.getElementById("capw");
+rail.innerHTML=RAIL.map(([e,n,w],i)=>`<div class="rc" data-i="${i}"><span class="e">${e}</span><span class="n">${n}</span><span class="w">${w}</span></div>`).join("");
+const rcs=[...rail.children];
+let idx=0,playing=false,apiOn=false,timer=null;
+
+function show(i){
+  clearTimeout(timer);idx=i;const s=SIM[i];
+  rcs.forEach((r,k)=>{r.classList.toggle("done",k<i);r.classList.toggle("cur",k===i);});
+  const r=rcs[i];rail.scrollTo({left:r.offsetLeft-rail.clientWidth/2+r.clientWidth/2,behavior:"smooth"});
+  sayEl.querySelector(".who").textContent=s.who;
+  sayt.textContent=apiOn?s.apiSay:s.say;
+  scr.innerHTML=s.h;
+  capw.innerHTML=`<div class="capc"><span class="ctag">${s.tag}</span><h4>${s.title}</h4><p>${s.body}</p><div class="mx">${s.mx.map(([k,v])=>`<div class="r"><span>${k}</span><em>${v}</em></div>`).join("")}</div></div>`;
+  prog.style.width=((i+1)/SIM.length*100)+"%";
+  if(playing)timer=setTimeout(()=>show((i+1)%SIM.length),3600);
+}
+function setPlay(p){playing=p;pp.textContent=p?"⏸ 暂停":"▶ 继续";if(p)show(idx);else clearTimeout(timer);}
+pp.onclick=()=>setPlay(!playing);
+document.getElementById("rp").onclick=()=>{idx=0;setPlay(true);};
+rcs.forEach(r=>r.onclick=()=>{idx=+r.dataset.i;setPlay(true);});
+tg.onclick=()=>{apiOn=!apiOn;tg.classList.toggle("on",apiOn);tg.setAttribute("aria-checked",apiOn);show(idx);};
+show(0);setPlay(true);
+
+/* 桌面小窗实时试玩 */
 let tab='chat',water=3,focusMin=25,sec=1500,tid=null;
 const memories=['我喜欢喝乌龙茶','周三下午 3 点产品评审'],todos=[{t:'整理照片',due:'今天'},{t:'明天下午三点开会',due:'明天 15:00'}];
 const panel=document.getElementById('panel'),stat=document.getElementById('stat');
 const updStat=()=>{stat.textContent=`今日饮水 ${water} 杯 · 专注 ${focusMin} 分钟`;};
-
 function render(){
   if(tab==='chat'){
-    panel.innerHTML=`<div class="list" id="mlist">${memories.map(m=>`<div class="item"><span>${m}</span><small style="color:var(--grey)">本地记忆</small></div>`).join('')}</div>
+    panel.innerHTML=`<div class="list">${memories.map(m=>`<div class="item"><span>${m}</span><small style="color:var(--grey)">本地记忆</small></div>`).join('')}</div>
     <div class="inp-row"><input id="minp" placeholder="试试输入：记住 我周末去爬山"><button class="btn" id="msave">记住</button></div>`;
     document.getElementById('msave').onclick=()=>{const v=document.getElementById('minp').value.trim();if(!v)return;memories.unshift(v.replace(/^记住\s*/,''));render();};
   }else if(tab==='todo'){
@@ -114,11 +290,7 @@ function render(){
   }
 }
 document.getElementById('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render();};
-document.getElementById('poses').onclick=e=>{
-  const b=e.target.closest('[data-p]');if(!b)return;
-  document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));
-  document.getElementById('poseTitle').textContent=`正在${b.dataset.p}`;
-};
+document.getElementById('poses').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('poseTitle').textContent=`正在${b.dataset.p}`;};
 document.getElementById('drinkBtn').onclick=()=>{water++;updStat();};
 document.getElementById('petCard').onclick=()=>{const order=['chat','todo','focus'];tab=order[(order.indexOf(tab)+1)%3];document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===tab));render();};
 render();

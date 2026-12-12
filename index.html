@@ -667,42 +667,13 @@ const ART={
  litigation:BROWSER(`<g><rect x="52" y="66" width="104" height="132" rx="6" fill="#fff" stroke="#f1c6d6" transform="rotate(-5 104 132)"/><rect x="58" y="60" width="104" height="132" rx="6" fill="#fff" stroke="#e9b9cc"/><rect x="70" y="76" width="56" height="7" rx="3.5" fill="#1f0e17"/><g fill="#f6e3ea"><rect x="70" y="94" width="80" height="5" rx="2.5"/><rect x="70" y="106" width="64" height="5" rx="2.5"/><rect x="70" y="142" width="76" height="5" rx="2.5"/><rect x="70" y="154" width="58" height="5" rx="2.5"/></g><rect x="70" y="118" width="46" height="9" fill="#1f0e17"/><rect x="120" y="118" width="30" height="9" fill="#1f0e17"/><rect x="70" y="168" width="40" height="14" rx="7" fill="#ff3d8b"/><text x="90" y="178" text-anchor="middle" font-family="Inter,Noto Sans SC,sans-serif" font-size="8" fill="#fff">已脱敏</text></g><line x1="214" y1="64" x2="214" y2="206" stroke="#f1c6d6" stroke-width="2"/><g fill="#fff" stroke="#ff3d8b" stroke-width="2"><circle cx="214" cy="72" r="6"/><circle cx="214" cy="112" r="6"/><circle cx="214" cy="198" r="6"/></g><circle cx="214" cy="155" r="7" fill="#ff3d8b"/><g font-family="Inter,Noto Sans SC,sans-serif" font-size="10" fill="#1f0e17"><text x="230" y="76">立案</text><text x="230" y="116">举证</text><text x="230" y="159" fill="#d81b60" font-weight="700">补交证据 · 质证</text><text x="230" y="202">开庭</text></g><g fill="#f6e3ea"><rect x="230" y="84" width="96" height="5" rx="2.5"/><rect x="230" y="124" width="80" height="5" rx="2.5"/><rect x="230" y="167" width="110" height="5" rx="2.5"/></g>`,'#fff')
 };
 const VIBE=[
- {id:'meira',t:'Meira 个人站',sub:'就是你正在看的这个网站。',cat:'Vibecoding / 个人网站',art:'site',home:true,body:'从一份设计 brief 出发，用对话做出了随指针流动的玻璃 3D 字、滚动时的点阵溶解、可搜索的 Prompt 库、书架式文章归档，以及方便长期更新的内容数据结构。'},
  {id:'cutflow',t:'剪流 CUTFLOW · 本地视频剪辑工作流',sub:'一条长录像进去，三条能发的竖屏短片出来，你只做四个决定。',cat:'AI 产品 / 内容生产',art:'cutflow',demo:'https://118.31.122.1/cutflow/',gh:'https://github.com/shirleyzhou421-spec/cutflow',body:`一场 90 分钟的直播录像，真正能发的只有几分钟。手动剪一条短片，要在时间轴上来回拖，再转文字、找句子、加字幕、写标题、做封面、排发布时间，一条下来两三个小时，剪完也不想再剪第二条。
 
 我把这件事拆成一条固定流程：转写、复盘、挑候选片段、剪辑、字幕、文案、封面、定时发布、数据复盘，并做成一个本地工作台。每条视频走到哪一步、下一步该谁做，一眼看到；点开卡片才进详情，不放一堆参数。
 
 流程里留了四个必须由人拍板的地方：选哪几段、这条能不能发、封面用哪张、什么时候发。AI 负责跑腿，决定权留给人；这四个点也可以整体交给 AI，但默认关着。整条链路在本机跑，原始录像和转写结果不上传。
 
-我用一条 78 秒的中文口播样片，从「放录像」一路跑到「待审核发布」：1080×1920 / 30fps 成片，带顶部标题栏、6 张金句卡和单行字幕，配 3 个标题候选、3 张竖版封面和 1 张横版封面。仓库里带环境自检和流程自检，全新克隆后可按模板配置跑通。测试片用的是语音波形画面，没有真发到抖音。`},
- {id:'uav',t:'无人机飞行培训 · AI 动作评估',sub:'把模拟飞行数据变成教员会用的评分报告。',cat:'AI 产品 / 职业教育',art:'uav',demo:'https://118.31.122.1/project-pages/01-uav.html',gh:'https://github.com/shirleyzhou421-spec/uav-flight-ai-eval',body:`面向线下无人机培训机构的学员和教员：学员在电脑模拟器上练习，教员站在旁边逐架次口头点评，不同教员的标准不一致，一名教员同时只能照看两台模拟器，练习过程也没有留下记录。
-
-我把考试评分表拆成每个科目可量化的打分项：悬停看平均水平偏差、高度波动、机头漂移和修正频率，8 字和两条投送航线看航点完成度、轨迹偏差、投放点偏差和接地速度。每个问题事件都带时间点，报告里能回放到具体哪一秒出的问题。
-
-AI 分工上，打分和问题检测用规则引擎，结果可解释，能和评分表逐项对应；大模型只负责把结构化结果写成教员口吻、可执行的建议。没有配置模型 Key 时，点评自动退回本地规则，Demo 仍能完整跑完。
-
-Demo 有 3 个场景（训练场、城市配送、山区林地）、3 种机型、4 个科目，网页打开即用，支持富斯 FS-SM600 手柄和键盘，报告可导出 CSV。我负责产品定位、科目与评分项定义、交互和提示词设计，以及 00–09 共 10 份产品文档。`},
- {id:'kaka',t:'咔卡 Kaka · 饮食手帐',sub:'拍一张、贴一页，只记录不评判的饮食手帐。',cat:'AI 产品 / 生活记录',art:'kaka',demo:'https://118.31.122.1/project-pages/02-kaka.html',gh:'https://github.com/shirleyzhou421-spec/kaka',body:`面向不想被热量数字评判的人，把每餐拍成贴纸，贴进自己的饮食手帐。
-
-用户拍一张照片，系统识别食物并生成贴纸，可以自由排版、导出分享卡，也可以和搭子聊两句、在小队里互相见证。
-
-产品重点是“只记录事实，不计算数值，不评判”，把记录从打卡压力变成一件愿意每天做的小事。
-
-我的工作包括产品定位、核心流程、页面结构、提示词和可交互原型；识别和对话都保留了无 Key 也能演示的本地兜底。`},
- {id:'titaijing',t:'体态镜 · AI 体态评估',sub:'两张照片，看清体态问题，拿到训练与饮食建议。',cat:'AI 产品 / 健康工具',art:'titaijing',demo:'https://118.31.122.1/project-pages/03-titaijing.html',gh:'https://github.com/shirleyzhou421-spec/titaijing-demo',body:`用户回答几个照片测不出的问题，拍正面和侧面两张全身照，就能看到高低肩、骨盆倾斜、头前伸、圆肩、膝对线等体态指标。
-
-报告由规则引擎根据指标和问卷生成，包含总体评价、训练重点和日常建议；一周饮食按档案计算；推荐按体态问题匹配运动方向。
-
-照片只在本机浏览器处理，不上传；没有账号体系，样例报告和用户数据分开。
-
-我的工作包括需求拆解、指标与阈值设计、报告规则、页面流程和可交互 Demo。`},
- {id:'litigation',t:'证目 · 律所诉讼证据与策略工作台',sub:'把案件材料、证据链和庭审策略放进同一个工作台。',cat:'AI 产品 / 法律科技',art:'litigation',demo:'https://118.31.122.1/project-pages/04-litigation.html',gh:'https://github.com/shirleyzhou421-spec/litigation-workbench',body:`面向律所的诉讼工作台：案件和材料按律所统一归档，材料上传后先在本机脱敏，再进入证据库检索、时间线和证据链。
-
-对方临开庭补交证据时，系统先判断是否逾期，再生成三性质证意见、调整庭审策略；证据目录可以自动编号，也可以做不利点排查。
-
-产品覆盖案件管理、证据库、时间线、质证意见、快速应对和归档等流程，提供手机端和网页端两个入口。
-
-我的工作包括用户与场景调研、功能范围、主流程、页面原型和演示脚本。`}
+我用一条 78 秒的中文口播样片，从「放录像」一路跑到「待审核发布」：1080×1920 / 30fps 成片，带顶部标题栏、6 张金句卡和单行字幕，配 3 个标题候选、3 张竖版封面和 1 张横版封面。仓库里带环境自检和流程自检，全新克隆后可按模板配置跑通。测试片用的是语音波形画面，没有真发到抖音。`}
 ];
 const DEMO_LABEL='在线看流程';
 const CAP=[

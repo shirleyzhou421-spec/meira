@@ -44,7 +44,7 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
 .mactop{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--grey)}
 .mactop .dots{display:flex;gap:6px}.mactop .dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.mactop .dots i:nth-child(2){background:#febc2e}.mactop .dots i:nth-child(3){background:#28c840}
 .mactop span{margin:0 auto;font-weight:600;color:var(--ink)}
-.macbody{display:grid;grid-template-columns:188px 1fr;min-height:460px;position:relative}
+.macbody{display:grid;grid-template-columns:188px 1fr;min-height:540px;position:relative}
 .macside{background:#fffafc;border-right:1px solid var(--line);padding:14px 12px;display:flex;flex-direction:column;gap:3px}
 .macside .hdr{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);font-size:16px;padding:4px 8px 14px}
 .macside .hdr img{width:28px;height:28px;object-fit:contain}
@@ -54,7 +54,7 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
 .macfoot{margin-top:auto;padding:12px 8px 2px;font-size:12px;color:var(--grey);display:grid;gap:6px}
 .macfoot .local{color:#c2185b;font-weight:600}
 .macfoot label{display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--ink)}
-.macmain{padding:24px 28px 120px;position:relative;background:#fff}
+.macmain{padding:24px 28px 190px;position:relative;background:#fff}
 .macmain h3{font-size:18px;font-weight:700;margin-bottom:14px}
 .macgroup{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:13.5px}
 .macgroup-title{font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px}
@@ -67,9 +67,22 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
 .inp-row{display:flex;gap:8px;margin-top:10px}
 input{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:13.5px var(--sans);outline:none}
 input:focus{border-color:var(--pink)}
-.macpet{position:absolute;right:14px;bottom:10px;width:136px;height:136px;object-fit:contain;cursor:pointer;transition:transform .2s}
-.macpet:hover{transform:scale(1.04)}
-.macpet.hide{display:none}
+.pet-buddy{position:absolute;right:8px;bottom:0;width:230px;height:258px;z-index:5;pointer-events:none}
+.macpet{position:absolute;right:0;bottom:0;width:208px;height:220px;object-fit:contain;cursor:pointer;pointer-events:auto;transform-origin:50% 90%;animation:pet-float 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 9px rgba(31,14,23,.1));transition:filter .2s}
+.macpet:hover{filter:drop-shadow(0 12px 14px rgba(255,61,139,.24))}
+.pet-buddy[data-state="water"] .macpet{animation:pet-sip 1.8s ease-in-out infinite}
+.pet-buddy[data-state="focus"] .macpet{animation:pet-focus 3.8s ease-in-out infinite}
+.pet-bubble{position:absolute;right:142px;bottom:153px;width:max-content;max-width:220px;padding:10px 13px;border:1px solid rgba(255,61,139,.22);border-radius:14px 14px 4px 14px;background:rgba(255,255,255,.97);box-shadow:0 10px 30px rgba(31,14,23,.12);font-size:12px;line-height:1.45;color:var(--ink);animation:bubble-pop .32s cubic-bezier(.2,.8,.2,1) both;pointer-events:auto}
+.pet-bubble::after{content:"";position:absolute;right:-6px;bottom:10px;width:10px;height:10px;background:#fff;border-right:1px solid rgba(255,61,139,.22);border-bottom:1px solid rgba(255,61,139,.22);transform:rotate(-45deg)}
+.pet-bubble[hidden]{display:none}
+.pet-bubble b{color:#c2185b}
+.pet-bubble button{display:block;margin-top:7px;padding:4px 9px;border:0;border-radius:99px;background:var(--blush);color:#c2185b;font:600 11px var(--sans);cursor:pointer}
+.pet-bubble button:hover{background:#ffe0eb}
+.pet-buddy.hide{display:none}
+@keyframes pet-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.2deg)}}
+@keyframes pet-sip{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-5px) rotate(1.5deg)}70%{transform:translateY(1px) rotate(-1deg)}}
+@keyframes pet-focus{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(.5deg)}}
+@keyframes bubble-pop{from{opacity:0;transform:translateY(5px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 .timer{font-family:var(--mono);font-size:38px;font-weight:700;color:var(--pink);letter-spacing:.04em}
 
 .capc{background:#fff;border:1px solid rgba(255,61,139,.4);border-radius:14px;padding:20px;box-shadow:0 20px 44px -28px rgba(255,61,139,.3)}
@@ -86,7 +99,7 @@ input:focus{border-color:var(--pink)}
 .safe p{color:var(--grey);line-height:1.65}
 
 @media (max-width:1000px){.app-layout{grid-template-columns:1fr}.safe{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:680px){nav .links{display:none}.macbody{grid-template-columns:1fr}.macside{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.macside .hdr,.macfoot{display:none}.safe{grid-template-columns:1fr}}
+@media (max-width:680px){nav .links{display:none}.macbody{grid-template-columns:1fr}.macside{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.macside .hdr,.macfoot{display:none}.macmain{min-height:610px;padding:20px 18px 210px}.pet-buddy{right:2px;width:210px;height:242px}.macpet{width:190px;height:205px}.pet-bubble{right:128px;bottom:142px;max-width:190px}.safe{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -129,7 +142,10 @@ input:focus{border-color:var(--pink)}
             </div>
           </aside>
           <div class="macmain" id="macMain"></div>
-          <img class="macpet" id="macPet" src="../media/lumi-reading.png" alt="Lumi 桌宠" title="点击切换看书 / 看电视">
+          <div class="pet-buddy" id="petBuddy" data-state="water">
+            <div class="pet-bubble" id="petBubble" role="status" aria-live="polite"></div>
+            <img class="macpet" id="macPet" src="../media/lumi-water.png" alt="Lumi 喝水姿态" title="点击 Lumi 互动">
+          </div>
         </div>
       </div>
       <aside id="capw"></aside>
@@ -161,10 +177,10 @@ const NAVS=[
   {id:'settings',label:'设置',icon:'⚙️',tag:'设置与日历',title:'尊重系统原生能力',body:'支持本机中文语音唤醒、内置三段原创旋律，以及按需授权连接 Mac 系统日历。',mx:[['语音唤醒','Lumi / 露米'],['系统日历','未来 7 天']]}
 ];
 
-let cur='settings',water=3,focusMin=25,sec=1500,tid=null,petTV=false;
+let cur='water',water=3,focusMin=25,sec=1500,tid=null,petTV=false;
 const memories=['我喜欢喝乌龙茶','周三下午 3 点产品评审'];
 const todos=[{t:'整理照片',due:'今天'},{t:'明天下午三点开会',due:'明天 15:00'}];
-const navList=document.getElementById('navList'),macMain=document.getElementById('macMain'),capw=document.getElementById('capw'),macPet=document.getElementById('macPet');
+const navList=document.getElementById('navList'),macMain=document.getElementById('macMain'),capw=document.getElementById('capw'),macPet=document.getElementById('macPet'),petBuddy=document.getElementById('petBuddy'),petBubble=document.getElementById('petBubble');
 
 function renderNav(){
   navList.innerHTML=NAVS.map(n=>`<button type="button" class="snav${n.id===cur?' on':''}" data-id="${n.id}"><span>${n.icon}</span><span>${n.label}</span></button>`).join('');
@@ -172,6 +188,15 @@ function renderNav(){
 function renderCap(){
   const n=NAVS.find(x=>x.id===cur);
   capw.innerHTML=`<div class="capc"><span class="ctag">${n.tag}</span><h4>${n.title}</h4><p>${n.body}</p><div class="mx">${n.mx.map(([k,v])=>`<div class="r"><span>${k}</span><em>${v}</em></div>`).join('')}</div></div>`;
+}
+function renderPet(message){
+  const poses={today:['lumi-reading.png','Lumi 陪你看今天'],todo:['lumi-reading.png','Lumi 帮你记好待办'],focus:['lumi-focus.png','Lumi 陪你专注'],water:['lumi-water.png','Lumi 正在喝水'],pet:[petTV?'lumi-tv.png':'lumi-reading.png',petTV?'Lumi 陪小熊看电视':'Lumi 正在看书'],memory:['lumi-reading.png','Lumi 陪你整理记忆'],settings:['lumi-reading.png','Lumi 在这里陪你']};
+  const [src,alt]=poses[cur]||poses.today;
+  macPet.src=`../media/${src}`;macPet.alt=alt;petBuddy.dataset.state=cur;
+  const lines={today:'今天也慢慢来，先看看接下来要做什么。',todo:'待办我帮你收好啦，完成一项就轻松一点。',focus:'我陪你专注一会儿，其他提醒先安静下来。',water:'该喝水啦，起来喝一杯，眼睛也休息一下吧。',pet:'点一下我，看看我今天在做什么。',memory:'重要的小事，我会帮你记在本机。',settings:'需要调整什么设置？我陪你一起看看。'};
+  const text=message||lines[cur];
+  petBubble.innerHTML=`<b>${text}</b>${cur==='water'?'<button type="button" id="petDrink">喝好啦 · 记一杯</button>':''}`;
+  const drink=document.getElementById('petDrink');if(drink)drink.onclick=()=>{water++;renderMain();renderPet(`收到啦，今天已经喝了 ${water} 杯 💧`);};
 }
 function renderMain(){
   document.getElementById('memCnt').textContent=`${memories.length} 条有效记忆`;
@@ -196,8 +221,8 @@ function renderMain(){
     document.getElementById('wadd').onclick=()=>{water++;renderMain();};
   }else if(cur==='pet'){
     macMain.innerHTML=`<h3>桌宠与快捷键</h3><div class="macgroup"><div class="macrow"><span>呼出小窗</span><span class="pill">⌥ 空格</span></div><div class="macrow"><span>隐藏 / 显示桌宠</span><span class="pill">⌥ H</span></div><div class="macrow"><span>站立高度</span><span>80 – 240 pt 可调</span></div></div><div style="display:flex;gap:8px"><button class="btn pri" id="poseA">看书姿势</button><button class="btn" id="poseB">陪小熊看电视</button></div>`;
-    document.getElementById('poseA').onclick=()=>{petTV=false;macPet.src='../media/lumi-reading.png';};
-    document.getElementById('poseB').onclick=()=>{petTV=true;macPet.src='../media/lumi-tv.png';};
+    document.getElementById('poseA').onclick=()=>{petTV=false;renderPet();};
+    document.getElementById('poseB').onclick=()=>{petTV=true;renderPet();};
   }else if(cur==='memory'){
     macMain.innerHTML=`<h3>记忆本</h3><div class="macgroup">${memories.map(m=>`<div class="macrow"><span>${m}</span><span class="pill">仅在本机</span></div>`).join('')}</div><div class="macgroup"><div class="macgroup-title">新增本机记忆</div><div class="inp-row"><input id="minp" placeholder="记住 我周末去爬山"><button class="btn pri" id="msave">记住</button></div></div>`;
     document.getElementById('msave').onclick=()=>{const v=document.getElementById('minp').value.trim();if(!v)return;memories.unshift(v.replace(/^记住\s*/,''));renderMain();};
@@ -206,10 +231,10 @@ function renderMain(){
   }
 }
 
-navList.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=b.dataset.id;renderNav();renderMain();renderCap();};
-macPet.onclick=()=>{petTV=!petTV;macPet.src=petTV?'../media/lumi-tv.png':'../media/lumi-reading.png';};
-document.getElementById('showPet').onchange=e=>{macPet.classList.toggle('hide',!e.target.checked);};
-renderNav();renderMain();renderCap();
+navList.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=b.dataset.id;renderNav();renderMain();renderCap();renderPet();};
+macPet.onclick=()=>{if(cur==='water'){water++;renderMain();renderPet(`谢谢你陪我喝水，今天已经 ${water} 杯啦 💧`);}else if(cur==='pet'){petTV=!petTV;renderPet();}else{renderPet();}};
+document.getElementById('showPet').onchange=e=>{petBuddy.classList.toggle('hide',!e.target.checked);};
+renderNav();renderMain();renderCap();renderPet();
 </script>
 </body>
 </html>

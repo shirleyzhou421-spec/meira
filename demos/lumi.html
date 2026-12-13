@@ -67,12 +67,12 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
 .inp-row{display:flex;gap:8px;margin-top:10px}
 input{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:13.5px var(--sans);outline:none}
 input:focus{border-color:var(--pink)}
-.pet-buddy{position:absolute;right:8px;bottom:0;width:230px;height:258px;z-index:5;pointer-events:none}
-.macpet{position:absolute;right:0;bottom:0;width:208px;height:220px;object-fit:contain;cursor:pointer;pointer-events:auto;transform-origin:50% 90%;animation:pet-float 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 9px rgba(31,14,23,.1));transition:filter .2s}
+.pet-buddy{position:absolute;right:8px;bottom:0;width:286px;height:310px;z-index:5;pointer-events:none}
+.macpet{position:absolute;right:0;bottom:0;width:258px;height:270px;object-fit:contain;cursor:pointer;pointer-events:auto;transform-origin:50% 90%;animation:pet-float 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 9px rgba(31,14,23,.1));transition:filter .2s}
 .macpet:hover{filter:drop-shadow(0 12px 14px rgba(255,61,139,.24))}
 .pet-buddy[data-state="water"] .macpet{animation:pet-sip 1.8s ease-in-out infinite}
 .pet-buddy[data-state="focus"] .macpet{animation:pet-focus 3.8s ease-in-out infinite}
-.pet-bubble{position:absolute;right:142px;bottom:153px;width:max-content;max-width:220px;padding:10px 13px;border:1px solid rgba(255,61,139,.22);border-radius:14px 14px 4px 14px;background:rgba(255,255,255,.97);box-shadow:0 10px 30px rgba(31,14,23,.12);font-size:12px;line-height:1.45;color:var(--ink);animation:bubble-pop .32s cubic-bezier(.2,.8,.2,1) both;pointer-events:auto}
+.pet-bubble{position:absolute;right:170px;bottom:190px;width:max-content;max-width:220px;padding:10px 13px;border:1px solid rgba(255,61,139,.22);border-radius:14px 14px 4px 14px;background:rgba(255,255,255,.97);box-shadow:0 10px 30px rgba(31,14,23,.12);font-size:12px;line-height:1.45;color:var(--ink);animation:bubble-pop .32s cubic-bezier(.2,.8,.2,1) both;pointer-events:auto}
 .pet-bubble::after{content:"";position:absolute;right:-6px;bottom:10px;width:10px;height:10px;background:#fff;border-right:1px solid rgba(255,61,139,.22);border-bottom:1px solid rgba(255,61,139,.22);transform:rotate(-45deg)}
 .pet-bubble[hidden]{display:none}
 .pet-bubble b{color:#c2185b}
@@ -99,7 +99,7 @@ input:focus{border-color:var(--pink)}
 .safe p{color:var(--grey);line-height:1.65}
 
 @media (max-width:1000px){.app-layout{grid-template-columns:1fr}.safe{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:680px){nav .links{display:none}.macbody{grid-template-columns:1fr}.macside{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.macside .hdr,.macfoot{display:none}.macmain{min-height:610px;padding:20px 18px 210px}.pet-buddy{right:2px;width:210px;height:242px}.macpet{width:190px;height:205px}.pet-bubble{right:128px;bottom:142px;max-width:190px}.safe{grid-template-columns:1fr}}
+@media (max-width:680px){nav .links{display:none}.macbody{grid-template-columns:1fr}.macside{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.macside .hdr,.macfoot{display:none}.macmain{min-height:650px;padding:20px 18px 230px}.pet-buddy{right:2px;width:245px;height:270px}.macpet{width:232px;height:240px}.pet-bubble{right:152px;bottom:166px;max-width:190px}.safe{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -119,14 +119,14 @@ input:focus{border-color:var(--pink)}
   <div class="wrap">
     <div class="eyebrow">MACOS DESK PET · SWIFTUI + APPKIT</div>
     <h1>她会在桌角看书、<span class="pink">点一下一起专注一会儿。</span></h1>
-    <p class="lead">克制、安静的 macOS（Apple Silicon，macOS 14+）原生桌面宠物。直接点击左侧菜单栏切换各个真实功能页面，右下角可点击 Lumi 切换姿态。</p>
+    <p class="lead">克制、安静的 macOS（Apple Silicon，macOS 14+）原生桌面宠物。点击左侧菜单切换真实功能，右下角 Lumi 会换上对应姿态并轻轻动起来。</p>
   </div>
 </header>
 
 <section id="app">
   <div class="wrap">
     <h2>点击左侧栏，体验真实界面切换</h2>
-    <p class="lead">支持直接添加记忆、待办草稿、启动 25 分钟专注计时、记录饮水，以及开关右下角桌宠。</p>
+    <p class="lead">切换导航会同步 Lumi 的状态；喝水时，她会举起水杯提醒你，点气泡或她本人都能记下一杯。</p>
 
     <div class="app-layout">
       <div class="macwin">
@@ -190,7 +190,7 @@ function renderCap(){
   capw.innerHTML=`<div class="capc"><span class="ctag">${n.tag}</span><h4>${n.title}</h4><p>${n.body}</p><div class="mx">${n.mx.map(([k,v])=>`<div class="r"><span>${k}</span><em>${v}</em></div>`).join('')}</div></div>`;
 }
 function renderPet(message){
-  const poses={today:['lumi-reading.png','Lumi 陪你看今天'],todo:['lumi-reading.png','Lumi 帮你记好待办'],focus:['lumi-focus.png','Lumi 陪你专注'],water:['lumi-water.png','Lumi 正在喝水'],pet:[petTV?'lumi-tv.png':'lumi-reading.png',petTV?'Lumi 陪小熊看电视':'Lumi 正在看书'],memory:['lumi-reading.png','Lumi 陪你整理记忆'],settings:['lumi-reading.png','Lumi 在这里陪你']};
+  const poses={today:['lumi-reading.png','Lumi 陪你看今天'],todo:['lumi-todo.png','Lumi 帮你记好待办'],focus:['lumi-focus.png','Lumi 陪你专注'],water:['lumi-water.png','Lumi 正在喝水'],pet:[petTV?'lumi-tv.png':'lumi-reading.png',petTV?'Lumi 陪小熊看电视':'Lumi 正在看书'],memory:['lumi-memory.png','Lumi 陪你整理记忆'],settings:['lumi-reading.png','Lumi 在这里陪你']};
   const [src,alt]=poses[cur]||poses.today;
   macPet.src=`../media/${src}`;macPet.alt=alt;petBuddy.dataset.state=cur;
   const lines={today:'今天也慢慢来，先看看接下来要做什么。',todo:'待办我帮你收好啦，完成一项就轻松一点。',focus:'我陪你专注一会儿，其他提醒先安静下来。',water:'该喝水啦，起来喝一杯，眼睛也休息一下吧。',pet:'点一下我，看看我今天在做什么。',memory:'重要的小事，我会帮你记在本机。',settings:'需要调整什么设置？我陪你一起看看。'};

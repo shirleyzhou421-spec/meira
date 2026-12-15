@@ -423,6 +423,7 @@ html.rd-lock{overflow:hidden}
 .rd-n{grid-template-columns:minmax(0,1fr)}
 .rd-n button:last-child{text-align:left}
 }
+.rd-live{margin:0 0 34px;display:flex;flex-direction:column;align-items:center;gap:14px}.rd-phone{position:relative;width:min(100%,402px);height:min(840px,calc(100vh - 130px));height:min(840px,calc(100dvh - 130px));min-height:600px;border-radius:52px;padding:11px;background:linear-gradient(145deg,#4a4246,#1b171a 40%,#2c272a 70%,#141113);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),0 44px 80px -40px rgba(122,18,64,.5)}.rd-phone iframe{display:block;width:100%;height:100%;border:0;border-radius:42px;background:#030305}.rd-live figcaption{font-family:var(--mono);font-size:12.5px;color:var(--grey);text-align:center}.rd-live figcaption a{color:#d81b60}@media (max-width:520px){.rd-phone{height:min(780px,calc(100dvh - 110px));min-height:520px;border-radius:40px;padding:8px}.rd-phone iframe{border-radius:33px}}
 </style>
 </head>
 <body>
@@ -665,21 +666,23 @@ const ART={
  litigation:BROWSER(`<g><rect x="52" y="66" width="104" height="132" rx="6" fill="#fff" stroke="#f1c6d6" transform="rotate(-5 104 132)"/><rect x="58" y="60" width="104" height="132" rx="6" fill="#fff" stroke="#e9b9cc"/><rect x="70" y="76" width="56" height="7" rx="3.5" fill="#1f0e17"/><g fill="#f6e3ea"><rect x="70" y="94" width="80" height="5" rx="2.5"/><rect x="70" y="106" width="64" height="5" rx="2.5"/><rect x="70" y="142" width="76" height="5" rx="2.5"/><rect x="70" y="154" width="58" height="5" rx="2.5"/></g><rect x="70" y="118" width="46" height="9" fill="#1f0e17"/><rect x="120" y="118" width="30" height="9" fill="#1f0e17"/><rect x="70" y="168" width="40" height="14" rx="7" fill="#ff3d8b"/><text x="90" y="178" text-anchor="middle" font-family="Inter,Noto Sans SC,sans-serif" font-size="8" fill="#fff">已脱敏</text></g><line x1="214" y1="64" x2="214" y2="206" stroke="#f1c6d6" stroke-width="2"/><g fill="#fff" stroke="#ff3d8b" stroke-width="2"><circle cx="214" cy="72" r="6"/><circle cx="214" cy="112" r="6"/><circle cx="214" cy="198" r="6"/></g><circle cx="214" cy="155" r="7" fill="#ff3d8b"/><g font-family="Inter,Noto Sans SC,sans-serif" font-size="10" fill="#1f0e17"><text x="230" y="76">立案</text><text x="230" y="116">举证</text><text x="230" y="159" fill="#d81b60" font-weight="700">补交证据 · 质证</text><text x="230" y="202">开庭</text></g><g fill="#f6e3ea"><rect x="230" y="84" width="96" height="5" rx="2.5"/><rect x="230" y="124" width="80" height="5" rx="2.5"/><rect x="230" y="167" width="110" height="5" rx="2.5"/></g>`,'#fff')
 };
 const VIBE=[
- {id:'cutflow',t:'剪流 CUTFLOW · 本地视频剪辑工作流',sub:'一条长录像进去，三条能发的竖屏短片出来，你只做四个决定。',cat:'AI 产品 / 内容生产',img:'media/vc-cutflow.jpg',demo:'demos/cutflow.html',gh:'https://github.com/shirleyzhou421-spec/cutflow-sop',body:`一场 90 分钟的直播录像，真正能发的只有几分钟。手动剪一条短片，要在时间轴上来回拖，再转文字、找句子、加字幕、写标题、做封面、排发布时间，一条下来两三个小时，剪完也不想再剪第二条。
+ {id:'cutflow',t:'剪流 CUTFLOW · 本地视频剪辑工作流',sub:'一条长录像进去，三条能发的竖屏短片出来，你只做四个决定。',cat:'AI 产品 / 内容生产',img:'media/vc-cutflow-v2.jpg',demo:'demos/cutflow.html',gh:'https://github.com/shirleyzhou421-spec/cutflow-sop',body:`一场 90 分钟的直播录像，真正能发的只有几分钟。手动剪一条短片，要在时间轴上来回拖，再转文字、找句子、加字幕、写标题、做封面、排发布时间，一条下来两三个小时，剪完也不想再剪第二条。
 
 我把这件事拆成一条固定流程：转写、复盘、挑候选片段、剪辑、字幕、文案、封面、定时发布、数据复盘，并做成一个本地工作台。每条视频走到哪一步、下一步该谁做，一眼看到；点开卡片才进详情，不放一堆参数。
 
 流程里留了四个必须由人拍板的地方：选哪几段、这条能不能发、封面用哪张、什么时候发。AI 负责跑腿，决定权留给人；这四个点也可以整体交给 AI，但默认关着。整条链路在本机跑，原始录像和转写结果不上传。
 
 我用一条 78 秒的中文口播样片，从「放录像」一路跑到「待审核发布」：1080×1920 / 30fps 成片，带顶部标题栏、6 张金句卡和单行字幕，配 3 个标题候选、3 张竖版封面和 1 张横版封面。仓库里带环境自检和流程自检，全新克隆后可按模板配置跑通。测试片用的是语音波形画面，没有真发到抖音。`},
- {id:'linkmind',t:'知脉 LinkMind · AI 随身速记与双链星盘',sub:'3 秒随身捕星，自动分类提炼并织就双向链接知识图谱。',cat:'AI 产品 / 效率工具',img:'media/vc-linkmind.jpg',demo:'demos/linkmind.html',body:`面向成年学习者的 AI 随身速记与知识库平台。刷公众号、小红书、听播客或通勤突发的灵感，过去大多丢进微信文件传输助手或收藏夹里“存完即死”，而传统双链软件在手机上导入和手动整理门槛太高。
+ {id:'zhiwei',t:'知微 Mote · AI 随身速记与知识星图',sub:'按住说出灵感，松手飞进灵动岛，自动提炼成卡，织进双链星图。',cat:'AI 产品 / 效率工具',img:'media/vc-zhiwei.jpg',demo:'demos/zhiwei/',embed:'demos/zhiwei/',body:`刷文章、听播客、通勤路上冒出来的想法，大多被丢进微信文件传输助手或收藏夹，存完就再也没打开过；而双链笔记软件在手机上太重，记一条之前还得先想好放进哪个文件夹。
 
-产品围绕「捕星 → 分类 → 提炼 → 洞察 → 星图与唤醒 → 输出」六步闭环设计：支持免登录 1 步极速落笔、iOS 原生分享剪藏与微信转发秒存；150 字以内的短闪念直通保留原味，长文与音视频自动提炼四段式精华卡并绑定页码/时间戳溯源锚点。
+知微把「记下来」压缩成一个动作：按住底部的 ✦ 说出灵感，松手后这条闪念化成光子，坍缩飞进顶部的灵动岛，几秒后作为一颗新星点亮在星轨里。轻点则是文字速记，支持 [[ 双链和 # 标签，超过 150 字的长文会自动触发四段式提炼。
 
-高置信度的星卡会自动编织进昼夜星盘双向链接图谱，并通过 iOS/macOS 小组件与无红点遗忘曲线温和唤醒；需要写作或做方案时，可一键导出树状大纲和带原件出处的正反方观点汇编。
+每张星卡会按语义自动连到已有的卡片，并给单卡设了最多 3 条硬链接的上限，避免图谱变成一团毛线。「星图」里可以拖动、缩放整片星盘；「双星对撞」把两颗跨领域的星放在一起找灵感；「知微管家」批量归类和扫描双链之前，会先给出变更预览，确认后才真正改动。
 
-项目已完成 iOS 原生工程（LinkMind）与完整的 7 份配套文档（v3.1 PRD、竞品分析、API 规范、数据库与 RAG 规则、成本与商业化测算、Prompt 工程手册及 AI 黄金评测方案）。`},
- {id:'lumi',t:'Lumi · 安静的 Mac 桌宠',sub:'她会在桌角看书、看电视。点一下，记件事，或者一起专注一会儿。',cat:'AI 工具 / 桌面应用',img:'media/lumi-modes.png',demo:'demos/lumi.html',gh:'https://github.com/shirleyzhou421-spec/Lumi',body:`一款克制、安静的 macOS（Apple Silicon，macOS 14+）原生桌面宠物，使用 SwiftUI + AppKit 开发。默认在桌角看书、看电视、抱熊或睡觉，透明边缘允许直接点击后方窗口，不打扰正常工作。
+网页版完全在本地运行：不登录、不配置密钥也能完整使用，数据只存在你自己的浏览器里；接入自己的 AI 中转接口后，再交给云端模型提炼。同一套交互也做成了 iOS 原生工程（SwiftUI，含 Siri / 快捷指令捕星与 iCloud 同步），并配有 PRD、竞品分析、API 与 RAG 规则、成本测算和评测方案等文档。
+
+上面的手机框可以直接长按体验。用手机打开「交互演示」，在浏览器里「添加到主屏幕」，就能像 App 一样全屏使用。`},
+ {id:'lumi',t:'Lumi · 安静的 Mac 桌宠',sub:'她会在桌角看书、看电视。点一下，记件事，或者一起专注一会儿。',cat:'AI 工具 / 桌面应用',img:'media/vc-lumi.jpg',demo:'demos/lumi.html',gh:'https://github.com/shirleyzhou421-spec/Lumi',body:`一款克制、安静的 macOS（Apple Silicon，macOS 14+）原生桌面宠物，使用 SwiftUI + AppKit 开发。默认在桌角看书、看电视、抱熊或睡觉，透明边缘允许直接点击后方窗口，不打扰正常工作。
 
 单击人物或按 ⌥ 空格即可呼出小窗，支持聊天、待办、日程、专注四种模式：输入「整理照片」或「明天下午三点开会」可快速生成草稿并核对时间与重复频率；专注计时默认暂停喝水与待办提醒，仅保留日程通知，电脑休眠时自动暂停。
 
@@ -845,7 +848,6 @@ const PROMPTS=[
 {{粘贴}}`}
 ];
 const EXP=[
- {t:'2018.08 – 2026.10',role:'AI 产品经理',org:'武汉信安珞珈科技有限公司',sub:'商用密码安全领域',pts:['负责公司 AI 产品的规划与落地，覆盖故障诊断、技术投标、密评测评等核心业务场景。','深入售前、售后及测评一线梳理业务痛点，输出 PRD、原型与交互方案。','负责项目全周期管理：制定版本规划与排期，协调研发、测试、售前等团队推进上线，并跟踪上线数据持续迭代。','在售前、售后团队推广 AI 工具与标准操作规范，推动公司 AI 应用落地。']},
  {t:'2017.04 – 2018.06',role:'UE 设计师',org:'华为技术有限公司',sub:'UCD 用户体验设计中心',pts:['参与产品的用户体验设计，负责交互流程梳理、原型输出与设计规范落地。','参与用户研究与可用性测试，根据用户反馈推动体验问题改进。','与产品、研发协作，跟进设计还原与上线验收。']},
  {t:'2014.09 – 2017.01',role:'UI 设计师',org:'Eyesright 设计公司',sub:'Web 与移动端产品',pts:['负责 Web 与移动端产品的界面与交互视觉设计，输出设计稿与切图标注。','参与客户需求沟通，将业务需求转化为界面方案，并配合开发落地。']}
 ];
@@ -948,12 +950,13 @@ function openPost(i){if(i<0||i>=NP)return;const p=POSTS[i];
  showReader('post',i,{bt:`THOUGHTS · ${no2(i)} / ${NP}`,meta:`${p.date} / ${POST_CAT}`,title:p.title,sum:p.summary,body:p.body,unit:'篇',prev:POSTS[i-1]&&POSTS[i-1].title,next:POSTS[i+1]&&POSTS[i+1].title,hash:p.id});}
 function openWork(i){if(i<0||i>=VIBE.length)return;const w=VIBE[i];
  const links=(w.home?'<a class="rl" href="#home" data-close>回到首页</a>':'')+(w.demo?`<a class="rl pri" href="${esc(w.demo)}" target="_blank" rel="noopener">${DEMO_LABEL} ↗</a>`:'')+(w.gh?`<a class="rl" href="${esc(w.gh)}" target="_blank" rel="noopener">GitHub ↗</a>`:'');
- showReader('work',i,{bt:`VIBECODING · ${no2(i)} / ${VIBE.length}`,meta:w.cat,title:w.t,sum:w.sub,body:w.body,links,unit:'个作品',prev:VIBE[i-1]&&VIBE[i-1].t,next:VIBE[i+1]&&VIBE[i+1].t,hash:'work-'+w.id});}
+ const live=w.embed?`<figure class="rd-live"><div class="rd-phone"><iframe src="${esc(w.embed)}" title="${esc(w.t)} · 在线体验" loading="lazy" allow="microphone; clipboard-write"></iframe></div><figcaption>直接在上面长按 ✦ 体验 · <a href="${esc(w.demo)}" target="_blank" rel="noopener">新窗口打开 ↗</a></figcaption></figure>`:'';
+ showReader('work',i,{bt:`VIBECODING · ${no2(i)} / ${VIBE.length}`,meta:w.cat,title:w.t,sum:w.sub,html:live+fmtBody(w.body),links,unit:'个作品',prev:VIBE[i-1]&&VIBE[i-1].t,next:VIBE[i+1]&&VIBE[i+1].t,hash:'work-'+w.id});}
 function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i];
  const fig=x.full?`<figure class="rd-fig full"><div><img src="${esc(x.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图"></div></figure>`;
  showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:x.kw.join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(x.prompt)}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
 function closePost(){if(rdI<0)return;const last=rdI,kind=rdKind;rdI=-1;rd.classList.remove('open');root.classList.remove('rd-lock');if(lenis)lenis.start();
- setTimeout(()=>{if(rdI<0)rd.hidden=true;},420);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+ setTimeout(()=>{if(rdI<0){rd.hidden=true;const lf=rd.querySelector('.rd-live iframe');if(lf)lf.remove();}},420);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
  if(kind==='post'&&last!==jcur)goPost(last);if(rdFocus&&rdFocus.focus)rdFocus.focus({preventScroll:true});}
 const rdOpen=i=>({post:openPost,work:openWork,style:openStyle}[rdKind])(i);
 rd.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closePost();return;}const g=e.target.closest('[data-go]');if(g&&!g.disabled)rdOpen(rdI+ +g.dataset.go);});

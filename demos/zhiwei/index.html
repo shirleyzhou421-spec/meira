@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#030305" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="知微" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <title>知微 Mote — 01 日食视界</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 桌面端微光虚空背景舞台 -->
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <div class="studio-layout" id="studioLayout">
+    <!-- 左侧极简说明与快捷演示控制（仅宽屏桌面展示，手机端自动隐藏） -->
+    <aside class="studio-side left-side" aria-label="日食视界交互导览">
+      <div class="studio-brand">
+        <div class="eclipse-emblem" aria-hidden="true">
+          <span class="ee-ring"></span>
+          <span class="ee-core"></span>
+        </div>
+        <div>
+          <div class="studio-title">知微 <span class="mono">MOTE</span></div>
+          <div class="studio-sub mono">01 EVENT HORIZON // iOS INTERACTIVE APP</div>
+        </div>
+      </div>
+
+      <p class="studio-desc">
+        纯 OLED 深空虚空 <code>#030305</code> × 炽白吸积盘光环 × 光学玻璃镜片。每一项交互均配备弹簧物理阻尼与真实触感声学反馈。
+      </p>
+
+      <div class="guide-list">
+        <button type="button" class="guide-card" id="demoVoiceBtn">
+          <span class="gc-num mono">01</span>
+          <span class="gc-body">
+            <strong>长按 ✦ 语音捕星 → 飞入灵动岛</strong>
+            <small>按住底部中心引力球说话，松手观察光子流线坍缩进灵动岛</small>
+          </span>
+        </button>
+
+        <button type="button" class="guide-card" id="demoShareBtn">
+          <span class="gc-num mono">02</span>
+          <span class="gc-body">
+            <strong>模拟 iOS 原生分享半屏秒存</strong>
+            <small>体验 3 秒原生分享浮层，附一句批注并自动四段式提炼</small>
+          </span>
+        </button>
+
+        <button type="button" class="guide-card" id="demoCollapseBtn">
+          <span class="gc-num mono">03</span>
+          <span class="gc-body">
+            <strong>正文 320ms 原地坍缩进星图</strong>
+            <small>点开星卡，点击「坍缩入星图」体验无跳转空间转场与星盘旋钮</small>
+          </span>
+        </button>
+
+        <button type="button" class="guide-card" id="demoColliderBtn">
+          <span class="gc-num mono">04</span>
+          <span class="gc-body">
+            <strong>双星引力对撞 · 找灵感剧场</strong>
+            <small>两颗跨领域星体冲入日食视界，触发引力波纹迸发反直觉选题</small>
+          </span>
+        </button>
+
+        <button type="button" class="guide-card" id="demoAgentBtn">
+          <span class="gc-num mono">05</span>
+          <span class="gc-body">
+            <strong>知微管家 Agent · Diff 光学预览镜片</strong>
+            <small>发起批量归类或双链扫描，先预览轨道变更再确认应用/撤销</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="studio-controls">
+        <button type="button" class="ctrl-pill mono active" id="soundToggleBtn">
+          <span class="ctrl-dot"></span>
+          <span id="soundToggleText">触感音效 ON</span>
+        </button>
+        <button type="button" class="ctrl-pill mono" id="fullscreenModeBtn">
+          <span>沉浸全屏</span>
+        </button>
+        <button type="button" class="ctrl-pill mono" id="resetDataBtn">
+          <span>重置星团</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 中央核心：Titanium iPhone 16 Pro 仿真硬件壳 -->
+    <main class="phone-stage">
+      <div class="iphone-frame" id="iphoneFrame">
+        <!-- 钛金属侧边按键装饰 -->
+        <span class="hw-btn hw-action" title="操作按钮：点击直达语音捕星" id="hwActionBtn"></span>
+        <span class="hw-btn hw-vol-up"></span>
+        <span class="hw-btn hw-vol-dn"></span>
+        <span class="hw-btn hw-power"></span>
+
+        <!-- 屏幕视口 -->
+        <div class="iphone-screen" id="iphoneScreen">
+          <!-- 光子飞入灵动岛特效画布（覆盖全屏，pointer-events: none） -->
+          <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+          <!-- 原地空间坍缩转场层 -->
+          <div id="collapseTransition" class="collapse-transition hidden" aria-hidden="true">
+            <div class="ct-ring r1"></div>
+            <div class="ct-ring r2"></div>
+            <div class="ct-ring r3"></div>
+            <div class="ct-core"></div>
+            <div class="ct-label mono">COLLAPSING INTO COSMOS · 320MS</div>
+          </div>
+
+          <!-- iOS 顶部状态栏 & 真实可变形灵动岛 -->
+          <header class="ios-statusbar">
+            <span class="sb-time mono" id="iosClock">09:41</span>
+
+            <!-- 灵动岛 Dynamic Island -->
+            <div class="dynamic-island" id="dynamicIsland" role="status" aria-live="polite">
+              <div class="di-eclipse-ring" id="diRing"></div>
+              <div class="di-content" id="diContent">
+                <span class="di-dot"></span>
+                <span class="di-text" id="diText">AI 提炼建链中...</span>
+                <span class="di-pct mono" id="diPct">0%</span>
+                <button type="button" class="di-undo hidden" id="diUndoBtn">撤销</button>
+              </div>
+            </div>
+
+            <div class="sb-icons" aria-hidden="true">
+              <svg viewBox="0 0 18 12" class="sb-svg"><rect x="0.5" y="7" width="2.4" height="4.5" rx="0.8"/><rect x="4.5" y="5" width="2.4" height="6.5" rx="0.8"/><rect x="8.5" y="3" width="2.4" height="8.5" rx="0.8"/><rect x="12.5" y="1" width="2.4" height="10.5" rx="0.8"/></svg>
+              <svg viewBox="0 0 24 12" class="sb-svg battery"><rect x="1" y="1.5" width="19" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="3" y="3.5" width="14" height="5" rx="1"/><rect x="21.5" y="4" width="1.6" height="4" rx="0.8"/></svg>
+            </div>
+          </header>
+
+          <!-- ==================== 应用内主视图区 ==================== -->
+          <div class="app-viewport" id="appViewport">
+
+            <!-- 视图 1：星轨 Stream（默认主屏） -->
+            <section class="app-view active" id="viewStream" data-tab="stream">
+              <!-- 下拉引力检索指示器 -->
+              <div class="pull-indicator mono" id="pullIndicator">
+                <span class="pi-arc"></span>
+                <span id="pullText">下拉唤起引力查找与找灵感</span>
+              </div>
+
+              <div class="stream-scroll" id="streamScroll">
+                <!-- 顶栏 -->
+                <div class="view-topbar">
+                  <div class="vtb-left">
+                    <span class="vtb-title">星轨</span>
+                    <span class="vtb-sub mono" id="streamTelemetry">EVENT HORIZON · EPOCH 26.12</span>
+                  </div>
+                  <div class="vtb-actions">
+                    <button type="button" class="glass-icon-btn" id="openSearchBtn" aria-label="引力查找与找灵感">
+                      <svg class="geo-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.8"/><line x1="16.2" y1="16.2" x2="20.5" y2="20.5"/></svg>
+                    </button>
+                    <button type="button" class="glass-icon-btn" id="openShareSimBtn" aria-label="模拟原生分享导入" title="模拟 iOS 原生分享导入">
+                      <svg class="geo-svg" viewBox="0 0 24 24"><path d="M12 15V4"/><polyline points="7.5 8.5 12 4 16.5 8.5"/><path d="M5 13.5v4.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg>
+                    </button>
+                    <button type="button" class="glass-icon-btn" id="openSettingsBtn" aria-label="引擎与备份设置" title="引擎与备份设置">
+                      <svg class="geo-svg" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="#030305"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2" fill="#030305"/></svg>
+                      <span class="ai-dot-indicator" id="aiStatusDot" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 顶部实时日食视界微型天体画布 -->
+                <div class="horizon-stage" id="horizonStage">
+                  <canvas id="miniHorizonCanvas" class="mini-horizon-canvas"></canvas>
+                  <div class="hs-hud-top mono">
+                    <span id="hsStarCount">08 STARS IN ORBIT</span>
+                    <span id="hsLinkCount">11 BI-LINKS</span>
+                  </div>
+                  <div class="hs-hud-bottom">
+                    <div class="hs-selected-info" id="hsSelectedInfo">
+                      <span class="mono hs-orbit-label" id="hsOrbitLabel">ORBIT // 认知科学</span>
+                      <span class="hs-star-title" id="hsStarTitle">点击轨道恒星即刻聚焦 · 或切入全屏星图</span>
+                    </div>
+                    <button type="button" class="hs-spark-pill mono" id="quickSparkEntryBtn">
+                      <span class="hs-spark-dot"></span>
+                      <span>双星对撞</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 极简筛选胶囊 -->
+                <div class="stream-filter-row">
+                  <div class="filter-tabs" id="streamFilterTabs">
+                    <button type="button" class="ftab active" data-filter="all">全部</button>
+                    <button type="button" class="ftab" data-filter="pinned">置顶</button>
+                    <button type="button" class="ftab" data-filter="mine">我的</button>
+                    <button type="button" class="ftab" data-filter="internalized">已内化</button>
+                  </div>
+                  <span class="swipe-hint mono">左右滑动卡片</span>
+                </div>
+
+                <!-- 星卡列表（支持真实左右滑动手势） -->
+                <div class="card-stream" id="cardStream"></div>
+
+                <!-- 底部留白以避开悬浮胶囊 -->
+                <div class="stream-bottom-spacer"></div>
+              </div>
+            </section>
+
+            <!-- 视图 2：星库 Vault（受控星云目录 + 私密暗盒） -->
+            <section class="app-view" id="viewVault" data-tab="vault">
+              <div class="vault-scroll">
+                <div class="view-topbar">
+                  <div class="vtb-left">
+                    <span class="vtb-title">星库</span>
+                    <span class="vtb-sub mono">NEBULA VAULT · 5 LOCKED ORBITS</span>
+                  </div>
+                  <button type="button" class="glass-pill-btn mono" id="openDarkBoxBtn">
+                    <svg class="geo-svg xs" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>私密暗盒</span>
+                  </button>
+                </div>
+
+                <!-- 资产概览星等卡 -->
+                <div class="vault-heatmap-lens">
+                  <div class="vhl-head mono">
+                    <span>+ LUMINOSITY // 星座光度热力</span>
+                    <span id="vaultMagText">MAG 86.4%</span>
+                  </div>
+                  <div class="vhl-grid" id="vaultHeatmapGrid"></div>
+                  <div class="vhl-foot mono">
+                    <span>无未读红点 · 零负罪感沉淀</span>
+                    <span id="vaultTotalMeta">8 颗恒星</span>
+                  </div>
+                </div>
+
+                <!-- 受控星云目录横向芯片 -->
+                <div class="nebula-strip" id="nebulaStrip"></div>
+
+                <!-- 归一化标签栏 -->
+                <div class="tag-strip mono" id="vaultTagStrip"></div>
+
+                <!-- 星库过滤后星卡 -->
+                <div class="vault-list" id="vaultList"></div>
+                <div class="stream-bottom-spacer"></div>
+              </div>
+            </section>
+
+            <!-- 视图 3：星图 Cosmos（全屏 01 日食视界图谱 + 可旋转机械星盘旋钮） -->
+            <section class="app-view cosmos-view" id="viewCosmos" data-tab="cosmos">
+              <canvas id="cosmosCanvas" class="cosmos-canvas"></canvas>
+
+              <div class="cosmos-top-hud">
+                <div class="cth-chip mono">
+                  <span class="live-pulse"></span>
+                  <span>COSMOS // 拖拽星体 · 双击缩放</span>
+                </div>
+                <div class="cth-right">
+                  <button type="button" class="glass-icon-btn sm" id="cosmosResetBtn" title="重置视角" aria-label="重置视角">
+                    <svg class="geo-svg xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                  </button>
+                  <button type="button" class="glass-icon-btn sm active" id="cosmosDialToggleBtn" title="展开/收起星盘旋钮" aria-label="切换星盘旋钮">
+                    <svg class="geo-svg xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><line x1="12" y1="3.5" x2="12" y2="7"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 选中星体光学浮层 -->
+              <div class="cosmos-focus-lens" id="cosmosFocusLens">
+                <div class="cfl-head mono">
+                  <span id="cflOrbit">ORBIT // AI 架构</span>
+                  <span id="cflDegree">045° · G=0.92</span>
+                </div>
+                <div class="cfl-title" id="cflTitle">大语言模型与语义拓扑知识图谱</div>
+                <div class="cfl-summary" id="cflSummary">将碎片笔记自动聚类成双链拓扑，彻底消除文件夹整理焦虑。</div>
+                <div class="cfl-actions">
+                  <button type="button" class="lens-btn primary" id="cflOpenCardBtn">展开精读舱</button>
+                  <button type="button" class="lens-btn" id="cflCollideBtn">送入双星对撞</button>
+                </div>
+              </div>
+
+              <!-- 底部半露式机械星盘旋钮（Astrolabe Dial） -->
+              <div class="dial-drawer" id="dialDrawer">
+                <div class="dial-telemetry mono">
+                  <span id="dialEpochLabel">EPOCH 26.12</span>
+                  <span id="dialGravityLabel">GRAVITY ≥ 0.20</span>
+                  <span id="dialAngleLabel">000°</span>
+                </div>
+                <div class="dial-wheel-area" id="dialWheelArea" aria-label="旋转机械星盘旋钮">
+                  <canvas id="dialCanvas" width="320" height="170"></canvas>
+                  <div class="dial-hint mono">左右拨动星盘 · 触感刻度切换星体</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 视图 4：双星对撞 · 找灵感剧场（Knowledge Collider） -->
+            <section class="app-view spark-view" id="viewSpark" data-tab="spark">
+              <canvas id="sparkCanvas" class="spark-canvas"></canvas>
+
+              <div class="spark-top-hud">
+                <div class="vtb-left">
+                  <span class="vtb-title">双星对撞</span>
+                  <span class="vtb-sub mono">KNOWLEDGE COLLIDER · SPARK</span>
+                </div>
+                <button type="button" class="glass-pill-btn mono" id="sparkRandomBtn">
+                  <svg class="geo-svg xs" viewBox="0 0 24 24"><path d="M18 4l3 3-3 3"/><path d="M18 20l3-3-3-3"/><path d="M3 7h4c3 0 5 10 9 10h5"/><path d="M3 17h4c3 0 5-10 9-10h5"/></svg>
+                  <span>随机跨界</span>
+                </button>
+              </div>
+
+              <!-- 顶部双星轨道选择槽 -->
+              <div class="spark-pair-bar">
+                <button type="button" class="star-slot" id="slotStarA">
+                  <span class="ss-tag mono" id="slotCatA">心理学</span>
+                  <span class="ss-title" id="slotTitleA">钩子模型与多巴胺回路</span>
+                </button>
+                <button type="button" class="collide-trigger-btn" id="fireCollisionBtn" aria-label="启动双星对撞">
+                  <span class="ctb-ring"></span>
+                  <span class="ctb-text mono">对撞</span>
+                </button>
+                <button type="button" class="star-slot" id="slotStarB">
+                  <span class="ss-tag mono" id="slotCatB">产品商业</span>
+                  <span class="ss-title" id="slotTitleB">无负罪感温故与游戏数值</span>
+                </button>
+              </div>
+
+              <!-- 碰撞后浮现的光学灵感结果镜片 -->
+              <div class="spark-result-lens" id="sparkResultLens">
+                <div class="srl-meta mono">
+                  <span id="srlBadge">✦ 跨界灵感切入点</span>
+                  <span class="match-pill" id="srlScore">匹配度 94%</span>
+                </div>
+                <h3 class="srl-title" id="srlTitle">点击中央「对撞」，释放引力波</h3>
+                <p class="srl-body" id="srlBody">两颗分属不同星云的知识星体将沿引力曲线向中央日食奇点加速交汇，激发出反直觉跨界方案。</p>
+                <div class="srl-points" id="srlPoints"></div>
+                <div class="srl-actions hidden" id="srlActions">
+                  <button type="button" class="lens-btn primary" id="saveSparkInsightBtn">存为新星卡并织双链</button>
+                  <button type="button" class="lens-btn" id="sendSparkToAgentBtn">交由管家继续深挖</button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ==================== 悬浮管家星核按钮 ==================== -->
+          <button type="button" class="agent-fab" id="agentFab" aria-label="唤起知微管家 Agent" title="知微管家 Agent">
+            <span class="af-orbit o1"></span>
+            <span class="af-orbit o2"></span>
+            <span class="af-core"></span>
+          </button>
+
+          <!-- ==================== 底部悬浮毛玻璃胶囊导航栏 ==================== -->
+          <nav class="bottom-capsule" id="bottomCapsule" aria-label="主导航">
+            <button type="button" class="nav-item active" data-nav="stream">
+              <svg class="geo-svg" viewBox="0 0 24 24"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="15.5" y2="12"/><line x1="4" y1="17.5" x2="12" y2="17.5"/><circle cx="18.5" cy="17.5" r="2"/></svg>
+              <span>星轨</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="vault">
+              <svg class="geo-svg" viewBox="0 0 24 24"><polygon points="12 3.5 20.5 8 12 12.5 3.5 8 12 3.5"/><polyline points="3.5 12.5 12 17 20.5 12.5"/><polyline points="3.5 17 12 21.5 20.5 17"/></svg>
+              <span>星库</span>
+            </button>
+
+            <!-- 中央 ✦ 引力捕星球（轻点速记，长按 0.15s 直接语音捕星） -->
+            <button type="button" class="capture-orb-btn" id="captureOrbBtn" aria-label="轻点速记，长按语音捕星">
+              <span class="cob-corona"></span>
+              <span class="cob-ring"></span>
+              <span class="cob-star">✦</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="cosmos">
+              <svg class="geo-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.8"/><circle cx="5.2" cy="6.2" r="1.5"/><circle cx="18.8" cy="7.5" r="1.5"/><circle cx="17.2" cy="18.2" r="1.5"/><line x1="6.6" y1="7.3" x2="9.8" y2="10"/><line x1="17.4" y1="8.4" x2="14.4" y2="10.4"/><line x1="16" y1="17" x2="13.8" y2="14.3"/></svg>
+              <span>星图</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="spark">
+              <svg class="geo-svg" viewBox="0 0 24 24"><circle cx="6.5" cy="12" r="2.1"/><circle cx="17.5" cy="12" r="2.1"/><circle cx="12" cy="12" r="8.2" stroke-dasharray="2.4 2.6"/><line x1="8.8" y1="12" x2="15.2" y2="12"/></svg>
+              <span>灵感</span>
+            </button>
+          </nav>
+
+          <!-- ==================== 浮层 1：长按语音捕星半屏镜片 ==================== -->
+          <div class="voice-sheet hidden" id="voiceSheet" aria-live="polite">
+            <div class="vs-arc"></div>
+            <div class="vs-top mono">
+              <span>MOTE // VOICE CAPTURE</span>
+              <span id="voiceTimer">00:00.0</span>
+            </div>
+            <div class="vs-transcript" id="voiceTranscript">正在倾听你的灵感闪念…</div>
+            <canvas id="voiceWaveCanvas" class="voice-wave-canvas" width="330" height="72"></canvas>
+            <div class="vs-cancel-zone mono" id="voiceCancelZone">松手坍缩飞入灵动岛 · 上滑取消</div>
+          </div>
+
+          <!-- ==================== 浮层 2：极速落笔 / 原生分享半屏镜片 ==================== -->
+          <div class="sheet-backdrop hidden" id="captureBackdrop">
+            <div class="optical-sheet capture-sheet" id="captureSheet">
+              <div class="sheet-glow-arc"></div>
+              <div class="sheet-handle"></div>
+              <div class="cs-head">
+                <span class="mono cs-mode-tag" id="csModeTag">QUICK CAPTURE // 1 步极速落笔</span>
+                <span class="mono cs-draft-badge" id="csDraftBadge">300MS 防丢就绪</span>
+              </div>
+
+              <!-- 原生分享模拟来源条（仅模拟分享时显示） -->
+              <div class="share-source-pill hidden" id="shareSourcePill">
+                <span class="mono ssp-domain" id="sspDomain">mp.weixin.qq.com · 离线快照防 404</span>
+                <div class="ssp-title" id="sspTitle">长文标题</div>
+              </div>
+
+              <div class="cs-editor-wrap">
+                <div class="wikilink-suggest hidden" id="wikilinkSuggest"></div>
+                <textarea id="captureTextarea" rows="4" placeholder="记下此刻的想法… 输入 [[ 联想双链，# 添加标签，超过 150 字自动触发四段提炼"></textarea>
+              </div>
+
+              <div class="cs-toolbar">
+                <div class="cs-quick-tools mono">
+                  <button type="button" class="cs-chip" id="csInsertLink">[[双链]]</button>
+                  <button type="button" class="cs-chip" id="csInsertTag">#标签</button>
+                  <button type="button" class="cs-chip" id="csFillLongText">粘贴长文示例</button>
+                </div>
+                <button type="button" class="cs-submit-btn" id="csSubmitBtn">
+                  <span>入轨</span>
+                  <svg class="geo-svg xs" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 浮层 3：星卡精读舱（AI 提炼 vs 手写思考物理隔离） ==================== -->
+          <div class="detail-overlay hidden" id="detailOverlay">
+            <div class="detail-topbar">
+              <button type="button" class="glass-icon-btn sm" id="closeDetailBtn" aria-label="返回星轨">
+                <svg class="geo-svg xs" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <span class="mono dt-coord" id="dtCoord">ORBIT // 认知科学</span>
+              <div class="dt-actions">
+                <button type="button" class="glass-pill-btn mono accent" id="pinchCollapseBtn" title="320ms 原地坍缩进星图">
+                  <svg class="geo-svg xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M4 4l4.5 4.5M20 4l-4.5 4.5M4 20l4.5-4.5M20 20l-4.5-4.5"/></svg>
+                  <span>坍缩入星图</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="detail-scroll" id="detailScroll">
+              <div class="detail-header-block">
+                <div class="dh-badges mono" id="detailBadges"></div>
+                <h2 class="dh-title" id="detailTitle">星卡标题</h2>
+                <div class="dh-meta mono" id="detailMeta"></div>
+              </div>
+
+              <!-- 上半舱：AI 提炼区 -->
+              <section class="ai-distill-chamber" id="aiDistillChamber">
+                <div class="chamber-head mono">
+                  <span>✦ AI DISTILLED</span>
+                  <button type="button" class="chamber-action" id="redictillBtn">重新提炼</button>
+                </div>
+                <div class="ai-takeaway" id="detailTakeaway"></div>
+                <ul class="ai-outline" id="detailOutline"></ul>
+                <div class="ai-disclaimer mono">AI 提炼仅供辅助速览，点击 [锚点] 核对原件切片</div>
+              </section>
+
+              <!-- 下半舱：用户手写思考与批注区（物理隔离，永不被 AI 覆盖） -->
+              <section class="my-notes-chamber">
+                <div class="chamber-head mono">
+                  <span>✎ MY NOTES · 永久受保护</span>
+                  <span id="noteSaveStatus">已同步</span>
+                </div>
+                <textarea id="detailNotesInput" class="my-notes-textarea" rows="4" placeholder="写下你的个人思考、反驳或 [[双链]]… 自动毫秒级防丢保存"></textarea>
+              </section>
+
+              <!-- 双向引力星轨关联区 -->
+              <section class="bilink-chamber">
+                <div class="chamber-head mono">
+                  <span>GRAVITY BI-LINKS · 引力双链</span>
+                  <span id="detailLinkCount">0 条</span>
+                </div>
+                <div class="bilink-list" id="detailBilinkList"></div>
+              </section>
+
+              <!-- 底部动作栏 -->
+              <div class="detail-footer-actions">
+                <button type="button" class="lens-btn" id="detailInternalizeBtn">✓ 标记已内化</button>
+                <button type="button" class="lens-btn" id="detailCollideBtn">送入双星对撞</button>
+                <button type="button" class="lens-btn" id="detailPinBtn">置顶星卡</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 浮层 4：原件溯源切片核验卡 ==================== -->
+          <div class="sheet-backdrop hidden" id="sourceBackdrop">
+            <div class="optical-sheet source-sheet">
+              <div class="sheet-glow-arc"></div>
+              <div class="sheet-handle"></div>
+              <div class="mono ss-anchor-tag" id="sourceAnchorTag">L0 SOURCE ASSET // [P.14]</div>
+              <h3 class="ss-heading" id="sourceHeading">原件只读切片核验</h3>
+              <blockquote class="ss-quote" id="sourceQuote"></blockquote>
+              <div class="ss-foot">
+                <span class="mono muted">防 404 私有离线快照 · 原文零幻觉对齐</span>
+                <button type="button" class="lens-btn primary" id="closeSourceBtn">返回精读</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 浮层 5：知微管家 Agent & Diff 预览镜片 ==================== -->
+          <div class="sheet-backdrop hidden" id="agentBackdrop">
+            <div class="optical-sheet agent-sheet">
+              <div class="sheet-glow-arc"></div>
+              <div class="sheet-handle"></div>
+              <div class="as-head">
+                <div>
+                  <span class="mono muted">BUTLER AGENT // DRY-RUN DIFF LENS</span>
+                  <h3>知微管家</h3>
+                </div>
+                <button type="button" class="glass-icon-btn sm" id="closeAgentBtn" aria-label="关闭管家">×</button>
+              </div>
+
+              <div class="agent-quick-row">
+                <button type="button" class="aq-pill" data-agent="organize">智能整理归类 (Diff)</button>
+                <button type="button" class="aq-pill" data-agent="bilinks">扫描隐藏双链 (Diff)</button>
+                <button type="button" class="aq-pill" data-agent="outline">导出树状大纲</button>
+                <button type="button" class="aq-pill" data-agent="viewpoints">带出处观点汇编</button>
+              </div>
+
+              <div class="agent-stream" id="agentStream"></div>
+
+              <form class="agent-input-bar" id="agentForm">
+                <input type="text" id="agentInput" placeholder="输入整理、汇总或跨库检索指令…" autocomplete="off" />
+                <button type="submit" class="agent-send-btn mono">执行</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- ==================== 浮层 6：全局引力查找 (⌘K / 下拉唤起) ==================== -->
+          <div class="search-overlay hidden" id="searchOverlay">
+            <div class="so-header">
+              <div class="so-input-pill">
+                <svg class="geo-svg xs" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.8"/><line x1="16.2" y1="16.2" x2="20.5" y2="20.5"/></svg>
+                <input type="text" id="omniSearchInput" placeholder="自然语言模糊查找星卡、标签或切片…" autocomplete="off" />
+                <button type="button" class="so-clear hidden" id="soClearBtn">×</button>
+              </div>
+              <button type="button" class="so-cancel" id="closeSearchBtn">取消</button>
+            </div>
+            <div class="so-results" id="omniSearchResults"></div>
+          </div>
+
+          <!-- ==================== 浮层 7：Face ID 私密暗盒 ==================== -->
+          <div class="sheet-backdrop hidden" id="darkBoxBackdrop">
+            <div class="optical-sheet darkbox-sheet">
+              <div class="sheet-glow-arc"></div>
+              <div class="sheet-handle"></div>
+              <div class="db-scanner" id="dbScanner">
+                <div class="db-scan-ring"></div>
+                <svg class="geo-svg db-face-icon" viewBox="0 0 24 24">
+                  <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+                  <line x1="9" y1="9.5" x2="9" y2="11"/>
+                  <line x1="15" y1="9.5" x2="15" y2="11"/>
+                  <path d="M12 9.5v3.2h-1"/>
+                  <path d="M9.2 15.2c.8.9 1.8 1.3 2.8 1.3s2-.4 2.8-1.3"/>
+                </svg>
+              </div>
+              <div class="mono db-status" id="dbStatus">PRIVATE VAULT // FACE ID LOCKED</div>
+              <h3 class="db-title" id="dbTitle">私密暗盒已物理隐身</h3>
+              <p class="db-desc" id="dbDesc">暗盒内星卡对常规列表、桌面小组件与 AI 管家完全隔离，反向链接标题自动掩码为 [私密星体]。</p>
+              <div class="db-secret-list hidden" id="dbSecretList"></div>
+              <div class="db-actions">
+                <button type="button" class="lens-btn primary" id="unlockDarkBoxBtn">验证 Face ID 解锁</button>
+                <button type="button" class="lens-btn" id="closeDarkBoxBtn">收起</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 浮层 8：AI 引擎、真机语音与数据备份设置 ==================== -->
+          <div class="sheet-backdrop hidden" id="settingsBackdrop">
+            <div class="optical-sheet settings-sheet">
+              <div class="sheet-glow-arc"></div>
+              <div class="sheet-handle"></div>
+              <div class="as-head">
+                <div>
+                  <span class="mono muted" id="settingsAiBadge">ENGINE // LOCAL HEURISTIC</span>
+                  <h3>引擎与设备设置</h3>
+                </div>
+                <button type="button" class="glass-icon-btn sm" id="closeSettingsBtn" aria-label="关闭设置">×</button>
+              </div>
+
+              <div class="settings-scroll">
+                <div class="settings-section">
+                  <label class="settings-label mono" for="aiEndpointInput">AI 服务接口地址</label>
+                  <input type="url" class="settings-input mono" id="aiEndpointInput" placeholder="填入你部署的 Worker 地址" autocomplete="off" />
+                  <label class="settings-label mono" for="aiPasscodeInput">服务校验码（可选）</label>
+                  <input type="text" class="settings-input mono" id="aiPasscodeInput" placeholder="如服务端启用了校验码则填写" autocomplete="off" />
+                  <div class="settings-btn-row">
+                    <button type="button" class="lens-btn primary" id="testAiBtn">保存并测试连通</button>
+                    <button type="button" class="lens-btn" id="clearAiBtn">切回本地引擎</button>
+                  </div>
+                  <div class="settings-hint" id="aiTestResult">未配置云端中转时，自动使用本地即时提炼引擎，离线也能零阻塞记星卡。</div>
+                </div>
+
+                <div class="settings-section">
+                  <div class="settings-toggle-row">
+                    <div>
+                      <div class="st-title">真机麦克风语音识别</div>
+                      <div class="st-sub">长按底部 ✦ 调用浏览器实时语音转写，不支持时自动降级演示</div>
+                    </div>
+                    <button type="button" class="ctrl-pill mono active" id="realVoiceToggleBtn">ON</button>
+                  </div>
+                </div>
+
+                <div class="settings-section">
+                  <div class="settings-label mono">DATA VAULT // 本地星库备份</div>
+                  <div class="settings-btn-row">
+                    <button type="button" class="lens-btn" id="exportBackupBtn">导出 JSON 备份</button>
+                    <button type="button" class="lens-btn" id="importBackupBtn">导入恢复星库</button>
+                    <input type="file" id="importBackupFile" accept=".json,application/json" class="hidden" />
+                  </div>
+                </div>
+
+                <div class="pwa-tip-card" id="pwaInstallTip">
+                  <div class="mono pwa-tip-badge">INSTALL TO IPHONE // 装入主屏幕</div>
+                  <p>在 iPhone Safari 打开部署后的网址，点底部「分享」→「添加到主屏幕」，即可全屏无地址栏离线使用知微。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- iOS 底部 Home Indicator -->
+          <div class="home-indicator" aria-hidden="true"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

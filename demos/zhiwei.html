@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知微 Mote · AI 随身速记与知识星图交互演示</title>
+<style>
+:root{
+  --page:#ffffff;--bg2:#fcfafc;--card:#ffffff;--line:rgba(31,14,23,.13);--line2:rgba(31,14,23,.24);
+  --ink:#1f0e17;--grey:#8c7a84;--muted:#b3a3ab;
+  --pink:#ff3d8b;--rose:#ff8fb8;--blush:#fff0f5;
+  --ok:#059669;
+  --sans:"Inter","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Noto Sans SC",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.pink{color:var(--pink)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:58px;gap:18px}
+.back{font-family:var(--mono);font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);transition:border-color .2s;white-space:nowrap}
+.back:hover{border-color:var(--ink)}
+.logo{font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav .links{display:flex;gap:22px;margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--grey)}
+nav .links a:hover{color:var(--ink)}
+.gh{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--ink);border-radius:999px;font-family:var(--mono);font-size:12.5px;transition:background .2s,color .2s;white-space:nowrap}
+.gh:hover{background:var(--ink);color:#fff}
+
+header.hero{padding:64px 0 36px;border-bottom:1px solid var(--line);background:radial-gradient(60% 90% at 85% 20%,var(--blush) 0%,#fff 70%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:#d81b60;margin-bottom:14px}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--pink)}
+h1{font-size:clamp(30px,4.5vw,48px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.lead{font-size:17px;color:var(--grey);max-width:700px}
+
+section{padding:52px 0 72px;position:relative}
+h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacing:-.015em;margin-bottom:10px}
+
+/* 在线体验：手机框 + 右侧引导 */
+.app-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:26px;align-items:start}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:34px 20px 26px;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:radial-gradient(55% 60% at 50% 38%,#ffe1ec 0%,rgba(255,225,236,0) 70%),linear-gradient(160deg,#fff8fa,#fff0f5)}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(31,14,23,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,14,23,.045) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(70% 70% at 50% 45%,#000 30%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 45%,#000 30%,transparent 100%)}
+.phone{position:relative;width:min(100%,392px);height:min(820px,calc(100vh - 120px));height:min(820px,calc(100dvh - 120px));min-height:600px;border-radius:54px;padding:11px;
+  background:linear-gradient(145deg,#4a4246,#1b171a 40%,#2c272a 70%,#141113);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),0 50px 90px -40px rgba(122,18,64,.5),0 20px 40px -26px rgba(31,14,23,.45)}
+.phone iframe{display:block;width:100%;height:100%;border:0;border-radius:44px;background:#030305}
+.stage-bar{position:relative;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{font-family:var(--mono);font-size:12.5px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+
+.side{display:grid;gap:16px;position:sticky;top:80px}
+.capc{background:#fff;border:1px solid rgba(255,61,139,.4);border-radius:14px;padding:20px;box-shadow:0 20px 44px -28px rgba(255,61,139,.3)}
+.ctag{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#fff;background:var(--pink);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.capc h4{font-size:17px;margin-bottom:8px;line-height:1.4}
+.capc p{font-size:13.5px;color:var(--grey);line-height:1.7}
+.capc .mx{margin-top:14px;background:var(--blush);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.capc .mx .r{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.capc .mx .r em{font-style:normal;color:var(--pink);font-weight:700;white-space:nowrap}
+.steps{list-style:none;display:grid;gap:8px;margin-top:12px}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;transition:all .3s}
+.steps li .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 11.5px var(--mono);border:1px solid var(--line2);color:var(--grey);transition:all .3s}
+.steps li b{display:block;font-size:14px}
+.steps li span{color:var(--grey);font-size:12.5px}
+.steps li.cur{border-color:rgba(255,61,139,.55);background:rgba(255,61,139,.07);transform:translateX(-2px)}
+.steps li.cur .n{background:var(--pink);border-color:var(--pink);color:#fff}
+.steps li.done .n{background:#ecfdf5;border-color:#a7f3d0;color:var(--ok)}
+.steps li.done .n::before{content:"✓"}.steps li.done .n i{display:none}
+.live{display:flex;align-items:center;gap:8px;margin-top:12px;font:12px var(--mono);color:#c2185b}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 rgba(255,61,139,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,61,139,0)}100%{box-shadow:0 0 0 0 rgba(255,61,139,0)}}
+
+/* 交互拆解 */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.fc{background:#fff;border:1px solid var(--line);padding:22px;position:relative}
+.fc .t{font:600 12px var(--mono);color:#d81b60;letter-spacing:.04em}
+.fc b{display:block;margin:8px 0 6px;font-size:17px}
+.fc p{color:var(--grey);font-size:14px;line-height:1.7}
+.fc .k{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.fc .k span{font:11.5px var(--mono);padding:2px 9px;border-radius:99px;background:var(--blush);color:#c2185b}
+
+.safe{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.safe>div{background:#fff;border:1px solid var(--line);padding:20px;font-size:14px}
+.safe b{display:block;margin:8px 0 4px;font-size:15.5px}
+.safe p{color:var(--grey);line-height:1.65}
+
+@media (max-width:1000px){.app-layout{grid-template-columns:1fr}.side{position:static;grid-template-columns:1fr 1fr}.safe{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr}}
+@media (max-width:680px){nav .links{display:none}.gh{display:none}header.hero{padding:44px 0 28px}.stage{padding:18px 10px 18px;border-radius:12px}
+  .phone{width:100%;height:min(760px,calc(100dvh - 140px));min-height:540px;border-radius:40px;padding:8px}.phone iframe{border-radius:33px}
+  .side{grid-template-columns:1fr}.safe{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="back" href="../index.html#vibecoding">← 返回 Meira 个人站</a>
+    <span class="logo">知微 Mote · AI 随身速记</span>
+    <div class="links">
+      <a href="#app">在线体验</a>
+      <a href="#flow">交互拆解</a>
+      <a href="#safe">边界设计</a>
+    </div>
+    <a class="gh" href="https://github.com/shirleyzhou421-spec/zhiwei" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI QUICK NOTE · EVENT HORIZON · 可直接上手</div>
+    <h1>按住说出灵感，<span class="pink">松手飞进灵动岛。</span></h1>
+    <p class="lead">知微是一款 AI 随身速记与知识星图。下面是真实可用的网页版：长按 ✦ 记下一条闪念，看它坍缩进灵动岛，再作为一颗新星点亮在星轨里。数据只存在你自己的浏览器里。</p>
+  </div>
+</header>
+
+<section id="app">
+  <div class="wrap">
+    <h2>在手机框里直接上手</h2>
+    <p class="lead">跟着右侧三步走一遍；底部的星库、星图和双星对撞也都能点。手机上可以点「全屏打开」，再「添加到主屏幕」当 App 用。</p>
+
+    <div class="app-layout">
+      <div class="stage">
+        <div class="phone"><iframe id="app-frame" src="zhiwei/" title="知微 Mote 在线体验" allow="microphone; clipboard-write"></iframe></div>
+        <div class="stage-bar">
+          <a class="btn pri" href="zhiwei/" target="_blank" rel="noopener">全屏打开 ↗</a>
+          <button class="btn" type="button" id="resetBtn">↻ 恢复示例数据</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="capc">
+          <span class="ctag">三步体验</span>
+          <h4>从一闪念，到一颗新星</h4>
+          <ol class="steps" id="steps">
+            <li class="cur"><span class="n"><i>01</i></span><div><b>长按底部 ✦</b><span>按住说话；不方便出声就轻点，改用文字速记</span></div></li>
+            <li><span class="n"><i>02</i></span><div><b>松手，坍缩进灵动岛</b><span>光子流线飞向顶部，岛里显示 AI 提炼进度</span></div></li>
+            <li><span class="n"><i>03</i></span><div><b>点亮新星轨</b><span>新卡片带 NEW 标记，并自动连上相关的星</span></div></li>
+          </ol>
+          <div class="live"><i></i><span id="liveText">等待你按下 ✦</span></div>
+        </div>
+        <div class="capc" id="tabCard">
+          <span class="ctag" id="tabTag">当前页 · 星轨</span>
+          <h4 id="tabTitle">时间流里的每一颗星</h4>
+          <p id="tabDesc">顶部的日食星盘显示星卡数量和双链数，下面按时间排开；左右滑动卡片可以置顶或标记已内化。</p>
+          <div class="mx" id="tabMx"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="flow" style="padding-top:10px">
+  <div class="wrap">
+    <div class="eyebrow">交互拆解 · 3 秒闭环</div>
+    <h2>记下来，只需要一个动作</h2>
+    <div class="flow">
+      <div class="fc"><span class="t">01 · t = 0s</span><b>长按速记</b><p>按住 ✦ 约 0.2 秒进入收音，底部浮出声波，上滑取消，松手提交。浏览器没给麦克风权限时，会用一段示例口述把流程走完；想自己写，就轻点 ✦ 打字。</p><div class="k"><span>长按 180ms</span><span>上滑取消</span><span>轻点打字</span></div></div>
+      <div class="fc"><span class="t">02 · t + 1.2s</span><b>坍缩飞入灵动岛</b><p>松手后，这条闪念化成光子流线飞向顶部的灵动岛，岛里实时显示提炼进度，不用盯着一个转圈的加载图标干等。</p><div class="k"><span>光子坍缩</span><span>进度可见</span><span>灵动岛反馈</span></div></div>
+      <div class="fc"><span class="t">03 · t + 3.0s</span><b>点亮新星轨</b><p>提炼完成，新卡片出现在星轨顶部并带上 NEW 标记，按语义连到已有的星；超过 150 字的长文会走四段式提炼。</p><div class="k"><span>自动成卡</span><span>语义双链</span><span>四段式提炼</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="safe" style="padding-top:10px">
+  <div class="wrap">
+    <div class="eyebrow">本地优先 · 克制边界</div>
+    <h2>先保证不打扰、不越界，再谈智能</h2>
+    <div class="safe">
+      <div><span>💾</span><b>本地优先</b><p>不登录、不配置密钥也能完整使用，星卡只存在你自己的浏览器里。</p></div>
+      <div><span>🔑</span><b>密钥不进前端</b><p>云端提炼走自己的 AI 中转接口，代码里不写任何密钥；没配置就用本地规则。</p></div>
+      <div><span>🪐</span><b>链接有上限</b><p>单张星卡最多 3 条硬链接，避免知识图谱长成一团毛线。</p></div>
+      <div><span>🧭</span><b>改动先预览</b><p>知微管家批量归类、扫描双链前，先给出变更预览，确认后才真正改动，改完 5 秒内还能撤销。</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const frame=document.getElementById('app-frame');
+  const steps=[...document.querySelectorAll('#steps li')];
+  const liveText=document.getElementById('liveText');
+  const TABS={
+    stream:{tag:'星轨',title:'时间流里的每一颗星',desc:'顶部的日食星盘显示星卡数量和双链数，下面按时间排开；左右滑动卡片可以置顶或标记已内化。',mx:[['新卡标记','NEW'],['单卡硬链接','≤ 3 条']]},
+    vault:{tag:'星库',title:'按轨道归档的星库',desc:'星卡按轨道自动归档；不想被看到的内容，可以收进上锁的私密暗盒。',mx:[['归档方式','按轨道'],['私密内容','暗盒']]},
+    cosmos:{tag:'星图',title:'整片知识星盘',desc:'所有星卡和它们之间的双链画成一张星图，可以拖拽星体、双击缩放。',mx:[['操作','拖拽 · 双击缩放'],['连线','语义双链']]},
+    spark:{tag:'灵感',title:'双星对撞：把两颗星放在一起',desc:'随机挑两颗跨领域的星卡对撞，看看能不能碰出新的灵感。',mx:[['用法','随机对撞'],['目的','跨领域找灵感']]}
+  };
+  let step=0,lastTab='';
+  function render(text){
+    steps.forEach((li,i)=>{li.classList.toggle('done',i<step);li.classList.toggle('cur',i===step);});
+    if(text)liveText.textContent=text;
+  }
+  function setStep(n,text){step=Math.max(step,n);render(text);}
+  function setTab(k){
+    const t=TABS[k];if(!t||k===lastTab)return;lastTab=k;
+    document.getElementById('tabTag').textContent='当前页 · '+t.tag;
+    document.getElementById('tabTitle').textContent=t.title;
+    document.getElementById('tabDesc').textContent=t.desc;
+    document.getElementById('tabMx').innerHTML=t.mx.map(([a,b])=>`<div class="r"><span>${a}</span><em>${b}</em></div>`).join('');
+  }
+  setTab('stream');
+  function watch(){
+    let d;try{d=frame.contentDocument;}catch(e){return;}
+    if(!d||!d.body)return;
+    const voice=d.getElementById('voiceSheet'),cap=d.getElementById('captureBackdrop');
+    const isl=d.getElementById('dynamicIsland'),di=d.getElementById('diText'),pct=d.getElementById('diPct');
+    const tab=d.querySelector('.nav-item.active[data-nav]');
+    if(tab)setTab(tab.dataset.nav);
+    const txt=di?di.textContent.trim():'';
+    const voiceOn=voice&&!voice.classList.contains('hidden');
+    const capOn=cap&&!cap.classList.contains('hidden');
+    if(voiceOn){if(step>=3){step=0;}render('正在收音… 松手提交，上滑取消');return;}
+    if(isl&&isl.classList.contains('loading')){setStep(1,(txt||'AI 提炼中')+(pct&&!pct.classList.contains('hidden')?' '+pct.textContent:''));return;}
+    if(isl&&isl.classList.contains('expanded')&&/新星点亮|已织就|入轨/.test(txt)){setStep(3,'✓ '+txt);return;}
+    if(capOn&&step<1){render('文字速记：写完点「入轨」');}
+  }
+  setInterval(watch,250);
+  frame.addEventListener('load',()=>{step=0;render('等待你按下 ✦');lastTab='';setTab('stream');});
+  document.getElementById('resetBtn').addEventListener('click',()=>{
+    try{const s=frame.contentWindow.localStorage;Object.keys(s).filter(k=>/^mote_/.test(k)).forEach(k=>s.removeItem(k));}catch(e){}
+    frame.src='zhiwei/?r='+Date.now();
+  });
+})();
+</script>
+</body>
+</html>

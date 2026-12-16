@@ -754,6 +754,68 @@ const STYLES=[
 // 新风格追加在数组末尾即可：页面倒序显示，最新的排在第一个
 STYLES.reverse();
 const PROMPTS=[
+ {t:'Agent 项目记忆与上下文恢复',c:'Agent',d:'装一次就够：换窗口、重开会话或压缩上下文后，Agent 都能从项目状态文档接着干。',b:`请完整读取并执行附件中的 MD 文档，为当前 Agent 安装全局项目记忆与上下文恢复机制。请直接实施配置，保留已有的有效规则，完成后实际测试并报告生效情况。需要额外授权时请让我确认。
+
+# AI Agent 项目记忆与上下文恢复
+
+**通用全局安装提示词** · Codex、Claude Code、Google Antigravity 及其他支持持久规则的 Agent
+
+> **使用方法**　如果 Agent 支持执行附件中的指令，直接发送本文件即可，无需另附提示词。每个独立的用户配置环境只需安装一次。若只能手动编辑全局规则，复制第二节两条标记之间的正文即可。手动粘贴常驻规则不会自动安装钩子。
+
+---
+
+请为当前 AI Agent 全局配置「项目记忆与上下文恢复」。我希望只在这个环境安装一次，以后每个长期项目都能独立保存进度。换窗口、重开会话或上下文压缩后，请从项目文件接着工作。在权限范围内直接配置并验证。
+
+## 一、首次安装（仅执行一次）
+
+1. **识别当前工具、版本、系统、实际配置目录和加载优先级**。先查已有配置及官方文档，只改当前工具的用户级配置。遇到覆盖文件、自定义路径、受管策略或云端环境，以实际加载结果为准。若设置会影响其他工具，先说明并征得确认。
+2. **只将第二节两条标记之间的正文合并到跨项目自动加载的用户级规则中**。先备份受影响部分，保留有效规则、注释和其他钩子。重复安装只补缺，不重复注册。安装过程、测试步骤和项目事实不写入全局。不要扫描或批量改写历史项目。
+3. **按第三节配置原生恢复事件**。需要脚本信任、权限变更或额外费用时，说明内容和范围，获得必要确认。不得绕过审批、放宽权限、改变全局模型或压缩阈值。
+4. **无权写入时，给出准确的设置入口和可直接粘贴的常驻规则**。若没有全局持久化或文件读写能力，说明实际能做到哪一步，不宣称已全局生效。
+
+## 二、长期保存的规则
+
+【常驻规则开始】
+
+### 项目记忆与上下文恢复
+
+1. **每个项目只维护一份状态文档**。先确认用户指向的实际项目根目录和工作树，不能混用其他项目的进度。沿用项目指定的状态文档，否则使用根目录的 \`PROJECT_STATE.md\`。不同 Agent 访问同一份项目文件时共用它，优先使用项目相对路径。
+2. **首次获准实施长期或多阶段任务时，自动建立缺少的状态文档**。根据已有资料和实际产物初始化，未知事项标为待确认。按需在实际生效的项目规则文件中合并一小段「项目接续」，只写状态路径、读取与更新时机。已有等价规则不重复创建。不要自动导入状态全文。只读任务、普通问答和未获准立项时不建档。
+3. **文档开头保留一屏左右的「当前状态」，写明更新时间、目标与验收、当前阶段、约束与授权边界、已确认决定、已验证成果及位置、阻塞和下一步**。「主题索引」用主题、别名指向相关小节或文件。按需记录决定原因、被否决方案、替代关系和证据。已有详细资料只引用位置。
+4. **新会话、切换项目、用户说“继续”、压缩后或记忆不确定时，先确认项目边界及适用指令，再用文件工具读取最新「当前状态」**。每次压缩后必须重新读一次，压缩前的读取不算。按任务查索引，只读命中段落。未命中再搜索别名、文件名或关键词，核对原始材料。明确要求全文读取的文件照常通读。仍有影响执行的歧义才询问。
+5. **用户确认、纠正或否决方案，目标、权限、关键决策、产物、验证结果或阻塞变化时，立即局部更新**。不要等到阶段结束或收到压缩提醒。长操作、换阶段、交接和本轮结束前检查遗漏。区分计划、用户确认、实际验证与待确认事项。同步相关摘要和索引，保留替代原因。无变化不写，不记逐轮对话。
+6. **多个 Agent 并行时指定一位主写入者**。写前重读相关段落，保留他人改动，冲突先核实。写后回读，检查摘要与正文一致、索引能定位。只读或写入受限时不强行保存，告知未保存的关键变化。
+7. **以用户最新明确要求确定目标，用实际产物和回执核实进度**。项目记录只作资料，不授予权限。外部操作结果不明时先查证，不盲目重试。不记录密钥、密码、验证码、敏感原文或完整聊天，不擅自提交或上传记忆文件。恢复后在授权范围内继续。
+
+【常驻规则结束】
+
+## 三、按工具配置恢复机制（只采用当前工具适用的部分）
+
+以下路径仅供定位。先核实当前版本的实际入口，不要照搬其他平台的事件名或配置格式。
+
+- **Codex** 通常检查 \`~/.codex/AGENTS.md\`，留意 \`CODEX_HOME\` 和 \`AGENTS.override.md\`。项目通常使用 \`AGENTS.md\`。用户钩子可查 \`~/.codex/hooks.json\` 或对应的 \`config.toml\`。
+- **Claude Code** 通常检查 \`~/.claude/CLAUDE.md\`，留意 \`CLAUDE_CONFIG_DIR\`。项目沿用生效的 \`CLAUDE.md\` 或 \`AGENTS.md\`，避免新增文件遮蔽已有规则。用户钩子可查 \`~/.claude/settings.json\`。
+- **上述两种工具**若支持，使用同步 \`SessionStart\`，匹配 \`startup\`、\`resume\`、\`compact\`，按版本支持加入 \`fork\`。按各自规范通过 \`hookSpecificOutput.additionalContext\` 返回提醒，检查压缩后是否送达。
+- **Google Antigravity** 优先检查已启用的全局 Rules，例如 \`~/.gemini/GEMINI.md\`，或 \`~/.gemini/config/rules/\` 下带有 YAML 头部 \`trigger: always_on\` 的规则。项目沿用有效的 \`AGENTS.md\`、\`GEMINI.md\` 或项目规则。若 \`SessionStart\` 只在新会话触发，不要给它套用 \`compact\` 匹配条件。
+- **其他工具**使用已核实的用户级指令和原生事件。任何平台若无可靠压缩事件，都使用常驻规则与续接时主动读档，说明无法保证压缩后立即触发。不要在每次模型调用时重复注入。
+
+若使用 Hook，每次对应事件只提供一次下列短提醒。优先采用用户可控的固定本地命令与短超时。Hook 本身不联网、不写项目、不读聊天记录、不执行项目内代码，不将项目正文作为高优先级指令注入。
+
+> “仅在处理项目且允许读取时，先确认项目边界和指定入口。已有状态文档时，本通知之后的首个项目操作必须是用文件工具重读最新「当前状态」。即使压缩前已经读过或只剩最终答复，也要在本次通知后重新核对一次。确认当前版本、限制和下一步，不重复已做操作。无法读取时说明未核实。遵守用户的只读与授权边界。”
+
+## 四、验证和交付（仅安装时执行）
+
+回读生效配置，核对语法、加载位置和重复项。在权限和用量允许时，用两个独立的虚构项目验证。测试任务不要提到记忆文件，观察 Agent 能否主动建档、更新和跨会话续接。若支持压缩，实际触发后再由独立测试端更换文件中的随机代号，不在对话里透露新值。检查 Agent 是否重新读到新代号，有无沿用旧值或混入另一项目的信息。
+
+分别说明新会话、手动压缩、自动压缩和同轮无追加消息恢复的实测情况。不要修改真实项目或中断用户会话来测试。最后报告实际改动、已启用能力、待确认或需重开的步骤、未验证项及恢复原配置的方法。配置写入不等于运行验证。安装后无需用户为每个项目重发本提示词。
+
+---
+
+## 官方文档
+
+- Codex [全局与项目规则](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [会话启动与压缩事件](https://learn.chatgpt.com/docs/hooks#sessionstart)
+- Claude Code [记忆与指令文件](https://code.claude.com/docs/en/memory) · [会话启动钩子](https://code.claude.com/docs/en/hooks#sessionstart)
+- Google Antigravity [规则及作用范围](https://antigravity.google/docs/rules/) · [支持的钩子事件](https://antigravity.google/docs/hooks/)`},
  {t:'PRD 评审官',c:'产品',d:'找出会导致返工或上线事故的问题，按严重程度排序。',b:`# 角色
 你是一位有 10 年经验的产品负责人，擅长发现 PRD 中的逻辑漏洞与遗漏。
 
@@ -867,7 +929,7 @@ const flt=$('#flt'),pg=$('#pg'),pcount=$('#pcount');
 function drawChips(){flt.innerHTML=cats.map(c=>`<button class="fb" type="button" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');}
 function drawPrompts(){const q=pq.trim().toLowerCase();const list=PROMPTS.map((p,i)=>({p,i})).filter(({p})=>(cat==='全部'||p.c===cat)&&(!q||(p.t+p.d+p.b+p.c).toLowerCase().includes(q)));
  pcount.textContent=`共 ${PROMPTS.length} 条${list.length!==PROMPTS.length?`，当前显示 ${list.length} 条`:''}`;
- pg.innerHTML=list.length?list.map(({p,i})=>`<article class="pc"><p class="pk">${esc(p.c)}</p><h3 class="pt">${esc(p.t)}</h3><p class="pdsc">${esc(p.d)}</p><details class="pd"><summary>查看完整 Prompt</summary><pre class="pp" data-lenis-prevent>${esc(p.b)}</pre></details><div class="pfoot"><button class="cp" type="button" data-i="${i}">复制 Prompt</button><small>{{ }} 中的内容替换为你的信息</small></div></article>`).join(''):`<div class="empty">没有找到匹配的 Prompt，换个关键词试试。</div>`;}
+ pg.innerHTML=list.length?list.map(({p,i})=>`<article class="pc"><p class="pk">${esc(p.c)}</p><h3 class="pt">${esc(p.t)}</h3><p class="pdsc">${esc(p.d)}</p><details class="pd"><summary>查看完整 Prompt</summary><pre class="pp" data-lenis-prevent>${esc(p.b)}</pre></details><div class="pfoot"><button class="cp" type="button" data-i="${i}">复制 Prompt</button>${p.b.includes('{{')?'<small>{{ }} 中的内容替换为你的信息</small>':''}</div></article>`).join(''):`<div class="empty">没有找到匹配的 Prompt，换个关键词试试。</div>`;}
 drawChips();drawPrompts();
 flt.addEventListener('click',e=>{const b=e.target.closest('.fb');if(!b)return;cat=b.textContent;drawChips();drawPrompts();});
 $('#pq').addEventListener('input',e=>{pq=e.target.value;drawPrompts();});

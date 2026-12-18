@@ -433,7 +433,7 @@ html.rd-lock{overflow:hidden}
 <a class="wm" href="#home">MEIRA</a>
 <nav class="links" aria-label="主导航">
 <a class="ul" href="#home">Home</a>
-<a class="ul" href="#vibecoding">Vibecoding</a>
+<a class="ul" href="#vibecoding">Vibe Coding</a>
 <a class="ul" href="#skills">Skills</a>
 <a class="ul" href="#prompt">Prompt</a>
 <a class="ul" href="#writing">Thoughts</a>
@@ -480,8 +480,8 @@ html.rd-lock{overflow:hidden}
 
 <section class="sec" id="vibecoding" aria-labelledby="h-vc">
 <div class="sh" data-rv>
-<h2 class="h2" id="h-vc">Vibecoding</h2>
-<div class="sd"><p>用自然语言写软件。我把产品经理的判断力和 AI 编程工具结合起来，把一个想法直接做成能打开、能用的东西。这里收录我的 vibe coding 作品。</p></div>
+<h2 class="h2" id="h-vc">Vibe Coding</h2>
+<div class="sd"><p>用自然语言写软件。我把产品经理的判断力和 AI 编程工具结合起来，把一个想法直接做成能打开、能用的东西。这里收录我的 Vibe Coding 作品。</p></div>
 </div>
 <ol class="steps" data-rv>
 <li class="step"><em lang="en">Spec</em><b>写清楚</b><p>先写一页需求：给谁用、在什么场景、怎样算成功。</p></li>
@@ -1003,7 +1003,7 @@ function openPost(i){if(i<0||i>=NP)return;const p=POSTS[i];
 function openWork(i){if(i<0||i>=VIBE.length)return;const w=VIBE[i];
  const links=(w.home?'<a class="rl" href="#home" data-close>回到首页</a>':'')+(w.demo?`<a class="rl pri" href="${esc(w.demo)}" target="_blank" rel="noopener">${DEMO_LABEL} ↗</a>`:'')+(w.gh?`<a class="rl" href="${esc(w.gh)}" target="_blank" rel="noopener">GitHub ↗</a>`:'');
  const live=w.embed?`<figure class="rd-live"><div class="rd-phone"><iframe src="${esc(w.embed)}" title="${esc(w.t)} · 在线体验" loading="lazy" allow="microphone; clipboard-write"></iframe></div><figcaption>直接在上面长按 ✦ 体验 · <a href="${esc(w.demo)}" target="_blank" rel="noopener">新窗口打开 ↗</a></figcaption></figure>`:'';
- showReader('work',i,{bt:`VIBECODING · ${no2(i)} / ${VIBE.length}`,meta:w.cat,title:w.t,sum:w.sub,html:live+fmtBody(w.body),links,unit:'个作品',prev:VIBE[i-1]&&VIBE[i-1].t,next:VIBE[i+1]&&VIBE[i+1].t,hash:'work-'+w.id});}
+ showReader('work',i,{bt:`VIBE CODING · ${no2(i)} / ${VIBE.length}`,meta:w.cat,title:w.t,sum:w.sub,html:live+fmtBody(w.body),links,unit:'个作品',prev:VIBE[i-1]&&VIBE[i-1].t,next:VIBE[i+1]&&VIBE[i+1].t,hash:'work-'+w.id});}
 function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i];
  const fig=x.full?`<figure class="rd-fig full"><div><img src="${esc(x.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图"></div></figure>`;
  showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:x.kw.join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(x.prompt)}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}

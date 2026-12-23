@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff3d8b'/></svg>">
 <title>Meira · 史丽梅 — AI 产品经理</title>
-<meta name="claude:search" content="Personal site of Meira (史丽梅), an AI product manager. A pink glass 3D script wordmark floats over a white, pointer-reactive light field and dissolves into dots on scroll, followed by beliefs and capabilities, a vibe coding portfolio, a skills map with working principles, five AI product case studies with live demos, a prompt library with seven photo style-transfer image prompts shown as before/after pairs plus searchable text prompts with copy buttons, a scroll-driven bookshelf of 20 AI essays with a reader, and an about page with work history. Similar to a designer portfolio or personal homepage.">
+<meta name="claude:search" content="Personal site of Meira (史丽梅), an AI product manager. A pink glass 3D script wordmark floats over a white, pointer-reactive light field and dissolves into dots on scroll, followed by beliefs and capabilities, a vibe coding portfolio, a skills map with working principles, five AI product case studies with live demos, a prompt library with eight photo style-transfer image prompts shown as before/after pairs plus searchable text prompts with copy buttons, a scroll-driven bookshelf of 20 AI essays with a reader, and an about page with work history. Similar to a designer portfolio or personal homepage.">
 <meta name="description" content="我是史丽梅（Meira），AI 产品经理。从界面设计走到智能体落地，专注一件事：把 AI 能力转化为可衡量的业务结果。">
 <script>(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){d.classList.remove('anim')},3500)}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -243,6 +243,10 @@ main{position:relative;z-index:1}
 .svfull{grid-row:1/3}
 .svh img,.svfull img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .svf:hover img{transform:scale(1.035)}
+.svf.fit-contain .svh:first-child{background:#e8eef2}
+.svf.fit-contain .svh:last-child{background:#ff2d8a}
+.svf.fit-contain .svh img{object-fit:contain;object-position:center}
+.svf.fit-contain:hover img{transform:none}
 .svl{position:absolute;left:10px;top:10px;z-index:2;font-family:var(--mono);font-size:11px;line-height:1;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.9);color:var(--ink)}
 .svl.pk{background:var(--pink);color:#fff}
 .svb{padding-top:18px}
@@ -255,6 +259,10 @@ main{position:relative;z-index:1}
 .rd-fig img{display:block;width:100%;height:100%;object-fit:cover}
 .rd-fig.full{grid-template-columns:minmax(0,1fr)}
 .rd-fig.full div{aspect-ratio:3/4;width:min(100%,320px);margin:0 auto}
+.rd-fig.fit-contain div{aspect-ratio:3/4}
+.rd-fig.fit-contain div:first-child{background:#e8eef2}
+.rd-fig.fit-contain div:last-child{background:#ff2d8a}
+.rd-fig.fit-contain img{object-fit:contain;object-position:center}
 .rd-pre{font-family:var(--mono);font-size:13.5px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--blush);padding:20px 22px;color:#3a2230}
 
 /* thoughts: bookshelf archive */
@@ -764,13 +772,26 @@ const STYLES=[
 复古胶片漏光与动态柔焦
 细长流线字体与艺术排版
 仅在下半区主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、杂乱装饰和无意义文字。`},
-  {name:'潮流杂志拼贴',en:'Urban Collage',art:'cine',title:'Urban Glow',kw:['撕纸拼贴','日系动漫','笔刷大字','街头杂志'],full:'media/sv-urban.jpg',before:'x',after:'x',prompt:`3:4 竖版潮流杂志双联插画海报。上半区为真实街头摄影质感，保留原图人物身份、五官、发型、神态、服装与环境氛围，自然光影与真实肤质不精修；下半区为同一人物与场景的精致日系动漫插画，拥有细腻发丝、灵动眼神、清透光影与丰富服装质感。
+  {name:'潮流杂志拼贴',en:'Urban Collage',art:'cine',title:'Urban Glow',kw:['撕纸拼贴','日系动漫','笔刷大字','街头杂志'],before:'media/sv-urban-a.jpg',after:'media/sv-urban-b.jpg',prompt:`请把我上传的这张照片转换成一张独立的「潮流杂志拼贴 / Urban Glow」风格作品，只输出一张成品图，不要拼接合照，不要上下或左右对照，不要保留原照片区域。
 
-上下两区通过倾斜分割线或撕纸边缘自然衔接，左侧设有深色街头排版区与几何色块、手绘线条、网点与胶带装饰。
+整体保持 3:4 竖版或与原图一致的画幅，满幅构图。将人物重绘为精致日系动漫插画，保留原图人物身份、五官、发型、神态、服装、姿态与场景氛围，拥有细腻发丝、灵动眼神、清透光影与丰富服装质感。
 
-主标题"URBAN GLOW"采用倾斜笔刷感粗体英文，颜色根据原图主体服饰、饮品或环境霓虹主色自适应调整；左侧搭配"VOL.07"及精简英文副标，仅在下半区主字群附近以极小字号添加"Prompt by @Meira"。
+画面采用街头杂志拼贴：撕纸边缘、深色排版区、几何色块、手绘线条、网点与胶带装饰。主标题"URBAN GLOW"采用倾斜笔刷感粗体英文，颜色根据原图主体服饰、饮品或环境霓虹主色自适应调整；可搭配精简英文副标。仅在主字群附近以极小字号添加"Prompt by @Meira"。
 
-整体保持原图辨识度，避免廉价卡通、塑料 3D 与乱码。`},
+整体保持原图辨识度，避免廉价卡通、塑料 3D、上下对照、分割线与乱码。`},
+  {name:'美式波普漫画',en:'Pop Art Comic',art:'impress',title:'WILD CAT',kw:['波普漫画','半调网点','高饱和撞色','粗黑描边'],fit:'contain',before:'media/sv-pop-a.jpg',after:'media/sv-pop-b.jpg',prompt:`请把我上传的这张照片转换成一张独立的「美式波普漫画」风格作品，只输出一张成品图，不要拼接合照，不要上下或左右对照，不要保留原照片区域。
+
+【画幅】输出比例与上传照片保持一致，满幅构图。
+
+【保留】保留原照片中主体的种类、姿态、朝向、表情、视线方向和最具辨识度的特征（如动物的耳朵形状、眼睛颜色、花纹分布），以及主体在画面中的位置、大小和基本构图。让人一眼认出是原照片里的同一个主体。
+
+【媒介】整张画面必须彻底变成一幅 20 世纪 60 年代美式波普艺术漫画（Pop Art，Roy Lichtenstein 与现代漫画大片风格）：所有轮廓和内部结构都用粗重、果断的黑色墨线勾勒，线条粗细有变化但干净利落；明暗和阴影全部用大颗、清晰可见的本戴圆点（Ben-Day dots）半调网点表现，网点粗大到一眼就能看见；颜色全部是平涂的高饱和色块，没有写实渐变。主体和背景都必须变成漫画，不能保留任何真实毛发、真实皮肤、真实材质或照片光影。
+
+【色彩】使用高对比、高饱和的印刷原色：亮黄、电光青、洋红、正红、纯黑、纯白，可以大胆改变原照片的颜色，让画面鲜艳、跳跃、有强烈的视觉冲击力；背景用大面积纯色加上放射状网点、速度线或波普圆点图案，与主体形成强烈对比。
+
+【文字】在画面留白或色块处，用粗黑体、漫画标题字风格的英文大写字母放一个 1–2 个单词的简短英文标题，可以加粗黑描边或漫画爆炸框；标题下方以极小字号署名 "Prompt by @Meira"。标题横排，全部由标准英文字母组成，拼写正确、清晰可读，不要出现其他文字，不要加对话气泡里的文字。
+
+【避免】写实照片、只加滤镜或轻微描边的照片、保留真实毛发或皮肤质感、色彩暗淡、水彩、油画、3D 渲染、上下对照或分割线、乱码或无意义文字。`},
 ];
 // 新风格追加在数组末尾即可：页面倒序显示，最新的排在第一个
 STYLES.reverse();
@@ -962,7 +983,7 @@ $('#pq').addEventListener('input',e=>{pq=e.target.value;drawPrompts();});
 const sslug=x=>x.en.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 function svFrame(x){if(x.full)return `<div class="svfull"><img src="${esc(x.full)}" alt="${esc(x.name)} 海报" loading="lazy"></div>`;
  return `<div class="svh"><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图" loading="lazy"></div><div class="svh"><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图" loading="lazy"></div>`;}
-$('#svGrid').innerHTML=STYLES.map((x,i)=>`<article class="sv"><button class="svf" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x)}</button><div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`).join('');
+$('#svGrid').innerHTML=STYLES.map((x,i)=>`<article class="sv"><button class="svf${x.fit==='contain'?' fit-contain':''}" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x)}</button><div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`).join('');
 $('#svGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b)openStyle(+b.dataset.sv);});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-scopy]');if(b)copy(STYLES[+b.dataset.scopy].prompt,b);});
 $('#cntStyle').textContent=STYLES.length;$('#cntText').textContent=PROMPTS.length;
@@ -1029,7 +1050,7 @@ function openWork(i){if(i<0||i>=VIBE.length)return;const w=VIBE[i];
  const live=w.embed?`<figure class="rd-live"><div class="rd-phone"><iframe src="${esc(w.embed)}" title="${esc(w.t)} · 在线体验" loading="lazy" allow="microphone; clipboard-write"></iframe></div><figcaption>直接在上面长按 ✦ 体验 · <a href="${esc(w.demo)}" target="_blank" rel="noopener">新窗口打开 ↗</a></figcaption></figure>`:'';
  showReader('work',i,{bt:`VIBE CODING · ${no2(i)} / ${VIBE.length}`,meta:w.cat,title:w.t,sum:w.sub,html:live+fmtBody(w.body),links,unit:'个作品',prev:VIBE[i-1]&&VIBE[i-1].t,next:VIBE[i+1]&&VIBE[i+1].t,hash:'work-'+w.id});}
 function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i];
- const fig=x.full?`<figure class="rd-fig full"><div><img src="${esc(x.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图"></div></figure>`;
+ const fig=x.full?`<figure class="rd-fig full"><div><img src="${esc(x.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`<figure class="rd-fig${x.fit==='contain'?' fit-contain':''}"><div><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图"></div></figure>`;
  showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:x.kw.join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(x.prompt)}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
 function openSkill(i){if(i<0||i>=SKILLS.length)return;const s=SKILLS[i];
  showReader('skill',i,{bt:`AI SKILLS · ${no2(i)} / ${SKILLS.length}`,meta:s.id,title:s.t,sum:s.d,links:`<button class="rl pri" type="button" data-skcopy="${i}">复制 Skill</button><a class="rl" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub SKILL.md ↗</a>`,html:`<p class="lead">触发示例：“${esc(s.tr)}”</p><pre class="rd-pre">${esc(s.body)}</pre>`,unit:'个 Skill',prev:SKILLS[i-1]&&SKILLS[i-1].t,next:SKILLS[i+1]&&SKILLS[i+1].t,hash:'skill-'+s.id});}

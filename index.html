@@ -243,10 +243,6 @@ main{position:relative;z-index:1}
 .svfull{grid-row:1/3}
 .svh img,.svfull img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .svf:hover img{transform:scale(1.035)}
-.svf.fit-contain .svh:first-child{background:#e8eef2}
-.svf.fit-contain .svh:last-child{background:#ff2d8a}
-.svf.fit-contain .svh img{object-fit:contain;object-position:center}
-.svf.fit-contain:hover img{transform:none}
 .svl{position:absolute;left:10px;top:10px;z-index:2;font-family:var(--mono);font-size:11px;line-height:1;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.9);color:var(--ink)}
 .svl.pk{background:var(--pink);color:#fff}
 .svb{padding-top:18px}
@@ -259,10 +255,6 @@ main{position:relative;z-index:1}
 .rd-fig img{display:block;width:100%;height:100%;object-fit:cover}
 .rd-fig.full{grid-template-columns:minmax(0,1fr)}
 .rd-fig.full div{aspect-ratio:3/4;width:min(100%,320px);margin:0 auto}
-.rd-fig.fit-contain div{aspect-ratio:3/4}
-.rd-fig.fit-contain div:first-child{background:#e8eef2}
-.rd-fig.fit-contain div:last-child{background:#ff2d8a}
-.rd-fig.fit-contain img{object-fit:contain;object-position:center}
 .rd-pre{font-family:var(--mono);font-size:13.5px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--blush);padding:20px 22px;color:#3a2230}
 
 /* thoughts: bookshelf archive */
@@ -779,7 +771,7 @@ const STYLES=[
 画面采用街头杂志拼贴：撕纸边缘、深色排版区、几何色块、手绘线条、网点与胶带装饰。主标题"URBAN GLOW"采用倾斜笔刷感粗体英文，颜色根据原图主体服饰、饮品或环境霓虹主色自适应调整；可搭配精简英文副标。仅在主字群附近以极小字号添加"Prompt by @Meira"。
 
 整体保持原图辨识度，避免廉价卡通、塑料 3D、上下对照、分割线与乱码。`},
-  {name:'美式波普漫画',en:'Pop Art Comic',art:'impress',title:'WILD CAT',kw:['波普漫画','半调网点','高饱和撞色','粗黑描边'],fit:'contain',before:'media/sv-pop-a.jpg',after:'media/sv-pop-b.jpg',prompt:`请把我上传的这张照片转换成一张独立的「美式波普漫画」风格作品，只输出一张成品图，不要拼接合照，不要上下或左右对照，不要保留原照片区域。
+  {name:'美式波普漫画',en:'Pop Art Comic',art:'impress',title:'GOLDEN',kw:['波普漫画','半调网点','高饱和撞色','粗黑描边'],before:'media/sv-pop-a.jpg',after:'media/sv-pop-b.jpg',prompt:`请把我上传的这张照片转换成一张独立的「美式波普漫画」风格作品，只输出一张成品图，不要拼接合照，不要上下或左右对照，不要保留原照片区域。
 
 【画幅】输出比例与上传照片保持一致，满幅构图。
 
@@ -983,7 +975,7 @@ $('#pq').addEventListener('input',e=>{pq=e.target.value;drawPrompts();});
 const sslug=x=>x.en.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 function svFrame(x){if(x.full)return `<div class="svfull"><img src="${esc(x.full)}" alt="${esc(x.name)} 海报" loading="lazy"></div>`;
  return `<div class="svh"><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图" loading="lazy"></div><div class="svh"><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图" loading="lazy"></div>`;}
-$('#svGrid').innerHTML=STYLES.map((x,i)=>`<article class="sv"><button class="svf${x.fit==='contain'?' fit-contain':''}" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x)}</button><div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`).join('');
+$('#svGrid').innerHTML=STYLES.map((x,i)=>`<article class="sv"><button class="svf" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x)}</button><div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`).join('');
 $('#svGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b)openStyle(+b.dataset.sv);});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-scopy]');if(b)copy(STYLES[+b.dataset.scopy].prompt,b);});
 $('#cntStyle').textContent=STYLES.length;$('#cntText').textContent=PROMPTS.length;
@@ -1050,7 +1042,7 @@ function openWork(i){if(i<0||i>=VIBE.length)return;const w=VIBE[i];
  const live=w.embed?`<figure class="rd-live"><div class="rd-phone"><iframe src="${esc(w.embed)}" title="${esc(w.t)} · 在线体验" loading="lazy" allow="microphone; clipboard-write"></iframe></div><figcaption>直接在上面长按 ✦ 体验 · <a href="${esc(w.demo)}" target="_blank" rel="noopener">新窗口打开 ↗</a></figcaption></figure>`:'';
  showReader('work',i,{bt:`VIBE CODING · ${no2(i)} / ${VIBE.length}`,meta:w.cat,title:w.t,sum:w.sub,html:live+fmtBody(w.body),links,unit:'个作品',prev:VIBE[i-1]&&VIBE[i-1].t,next:VIBE[i+1]&&VIBE[i+1].t,hash:'work-'+w.id});}
 function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i];
- const fig=x.full?`<figure class="rd-fig full"><div><img src="${esc(x.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`<figure class="rd-fig${x.fit==='contain'?' fit-contain':''}"><div><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图"></div></figure>`;
+ const fig=x.full?`<figure class="rd-fig full"><div><img src="${esc(x.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图"></div></figure>`;
  showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:x.kw.join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(x.prompt)}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
 function openSkill(i){if(i<0||i>=SKILLS.length)return;const s=SKILLS[i];
  showReader('skill',i,{bt:`AI SKILLS · ${no2(i)} / ${SKILLS.length}`,meta:s.id,title:s.t,sum:s.d,links:`<button class="rl pri" type="button" data-skcopy="${i}">复制 Skill</button><a class="rl" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub SKILL.md ↗</a>`,html:`<p class="lead">触发示例：“${esc(s.tr)}”</p><pre class="rd-pre">${esc(s.body)}</pre>`,unit:'个 Skill',prev:SKILLS[i-1]&&SKILLS[i-1].t,next:SKILLS[i+1]&&SKILLS[i+1].t,hash:'skill-'+s.id});}

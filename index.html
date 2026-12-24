@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff3d8b'/></svg>">
 <title>Meira · 史丽梅 — AI 产品经理</title>
-<meta name="claude:search" content="Personal site of Meira (史丽梅), an AI product manager. A pink glass 3D script wordmark floats over a white, pointer-reactive light field and dissolves into dots on scroll, followed by beliefs and capabilities, a vibe coding portfolio, a skills map with working principles, five AI product case studies with live demos, a prompt library with eight photo style-transfer image prompts shown as before/after pairs plus searchable text prompts with copy buttons, a scroll-driven bookshelf of 20 AI essays with a reader, and an about page with work history. Similar to a designer portfolio or personal homepage.">
+<meta name="claude:search" content="Personal site of Meira (史丽梅), an AI product manager. A pink glass 3D script wordmark floats over a white, pointer-reactive light field and dissolves into dots on scroll, followed by beliefs and capabilities, a vibe coding portfolio, a skills map with working principles, five AI product case studies with live demos, a prompt library with nine photo style-transfer image prompts shown as before/after pairs plus searchable text prompts with copy buttons, a scroll-driven bookshelf of 20 AI essays with a reader, and an about page with work history. Similar to a designer portfolio or personal homepage.">
 <meta name="description" content="我是史丽梅（Meira），AI 产品经理。从界面设计走到智能体落地，专注一件事：把 AI 能力转化为可衡量的业务结果。">
 <script>(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){d.classList.remove('anim')},3500)}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -256,6 +256,15 @@ main{position:relative;z-index:1}
 .rd-fig.full{grid-template-columns:minmax(0,1fr)}
 .rd-fig.full div{aspect-ratio:3/4;width:min(100%,320px);margin:0 auto}
 .rd-pre{font-family:var(--mono);font-size:13.5px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--blush);padding:20px 22px;color:#3a2230}
+.svshot{position:relative}
+.svsw{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;gap:6px}
+.svsw button{min-width:32px;height:32px;padding:0 8px;border-radius:99px;border:1px solid rgba(31,14,23,.18);background:rgba(255,255,255,.92);font-family:var(--mono);font-size:12px;line-height:1;color:var(--ink)}
+.svsw button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.svsw.rdsw{position:static;margin:0 0 12px}
+.svcred{margin:-14px 0 22px;font-family:var(--mono);font-size:12px;line-height:1.65;color:var(--grey)}
+.svcred a{text-decoration:underline;text-underline-offset:2px}
+.svcred a[href*="creativecommons.org"]{white-space:nowrap}
+.svcred a:hover{color:var(--ink)}
 
 /* thoughts: bookshelf archive */
 .jwrap{position:relative}
@@ -439,6 +448,7 @@ html.rd-lock{overflow:hidden}
 .jtitle{font-size:calc(19 * var(--n))}
 .rd-n{grid-template-columns:minmax(0,1fr)}
 .rd-n button:last-child{text-align:left}
+.svsw button{min-width:40px;height:40px;font-size:13px}
 }
 .rd-live{margin:0 0 34px;display:flex;flex-direction:column;align-items:center;gap:14px}.rd-phone{position:relative;width:min(100%,402px);height:min(840px,calc(100vh - 130px));height:min(840px,calc(100dvh - 130px));min-height:600px;border-radius:52px;padding:11px;background:linear-gradient(145deg,#4a4246,#1b171a 40%,#2c272a 70%,#141113);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),0 44px 80px -40px rgba(122,18,64,.5)}.rd-phone iframe{display:block;width:100%;height:100%;border:0;border-radius:42px;background:#030305}.rd-live figcaption{font-family:var(--mono);font-size:12.5px;color:var(--grey);text-align:center}.rd-live figcaption a{color:#d81b60}@media (max-width:520px){.rd-phone{height:min(780px,calc(100dvh - 110px));min-height:520px;border-radius:40px;padding:8px}.rd-phone iframe{border-radius:33px}}
 </style>
@@ -784,6 +794,28 @@ const STYLES=[
 【文字】在画面留白或色块处，用粗黑体、漫画标题字风格的英文大写字母放一个 1–2 个单词的简短英文标题，可以加粗黑描边或漫画爆炸框；标题下方以极小字号署名 "Prompt by @Meira"。标题横排，全部由标准英文字母组成，拼写正确、清晰可读，不要出现其他文字，不要加对话气泡里的文字。
 
 【避免】写实照片、只加滤镜或轻微描边的照片、保留真实毛发或皮肤质感、色彩暗淡、水彩、油画、3D 渲染、上下对照或分割线、乱码或无意义文字。`},
+  {name:'蜡笔手绘儿童插画',en:'Crayon Kids',art:'naive',title:'SILLY',kw:['蜡笔手绘','儿童插画','纸面纹理','半身构图'],pairs:[
+    {before:'media/sv-crayon-1a.jpg',after:'media/sv-crayon-1b.jpg',credit:{by:'John Paul Endicott',license:'CC BY 2.0',href:'https://commons.wikimedia.org/wiki/File:Children_making_faces_(52690086699).jpg'}},
+    {before:'media/sv-crayon-2a.jpg',after:'media/sv-crayon-2b.jpg',credit:{by:'liz west',license:'CC BY 2.0',href:'https://commons.wikimedia.org/wiki/File:Chomp,_RI_Scotish_Highland_Festival,_2012-06-09.jpg'}}
+  ],prompt:`请把我上传的这张照片转换成一张独立的「蜡笔手绘儿童插画」风格作品，只输出一张成品图，不要拼接合照，不要上下或左右对照，不要保留原照片区域。
+
+【画幅】输出比例与上传照片保持一致。主体画成半身像，居中，四周留出大面积空白。
+
+【保留】保留原照片中人物的身份、发型、发色、表情、视线方向、手势、服装颜色和最具辨识度的配饰。让人一眼认出是原照片里的同一个人。
+
+【媒介】整张画面必须像用蜡笔或油画棒在纸上手绘的儿童插画：轮廓用深色蜡笔勾出，线条略粗、略歪、不完全闭合；颜色是一块一块涂上去的，能看到蜡笔的颗粒、排线和涂色不匀，局部会露出纸的底色。不要平滑渐变，不要写实光影，不要照片质感。
+
+【造型】五官做可爱的夸张简化：眼睛画大，眼白明显，瞳孔偏向照片里的视线方向；眉毛加粗；鼻子简化成小三角或小圆；脸颊用几道短短的红色排线表示腮红；嘴巴按原照片的表情来画。头发用成束的蜡笔线条表现，保留原来的分缝、刘海和辫子。衣服保留原来的颜色和花纹，花纹用简单的手绘符号重复，比如锯齿、短线和圆点。
+
+【背景】去掉照片里的真实场景，换成米白色的纸张背景，纸面有轻微的纤维纹理和淡淡的污点。可以在人物周围加少量手绘装饰，比如短线、小点和简单的弧线，但不要抢主体。
+
+【文字】不要照抄参考图上的字。如需文字，只在画面空白处用手写感的小字放一个简短英文词，并在旁边以极小字号署名 "Prompt by @Meira"。不要出现乱码或其他文字。
+
+【避免】写实照片、只加滤镜的照片、日系动漫、厚涂、水彩晕染、3D 渲染、矢量扁平图标、上下对照或分割线、乱码。
+
+可搭配精简英文副标。仅在主字群附近以极小字号添加"Prompt by @Meira"。
+
+整体保持原图辨识度，避免廉价卡通、塑料 3D、上下对照、分割线与乱码。`},
 ];
 // 新风格追加在数组末尾即可：页面倒序显示，最新的排在第一个
 STYLES.reverse();
@@ -973,11 +1005,26 @@ $('#pq').addEventListener('input',e=>{pq=e.target.value;drawPrompts();});
 
 /* style transfer */
 const sslug=x=>x.en.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-function svFrame(x){if(x.full)return `<div class="svfull"><img src="${esc(x.full)}" alt="${esc(x.name)} 海报" loading="lazy"></div>`;
- return `<div class="svh"><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图" loading="lazy"></div><div class="svh"><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图" loading="lazy"></div>`;}
-$('#svGrid').innerHTML=STYLES.map((x,i)=>`<article class="sv"><button class="svf" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x)}</button><div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`).join('');
-$('#svGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b)openStyle(+b.dataset.sv);});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-scopy]');if(b)copy(STYLES[+b.dataset.scopy].prompt,b);});
+const svPair={};
+function stylePairs(x){if(x.pairs&&x.pairs.length)return x.pairs;if(x.full)return [{full:x.full}];return [{before:x.before,after:x.after}];}
+function stylePairAt(x,n){const p=stylePairs(x);return p[Math.max(0,Math.min(p.length-1,n|0))];}
+function svFrame(x,n){const p=stylePairAt(x,n);if(p.full)return `<div class="svfull"><img src="${esc(p.full)}" alt="${esc(x.name)} 海报" loading="lazy"></div>`;
+ return `<div class="svh"><span class="svl">原图</span><img src="${esc(p.before)}" alt="${esc(x.name)} 原图" loading="lazy" data-sv-img="before"></div><div class="svh"><span class="svl pk">风格图</span><img src="${esc(p.after)}" alt="${esc(x.name)} 风格图" loading="lazy" data-sv-img="after"></div>`;}
+function svSwitcher(i,x,n,cls){const c=stylePairs(x).length;if(c<2)return '';
+ return `<div class="svsw${cls?' '+cls:''}" role="group" aria-label="切换「${esc(x.name)}」示例">${stylePairs(x).map((_,k)=>`<button type="button" data-svstyle="${i}" data-svpair="${k}" aria-pressed="${k===n}" aria-label="第 ${k+1} 组">${k+1}</button>`).join('')}</div>`;}
+function svCredit(x,n){const c=stylePairAt(x,n).credit;if(!c)return '';
+ return `<p class="svcred">原图照片：<a href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.by)}</a>，<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">${esc(c.license)}</a></p>`;}
+function svCard(x,i){const n=svPair[i]||0,shot=`<button class="svf" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x,n)}</button>`;
+ const media=stylePairs(x).length>1?`<div class="svshot">${shot}${svSwitcher(i,x,n)}</div>`:shot;
+ return `<article class="sv" data-svcard="${i}">${media}<div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`;}
+function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs(x);n=Math.max(0,Math.min(pairs.length-1,n|0));svPair[i]=n;const p=pairs[n];
+ const card=$(`[data-svcard="${i}"]`);if(card){const b=$('[data-sv-img="before"]',card),a=$('[data-sv-img="after"]',card);if(b)b.src=p.before;if(a)a.src=p.after;$$('[data-svpair]',card).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));}
+ if(rdKind==='style'&&rdI===i){const fig=$('.rd-fig',rd);if(fig){const imgs=$$('img',fig);if(imgs[0]&&p.before)imgs[0].src=p.before;if(imgs[1]&&p.after)imgs[1].src=p.after;}
+  $$('[data-svpair]',rd).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));
+  const cred=$('.svcred',rd),html=svCredit(x,n);if(cred){if(html)cred.outerHTML=html;else cred.remove();}else if(html&&fig)fig.insertAdjacentHTML('afterend',html);}}
+$('#svGrid').innerHTML=STYLES.map(svCard).join('');
+$('#svGrid').addEventListener('click',e=>{const sw=e.target.closest('[data-svpair]');if(sw){e.preventDefault();setStylePair(+sw.dataset.svstyle,+sw.dataset.svpair);return;}const b=e.target.closest('[data-sv]');if(b)openStyle(+b.dataset.sv);});
+document.addEventListener('click',e=>{const sw=e.target.closest('#reader [data-svpair]');if(sw){setStylePair(+sw.dataset.svstyle,+sw.dataset.svpair);return;}const b=e.target.closest('[data-scopy]');if(b)copy(STYLES[+b.dataset.scopy].prompt,b);});
 $('#cntStyle').textContent=STYLES.length;$('#cntText').textContent=PROMPTS.length;
 const ptabs=$$('.ptab');
 function selTab(k){ptabs.forEach(t=>{const on=t.dataset.tab===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;$('#tp-'+t.dataset.tab).hidden=!on;});}
@@ -1041,8 +1088,8 @@ function openWork(i){if(i<0||i>=VIBE.length)return;const w=VIBE[i];
  const links=(w.home?'<a class="rl" href="#home" data-close>回到首页</a>':'')+(w.demo?`<a class="rl pri" href="${esc(w.demo)}" target="_blank" rel="noopener">${DEMO_LABEL} ↗</a>`:'')+(w.gh?`<a class="rl" href="${esc(w.gh)}" target="_blank" rel="noopener">GitHub ↗</a>`:'');
  const live=w.embed?`<figure class="rd-live"><div class="rd-phone"><iframe src="${esc(w.embed)}" title="${esc(w.t)} · 在线体验" loading="lazy" allow="microphone; clipboard-write"></iframe></div><figcaption>直接在上面长按 ✦ 体验 · <a href="${esc(w.demo)}" target="_blank" rel="noopener">新窗口打开 ↗</a></figcaption></figure>`:'';
  showReader('work',i,{bt:`VIBE CODING · ${no2(i)} / ${VIBE.length}`,meta:w.cat,title:w.t,sum:w.sub,html:live+fmtBody(w.body),links,unit:'个作品',prev:VIBE[i-1]&&VIBE[i-1].t,next:VIBE[i+1]&&VIBE[i+1].t,hash:'work-'+w.id});}
-function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i];
- const fig=x.full?`<figure class="rd-fig full"><div><img src="${esc(x.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(x.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(x.after)}" alt="${esc(x.name)} 风格图"></div></figure>`;
+function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i],n=svPair[i]||0,p=stylePairAt(x,n);
+ const fig=p.full?`<figure class="rd-fig full"><div><img src="${esc(p.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`${svSwitcher(i,x,n,'rdsw')}<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(p.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(p.after)}" alt="${esc(x.name)} 风格图"></div></figure>${svCredit(x,n)}`;
  showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:x.kw.join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(x.prompt)}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
 function openSkill(i){if(i<0||i>=SKILLS.length)return;const s=SKILLS[i];
  showReader('skill',i,{bt:`AI SKILLS · ${no2(i)} / ${SKILLS.length}`,meta:s.id,title:s.t,sum:s.d,links:`<button class="rl pri" type="button" data-skcopy="${i}">复制 Skill</button><a class="rl" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub SKILL.md ↗</a>`,html:`<p class="lead">触发示例：“${esc(s.tr)}”</p><pre class="rd-pre">${esc(s.body)}</pre>`,unit:'个 Skill',prev:SKILLS[i-1]&&SKILLS[i-1].t,next:SKILLS[i+1]&&SKILLS[i+1].t,hash:'skill-'+s.id});}

@@ -1087,10 +1087,16 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   $$('[data-svpair]',rd).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));
   const cred=$('.svcred',rd),html=svCredit(x,n);if(cred){if(html)cred.outerHTML=html;else cred.remove();}else if(html&&fig)fig.insertAdjacentHTML('afterend',html);}}
 {const T=$('#vcTurn'),COL=['#ff3d8b','#1f0e17','#e8a92c','#5b7fa6','#c86b98','#3d2f5c','#ff7a59','#2f4a5a','#8aa3b5'],LAB=['#ffd23f','#ff3d8b','#1f0e17','#ffd6e5','#ffd23f','#ff8fb8','#1f0e17','#ff3d8b','#fff'],VM=matchMedia('(max-width:860px)');let vi=0,va=0,vb=false;
+ const vTones={},vHue=h=>`hsl(${h} 46% 45%)`;
+ function vToneOf(img){const c=document.createElement('canvas'),w=c.width=48,h=c.height=32,g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h).data,bk=Array.from({length:24},()=>[0,0,0]);
+  for(let i=0;i<d.length;i+=4){const r=d[i]/255,G=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,G,b),mn=Math.min(r,G,b),dl=mx-mn,s=mx?dl/mx:0;if(s<.2||mx<.18)continue;let hh=mx===r?((G-b)/dl)%6:mx===G?(b-r)/dl+2:(r-G)/dl+4;hh=(hh*60+360)%360;let wt=s*s*mx;if(hh>=12&&hh<=45&&s<.6)wt*=.2;const q=bk[Math.floor(hh/15)];q[0]+=Math.cos(hh*Math.PI/180)*wt;q[1]+=Math.sin(hh*Math.PI/180)*wt;q[2]+=wt;}
+  const sc=k=>bk[k][2]+.6*(bk[(k+23)%24][2]+bk[(k+1)%24][2]);let bi=0;for(let k=1;k<24;k++)if(sc(k)>sc(bi))bi=k;const q=bk[bi];if(q[2]<.5)return 330;return Math.round((Math.atan2(q[1],q[0])*180/Math.PI+360)%360);}
+ function vTint(){const h=vTones[vi];$('#vcSlv').style.background=h==null?'#c9a9b6':vHue(h);$('#vcDisc').style.setProperty('--lab',h==null?'#ffd6e5':`hsl(${h} 70% 82%)`);}
+ function vCalc(i){const p=stylePairAt(STYLES[i],0),im=new Image();im.onload=()=>{let h=null;try{h=vToneOf(im);}catch(e){}if(h==null)return;vTones[i]=h;const r=$(`.vc-rec[data-vi="${i}"]`);if(r)r.style.background=vHue(h);if(i===vi)vTint();};im.src=p.after||p.full;}
  function vPlace(){if(VM.matches)return;const h=T.clientHeight,w=T.clientWidth;if(!h)return;const sw=h,iw=h*.78*1.5,d=h*.86,out=Math.max(sw*.55,Math.min(w-iw-d*.3,sw-30)),inn=T.classList.contains('in');
   $('#vcIns').style.left=(inn?sw*.1:out)+'px';$('#vcDisc').style.left=(inn?sw*.08:Math.min(out+iw-d*.55,w-d))+'px';}
  function vFill(){const x=STYLES[vi],p=stylePairAt(x,va),n=stylePairs(x).length;
-  $('#vcSlv').style.background=COL[vi%COL.length];$('#vcDisc').style.setProperty('--lab',LAB[vi%LAB.length]);
+  vTint();
   $('#vcA').src=p.before||p.full;$('#vcA').alt=x.name+' 原图';$('#vcB').src=p.after||p.full;$('#vcB').alt=x.name+' 风格图';
   $('#vcEn').textContent=x.en;$('#vcCn').textContent=x.name;$('#vcNo').textContent=`第 ${vi+1} / ${STYLES.length} 张 · ${x.en}`;$('#vcNm').textContent=x.name;
   $('#vcKw').innerHTML=x.kw.map(k=>`<span>${esc(k)}</span>`).join('');
@@ -1104,7 +1110,8 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   if(VM.matches||RM){vWait(ready,6000).then(()=>{vi=to;va=a;vFill();vb=false;});return;}
   T.classList.add('in');vPlace();Promise.all([vWait(ready,6000),new Promise(r=>setTimeout(r,480))]).then(()=>{vi=to;va=a;vFill();T.classList.remove('in');vPlace();setTimeout(()=>vb=false,650);});}
  const vOpen=()=>{svPair[vi]=va;openStyle(vi);};
- $('#vcRow').innerHTML=STYLES.map((x,i)=>`<button class="vc-rec" type="button" data-vi="${i}" style="background:${COL[i%COL.length]};--r:${[-3,2,-1.5,3,-2,1,-3,2,-1][i%9]}deg"><img src="${esc(stylePairAt(x,0).after||stylePairAt(x,0).full)}" alt="" loading="lazy"><b>${esc(x.name)}</b></button>`).join('');
+ $('#vcRow').innerHTML=STYLES.map((x,i)=>`<button class="vc-rec" type="button" data-vi="${i}" style="background:#c9a9b6;--r:${[-3,2,-1.5,3,-2,1,-3,2,-1][i%9]}deg"><img src="${esc(stylePairAt(x,0).after||stylePairAt(x,0).full)}" alt="" loading="lazy"><b>${esc(x.name)}</b></button>`).join('');
+ STYLES.forEach((_,i)=>vCalc(i));
  $('#vcRow').addEventListener('click',e=>{const b=e.target.closest('[data-vi]');if(b)vGo(+b.dataset.vi);});
  $('#vcAlts').addEventListener('click',e=>{const b=e.target.closest('[data-va]');if(b)vGo(vi,+b.dataset.va);});
  $('#vcPrev').addEventListener('click',()=>vGo(vi-1));$('#vcNext').addEventListener('click',()=>vGo(vi+1));

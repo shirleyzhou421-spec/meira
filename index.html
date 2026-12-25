@@ -1096,12 +1096,13 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   $('#vcKw').innerHTML=x.kw.map(k=>`<span>${esc(k)}</span>`).join('');
   $('#vcAlts').innerHTML=n>1?stylePairs(x).map((_,j)=>`<button class="vc-alt" type="button" data-va="${j}" aria-pressed="${j===va}">第 ${j+1} 组</button>`).join(''):'';
   $('#vcCred').innerHTML=svCredit(x,va);$('#vcPrev').disabled=vi===0;$('#vcNext').disabled=vi===STYLES.length-1;
-  $$('.vc-rec').forEach((r,j)=>r.setAttribute('aria-current',String(j===vi)));}
+  $$('.vc-rec').forEach((r,j)=>r.setAttribute('aria-current',String(j===vi)));
+  if(typeof vPre==='function')[vi+1,vi-1].forEach(j=>STYLES[j]&&vPre(STYLES[j],0));}
  const vCache={},vPre=(x,a)=>{const p=stylePairAt(x,a);return Promise.all([p.before||p.full,p.after||p.full].map(u=>{if(!u)return null;if(!vCache[u]){const im=new Image();im.src=u;vCache[u]=im.decode().catch(()=>{});}return vCache[u];}));},vWait=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
  function vGo(to,a=0){if(vb||to<0||to>=STYLES.length||(to===vi&&a===va))return;
   const ready=vPre(STYLES[to],a);vb=true;
-  if(VM.matches||RM){vWait(ready,1500).then(()=>{vi=to;va=a;vFill();vb=false;});return;}
-  T.classList.add('in');vPlace();Promise.all([vWait(ready,1500),new Promise(r=>setTimeout(r,480))]).then(()=>{vi=to;va=a;vFill();T.classList.remove('in');vPlace();setTimeout(()=>vb=false,650);});}
+  if(VM.matches||RM){vWait(ready,6000).then(()=>{vi=to;va=a;vFill();vb=false;});return;}
+  T.classList.add('in');vPlace();Promise.all([vWait(ready,6000),new Promise(r=>setTimeout(r,480))]).then(()=>{vi=to;va=a;vFill();T.classList.remove('in');vPlace();setTimeout(()=>vb=false,650);});}
  const vOpen=()=>{svPair[vi]=va;openStyle(vi);};
  $('#vcRow').innerHTML=STYLES.map((x,i)=>`<button class="vc-rec" type="button" data-vi="${i}" style="background:${COL[i%COL.length]};--r:${[-3,2,-1.5,3,-2,1,-3,2,-1][i%9]}deg"><img src="${esc(stylePairAt(x,0).after||stylePairAt(x,0).full)}" alt="" loading="lazy"><b>${esc(x.name)}</b></button>`).join('');
  $('#vcRow').addEventListener('click',e=>{const b=e.target.closest('[data-vi]');if(b)vGo(+b.dataset.vi);});

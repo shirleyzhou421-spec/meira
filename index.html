@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff3d8b'/></svg>">
 <title>Meira · 史丽梅 — AI 产品经理</title>
-<meta name="claude:search" content="Personal site of Meira (史丽梅), an AI product manager. A pink glass 3D script wordmark floats over a white, pointer-reactive light field and dissolves into dots on scroll, followed by beliefs and capabilities, a vibe coding portfolio, a skills map with working principles, five AI product case studies with live demos, a prompt library with eleven photo style-transfer image prompts shown as before/after pairs plus searchable text prompts with copy buttons, a scroll-driven bookshelf of 20 AI essays with a reader, and an about page with work history. Similar to a designer portfolio or personal homepage.">
+<meta name="claude:search" content="Personal site of Meira (史丽梅), an AI product manager. A pink glass 3D script wordmark floats over a white, pointer-reactive light field and dissolves into dots on scroll, followed by beliefs and capabilities, a vibe coding portfolio, a skills map with working principles, five AI product case studies with live demos, a prompt library with twelve photo style-transfer image prompts shown as before/after pairs plus searchable text prompts with copy buttons, a scroll-driven bookshelf of 20 AI essays with a reader, and an about page with work history. Similar to a designer portfolio or personal homepage.">
 <meta name="description" content="我是史丽梅（Meira），AI 产品经理。从界面设计走到智能体落地，专注一件事：把 AI 能力转化为可衡量的业务结果。">
 <script>(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){d.classList.remove('anim')},3500)}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -906,6 +906,14 @@ const STYLES=[
 可搭配精简英文副标。仅在主字群附近以极小字号添加"Prompt by @Meira"。
 
 整体保持原图辨识度，避免廉价卡通、塑料 3D、上下对照、分割线与乱码。`},
+  {name:'稚拙彩铅头像插画',en:'Naive Crayon Avatar',art:'naive',title:'AVATAR',kw:['稚拙彩铅','扁平头像','干彩铅颗粒','头肩构图'],pairs:[
+    {before:'media/sv-naive-avatar-1a.jpg',after:'media/sv-naive-avatar-1b.jpg'},
+    {before:'media/sv-naive-avatar-2a.jpg',after:'media/sv-naive-avatar-2b.jpg'}
+  ],prompt:`将上传照片中的人物转化为稚拙彩铅风扁平头像插画（naive digital portrait, childlike editorial avatar, minimal crayon portrait）。输出单张完整画面，头肩居中构图，背景为干净柔和的浅天蓝、奶油蓝或浅色纯色平涂，去掉原图杂乱背景。
+
+基于真实照片但不机械描摹，优先提取人物最有辨识度的 3～5 个特征（脸型、眉眼、鼻子、嘴部表情、发型轮廓与头部角度），保留标志性配饰（如眼镜、发饰、耳饰等）与发型特征，将原图中最有记忆点的神态和表情轻微放大作为视觉焦点：眉毛粗而有性格、带干彩铅颗粒感；眼神直接生动；鼻子提炼为暖橘色几何色块并点缀极简鼻孔细节；嘴部用珊瑚红平涂色块与简洁线条强化表情张力；脸颊点缀柔和浅粉腮红，保留标志性的小痣等个人特征；头发简化为大块深色剪影，边缘仅保留几缕松弛飘逸的干彩铅碎发丝。服装简化为浅白或明快纯色平涂，领口带轻微干彩铅笔触。
+
+整体采用大面积干净平涂色块（flat color blocks）搭配轻微干彩铅毛边（digital crayon edge），线条少而松弛，避免光滑矢量感，色彩明快单纯（柔和暖调肤色、珊瑚红唇、暖橘色鼻头、浅天蓝背景、柔和浅白高光），弱化写实光影与复杂笔触。可搭配精简英文副标。仅在主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、写实皮肤、厚重蜡笔、上下对照、分割线与乱码。`},
 ];
 // 新风格追加在数组末尾即可：页面倒序显示，最新的排在第一个
 STYLES.reverse();

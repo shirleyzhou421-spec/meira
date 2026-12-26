@@ -775,6 +775,52 @@ html.rd-lock{overflow:hidden}
 .pa .pa-pre span.on{background:#fff0f5}
 .pa .ab{grid-column:1/-1}
 @media(max-width:900px){.pa{grid-template-columns:minmax(0,1fr)}.pa-doc{position:relative;top:auto}}
+
+/* ===== 统一资料库：Skills / Prompt ===== */
+.kb{margin-top:calc(48 * var(--u))}
+.kb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:18px}
+.kb-q{display:flex;align-items:center;gap:10px;flex:0 1 340px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.9);transition:border-color .25s,box-shadow .25s}
+.kb-q:focus-within{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,61,139,.1)}
+.kb-q svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--grey);stroke-width:1.8;stroke-linecap:round}
+.kb-q input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:15px var(--sans);color:var(--ink)}
+.kb-q input::-webkit-search-cancel-button{-webkit-appearance:none}
+.kb-tabs{display:flex;flex-wrap:wrap;gap:4px}
+.kb-tabs button{height:34px;padding:0 13px;border-radius:99px;background:none;font-size:14px;color:var(--grey);transition:background .25s,color .25s}
+.kb-tabs button sup{margin-left:3px;font-family:var(--mono);font-size:10px}
+.kb-tabs button:hover{color:var(--ink)}
+.kb-tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.kb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;min-height:176px;padding:18px 18px 16px;border-radius:16px;background:rgba(255,255,255,.88);border:1px solid var(--line);text-align:left;overflow:hidden;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .45s;animation:tilein .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0) * 35ms)}
+@keyframes tilein{from{opacity:0;transform:translateY(10px)}}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 100% 0%,var(--t,#ffe6f0),transparent 60%);opacity:.55;transition:opacity .45s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:rgba(255,61,139,.35);box-shadow:0 24px 40px -28px rgba(122,18,64,.45)}
+.tile:hover::before,.tile:focus-visible::before{opacity:1}
+.tile:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.tile-top{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--grey)}
+.tile-top i{font-style:normal;margin-left:auto;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.85);border:1px solid var(--line);color:#5a4450}
+.tile b{font-size:17px;font-weight:600;line-height:1.35}
+.tile-d{font-size:13.5px;line-height:1.6;color:var(--grey);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile-m{margin-top:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:#a3909a;white-space:nowrap;overflow:hidden}
+.tile-m span{overflow:hidden;text-overflow:ellipsis}
+.tile-m em{font-style:normal;margin-left:auto;color:#d81b60;opacity:0;transform:translateX(-4px);transition:.3s}
+.tile:hover .tile-m em,.tile:focus-visible .tile-m em{opacity:1;transform:none}
+.tile-cp{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#fff;border:1px solid var(--line);opacity:0;transform:scale(.85);transition:.25s}
+.tile-cp svg{width:15px;height:15px;fill:none;stroke:var(--ink);stroke-width:1.7}
+.tile:hover .tile-cp,.tile:focus-within .tile-cp{opacity:1;transform:none}
+.tile:hover .tile-top i,.tile:focus-within .tile-top i{opacity:0}
+.tile-cp:hover{background:var(--ink)}.tile-cp:hover svg{stroke:#fff}
+.tile-cp.ok{background:var(--pink);border-color:var(--pink)}.tile-cp.ok svg{stroke:#fff}
+.kb-foot{display:flex;align-items:center;gap:16px;margin-top:16px;min-height:40px}
+.kb-n{font-family:var(--mono);font-size:12.5px;color:var(--grey)}
+.kb-more{margin-left:auto;height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:#fff;font-family:var(--mono);font-size:12.5px;transition:.25s}
+.kb-more:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.kb-empty{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--grey);font-size:14px}
+#tp-text .kb{margin-top:20px}
+@media(hover:none){.tile-cp{opacity:1;transform:none}.tile-top i{display:none}}
+@media(max-width:1100px){.kb-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.kb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kb-q{flex:1 1 100%}.kb-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}.kb-tabs button{flex:none}}
+@media(max-width:520px){.kb-grid{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
+@media (prefers-reduced-motion:reduce){.tile{animation:none}}
 </style>
 </head>
 <body>
@@ -847,15 +893,12 @@ html.rd-lock{overflow:hidden}
 <section class="sec" id="skills" aria-labelledby="h-sk">
 <div class="sh" data-rv>
 <h2 class="h2" id="h-sk">Skills</h2>
-<div class="sd"><p>我写给 AI 的 8 个技能。每个都是一份 SKILL.md：一句话唤起，按写好的步骤做完。</p></div>
+<div class="sd"><p>写给 AI 的技能包。每个 Skill 是一份 SKILL.md：一句话唤起，按写好的步骤做完。</p></div>
 </div>
-<div class="sk2" data-rv>
-<ol class="sk2-list" id="skList" aria-label="Skill 列表"></ol>
-<aside class="sk2-doc" aria-live="polite">
-<div class="sk2-bar"><span class="dk-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="skPath"></span></div>
-<div class="sk2-body" id="skBody"></div>
-<div class="sk2-foot"><button class="wl pri" type="button" id="skOpen">看完整 Skill</button><button class="wl" type="button" id="skCopy">复制</button><a class="wl" id="skGh" href="https://github.com/shirleyzhou421-spec/meira-skills" target="_blank" rel="noopener">GitHub ↗</a></div>
-</aside>
+<div class="kb" id="libSk" data-rv>
+<div class="kb-bar"><label class="kb-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder="搜索 Skill" aria-label="搜索 Skill" autocomplete="off"></label><div class="kb-tabs" role="group" aria-label="分类"></div></div>
+<div class="kb-grid"></div>
+<div class="kb-foot"><p class="kb-n" aria-live="polite"></p><button class="kb-more" type="button" hidden></button></div>
 </div>
 <p class="sk2-rule" data-rv>每个 Skill 都写清三件事：<b>什么时候触发</b> · <b>按什么步骤做</b> · <b>交付前怎么自检</b>。<a href="https://github.com/shirleyzhou421-spec/meira-skills" target="_blank" rel="noopener">完整仓库 meira-skills ↗</a></p>
 <div class="sp-cap" id="spCap" data-rv></div>
@@ -871,18 +914,11 @@ html.rd-lock{overflow:hidden}
 <button class="ptab" type="button" role="tab" id="tab-style" aria-controls="tp-style" aria-selected="false" tabindex="-1" data-tab="style">风格转换<sup id="cntStyle"></sup></button>
 </div>
 <div class="tpanel" id="tp-text" role="tabpanel" aria-labelledby="tab-text">
-<p class="tdesc">日常工作里反复用到的文字提示词。点开查看，一键复制。</p>
-<div class="pstr" data-rv>
-<div><h3>一个好 Prompt 的结构</h3><p class="lead">六个部分，各管一件事。把鼠标放到任一项上，看它在提示词里负责哪一段。</p></div>
-<div class="pa" id="pa">
-<ol class="pa-keys" id="paKeys"></ol>
-<div class="pa-doc"><div class="sk2-bar"><span class="dk-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>催稿邮件.prompt</span></div><pre class="pa-pre" id="paPre"></pre></div>
-<p class="ab"><b>A/B 迭代</b>：每次只改一个部分，用同一批输入对比两版输出，赢了再换。</p>
+<div class="kb" id="libPr" data-rv>
+<div class="kb-bar"><label class="kb-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder="搜索 Prompt" aria-label="搜索 Prompt" autocomplete="off"></label><div class="kb-tabs" role="group" aria-label="分类"></div></div>
+<div class="kb-grid"></div>
+<div class="kb-foot"><p class="kb-n" aria-live="polite"></p><button class="kb-more" type="button" hidden></button></div>
 </div>
-</div>
-<div class="ptools"><input id="pq" type="search" placeholder="搜索 Prompt" aria-label="搜索 Prompt" autocomplete="off"><p class="pcount" id="pcount" aria-live="polite"></p></div>
-<div class="flt" id="flt" role="group" aria-label="按分类筛选 Prompt"></div>
-<div class="pg" id="pg" data-rv></div>
 </div>
 <div class="tpanel" id="tp-style" role="tabpanel" aria-labelledby="tab-style" hidden>
 <p class="tdesc">同一张照片，换一种风格。每张唱片是一种风格：封套印着原图，滑出来的内页是风格图，内页里写着完整提示词。</p>
@@ -1379,61 +1415,40 @@ const POST_CAT='AI 深度观察';
    const a=c.getBoundingClientRect(),b=nx.getBoundingClientRect(),h=a.height||1;const p=Math.max(0,Math.min(1,(a.top+h-b.top)/h));
    c.style.setProperty('--sc',(1-p*.05).toFixed(4));c.style.setProperty('--dim',p.toFixed(3));});}
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(stack);},{passive:true});addEventListener('resize',stack);stack();}
-/* skills · 目录 + 文档 */
-{const L=$('#skList'),body=$('#skBody');let cur=-1,ht=0;
- const steps=s=>(s.body.match(/^## (.+)$/gm)||[]).map(h=>h.replace(/^##\s*/,'').replace(/^([一二三四五六七八九十]+、|\d+\.\s*)/,'').replace(/（[^）]*）/g,'').trim()).filter(Boolean).slice(0,6);
- const desc=s=>{const m=s.body.match(/description:\s*(.+)/);let d=m?m[1]:s.d;d=d.split(/当用户/)[0].trim();return d.length>64?d.slice(0,62)+'…':d;};
- L.innerHTML=SKILLS.map((s,i)=>`<li><button class="sk2-row" type="button" data-k="${i}" aria-current="false" aria-expanded="false"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${esc(s.t)}</b><small lang="en">${esc(s.en)}</small></span><span class="q">“${esc(s.tr)}”</span><span class="ar" aria-hidden="true">→</span></button>
-  <div class="sk2-m"><div><div class="in"><p>${esc(s.d)}。触发：“${esc(s.tr)}”</p><ol>${steps(s).map(t=>`<li>${esc(t)}</li>`).join('')}</ol><button class="wl pri" type="button" data-open="${i}">看完整 Skill</button></div></div></div></li>`).join('');
- function show(i){if(i===cur)return;cur=i;const s=SKILLS[i];$$('.sk2-row',L).forEach(b=>b.setAttribute('aria-current',String(+b.dataset.k===i)));
-  body.classList.add('sw');setTimeout(()=>{$('#skPath').textContent=`skills/${s.id}/SKILL.md`;$('#skGh').href=s.gh;
-   body.innerHTML=`<div class="fm">---<br><i>name:</i> ${esc(s.id)}<br><i>description:</i> ${esc(desc(s))}<br>---</div><p class="h1">${esc(s.t)} · ${esc(s.en)}</p><ol class="h2s">${steps(s).map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="tr"><em>TRIGGER</em>“${esc(s.tr)}”</p>`;
-   body.classList.remove('sw');},RM?0:180);}
- const wide=()=>matchMedia('(min-width:901px)').matches;
- L.addEventListener('pointerover',e=>{const b=e.target.closest('.sk2-row');if(!b||!wide()||e.pointerType==='touch')return;clearTimeout(ht);ht=setTimeout(()=>show(+b.dataset.k),90);});
- L.addEventListener('focusin',e=>{const b=e.target.closest('.sk2-row');if(b&&wide())show(+b.dataset.k);});
- L.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openSkill(+o.dataset.open);return;}
-  const b=e.target.closest('.sk2-row');if(!b)return;const i=+b.dataset.k;
-  if(wide()){openSkill(i);return;}
-  const m=b.nextElementSibling,op=!m.classList.contains('open');$$('.sk2-m.open',L).forEach(x=>{x.classList.remove('open');x.previousElementSibling.setAttribute('aria-expanded','false');});
-  if(op){m.classList.add('open');b.setAttribute('aria-expanded','true');}});
- $('#skOpen').addEventListener('click',()=>openSkill(cur));
- $('#skCopy').addEventListener('click',e=>copy(SKILLS[cur].body,e.currentTarget));
- $('#spCap').innerHTML=CAP.map(c=>`<div><b>${esc(c.t)}</b><span>${c.tags.map(esc).join(' · ')}</span></div>`).join('');
- show(0);}
-/* prompt · 结构解剖 */
-{const P=[{k:'角色',en:'Role',l:'你是一位资深项目经理，说话直接但有分寸。',m:'定语气和专业度'},
- {k:'任务',en:'Task',l:'写一封邮件，催设计团队周五前交付首页设计稿。',m:'说清要做什么'},
- {k:'上下文',en:'Context',l:'原定周三交付，已延期两天；周五下午要给客户演示。',m:'给出为什么急'},
- {k:'约束',en:'Constraint',l:'不超过 120 字；不指责个人；不抄送领导。',m:'划出不能越过的线'},
- {k:'输出格式',en:'Format',l:'输出：邮件标题 + 正文，正文分三段。',m:'让结果拿来就能用'},
- {k:'示例',en:'Example',l:'语气参考：「辛苦大家，最后冲一下，周五见稿。」',m:'对齐风格，少改几轮'}];
- const MISS=['缺了它，语气全靠模型猜','缺了它，只能泛泛而谈','缺了它，催了也没说服力','缺了它，容易写得又长又重','缺了它，每次结构都不同','缺了它，要来回改好几轮'];
- const pa=$('#pa');
- $('#paKeys').innerHTML=P.map((p,i)=>`<li data-p="${i}" tabindex="0"><b>${esc(p.k)}<small lang="en">${esc(p.en)}</small></b><span>${esc(p.m)}。<em>${esc(MISS[i])}</em></span></li>`).join('');
- $('#paPre').innerHTML=P.map((p,i)=>`<span data-p="${i}"><em>【${esc(p.k)}】</em>${esc(p.l)}</span>`).join('');
- function hl(i){pa.classList.toggle('pa-dim',i!=null);$$('[data-p]',pa).forEach(x=>x.classList.toggle('on',i!=null&&+x.dataset.p===i));}
- pa.addEventListener('pointerover',e=>{const t=e.target.closest('[data-p]');hl(t?+t.dataset.p:null);});
- pa.addEventListener('pointerleave',()=>hl(null));
- pa.addEventListener('focusin',e=>{const t=e.target.closest('[data-p]');if(t)hl(+t.dataset.p);});
- pa.addEventListener('focusout',()=>hl(null));}
+/* 统一资料库 */
+const CPY='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>';
+const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+async function cpIcon(text,btn){let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch(e){try{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-9999px;opacity:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(_){}}
+ btn.classList.toggle('ok',ok);btn.innerHTML=ok?CHK:CPY;btn.setAttribute('aria-label',ok?'已复制':'复制失败');clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove('ok');btn.innerHTML=CPY;},1600);}
+const TTS=['#ffe1ec','#ece6ff','#ffe9dc','#dff0ff','#e8f6ee','#fff0d6'];
+function makeLib(root,o){const tabsEl=$('.kb-tabs',root),grid=$('.kb-grid',root),nEl=$('.kb-n',root),more=$('.kb-more',root),inp=$('input',root);
+ let cat='全部',q='',lim=o.page,all=false;const items=o.items;const cats=['全部',...new Set(items.map(o.cat))];const tint={};cats.slice(1).forEach((c,k)=>tint[c]=TTS[k%TTS.length]);
+ const cnt=c=>c==='全部'?items.length:items.filter(x=>o.cat(x)===c).length;
+ tabsEl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}<sup>${cnt(c)}</sup></button>`).join('');
+ function draw(){const k=q.trim().toLowerCase();const list=items.map((x,i)=>({x,i})).filter(({x})=>(cat==='全部'||o.cat(x)===cat)&&(!k||o.text(x).toLowerCase().includes(k)));
+  const show=all?list:list.slice(0,innerWidth<=520?Math.min(4,lim):lim);
+  grid.innerHTML=show.length?show.map(({x,i},n)=>{const t=o.tile(x,i);return `<div class="tile" role="button" tabindex="0" data-i="${i}" style="--k:${n};--t:${tint[o.cat(x)]}"><span class="tile-top">${t.top}<i>${esc(o.cat(x))}</i></span><b>${esc(t.title)}</b><span class="tile-d">${esc(t.d)}</span><span class="tile-m"><span>${t.meta}</span><em>查看 →</em></span><button class="tile-cp" type="button" data-cp="${i}" aria-label="复制 ${esc(t.title)}">${CPY}</button></div>`;}).join(''):`<p class="kb-empty">没有找到匹配的${o.unit}，换个关键词试试。</p>`;
+  nEl.textContent=list.length===items.length?`共 ${items.length} 个${o.unit}`:`找到 ${list.length} 个 · 共 ${items.length} 个`;
+  const rest=list.length-show.length;more.hidden=rest<=0;more.textContent=`展开全部 · 还有 ${rest} 个`;}
+ tabsEl.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;all=false;$$('button',tabsEl).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();});
+ inp.addEventListener('input',()=>{q=inp.value;draw();});
+ more.addEventListener('click',()=>{all=true;draw();});
+ grid.addEventListener('click',e=>{const c=e.target.closest('[data-cp]');if(c){e.stopPropagation();cpIcon(o.body(items[+c.dataset.cp]),c);return;}const t=e.target.closest('.tile');if(t)o.open(+t.dataset.i);});
+ grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('tile')){e.preventDefault();o.open(+e.target.dataset.i);}});
+ draw();}
+const SKCAT={'web-clipper':'信息整理','brainstorm':'思考','prd-writer':'产品','magazine-deck':'演示','web-slides':'演示','de-ai-tone':'写作','xhs-cards':'内容','infographic':'内容'};
+makeLib($('#libSk'),{items:SKILLS,page:8,unit:' Skill',cat:s=>s.c||SKCAT[s.id]||'其他',text:s=>s.t+s.en+s.d+s.tr+s.id,body:s=>s.body,open:i=>openSkill(i),
+ tile:(s,i)=>({top:`SKILL.md · ${String(i+1).padStart(2,'0')}`,title:s.t,d:s.d,meta:`“${esc(s.tr)}”`})});
+makeLib($('#libPr'),{items:PROMPTS,page:8,unit:' Prompt',cat:p=>p.c,text:p=>p.t+p.d+p.b+p.c,body:p=>p.b,open:i=>openPrompt(i),
+ tile:(p,i)=>({top:`.prompt · ${String(i+1).padStart(2,'0')}`,title:p.t,d:p.d,meta:`约 ${Math.round(p.b.length/100)*100} 字${p.b.includes('{{')?' · 含变量':''}`})});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-skcopy]');if(a){copy(SKILLS[+a.dataset.skcopy].body,a);return;}const b=e.target.closest('[data-pcopy]');if(b)copy(PROMPTS[+b.dataset.pcopy].b,b);});
+$('#spCap').innerHTML=CAP.map(c=>`<div><b>${esc(c.t)}</b><span>${c.tags.map(esc).join(' · ')}</span></div>`).join('');
 /* 复制邮箱彩蛋 */
 document.addEventListener('click',e=>{const b=e.target.closest('.ctr [data-copy]');if(!b||RM)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top;
  const fx=document.createElement('div');fx.className='mailfx';fx.setAttribute('aria-hidden','true');
  const ty=Math.min(Math.max(140,y-110),innerHeight-140)-y,tx=Math.min(Math.max(120,x),innerWidth-200)-x;
  fx.innerHTML=`<div class="env" style="left:${x}px;top:${y}px;--tx:${tx}px;--ty:${ty}px"><span class="stamp">已收到 ✦</span></div>`+Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2,d=50+Math.random()*60;return `<i class="sp" style="left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-20}px;background:${i%3?'#ff3d8b':'#ffb3cf'};animation-delay:${i%4*40}ms"></i>`;}).join('');
  document.body.appendChild(fx);setTimeout(()=>fx.remove(),2200);});
-/* prompts */
-let cat='全部',pq='';const cats=['全部',...new Set(PROMPTS.map(p=>p.c))];
-const flt=$('#flt'),pg=$('#pg'),pcount=$('#pcount');
-function drawChips(){flt.innerHTML=cats.map(c=>`<button class="fb" type="button" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');}
-function drawPrompts(){const q=pq.trim().toLowerCase();const list=PROMPTS.map((p,i)=>({p,i})).filter(({p})=>(cat==='全部'||p.c===cat)&&(!q||(p.t+p.d+p.b+p.c).toLowerCase().includes(q)));
- pcount.textContent=`共 ${PROMPTS.length} 条${list.length!==PROMPTS.length?`，当前显示 ${list.length} 条`:''}`;
- pg.innerHTML=list.length?list.map(({p,i})=>`<article class="pc"><p class="pk">${esc(p.c)}</p><h3 class="pt">${esc(p.t)}</h3><p class="pdsc">${esc(p.d)}</p><details class="pd"><summary>查看完整 Prompt</summary><pre class="pp" data-lenis-prevent>${esc(p.b)}</pre></details><div class="pfoot"><button class="cp" type="button" data-i="${i}">复制 Prompt</button>${p.b.includes('{{')?'<small>{{ }} 中的内容替换为你的信息</small>':''}</div></article>`).join(''):`<div class="empty">没有找到匹配的 Prompt，换个关键词试试。</div>`;}
-drawChips();drawPrompts();
-flt.addEventListener('click',e=>{const b=e.target.closest('.fb');if(!b)return;cat=b.textContent;drawChips();drawPrompts();});
-$('#pq').addEventListener('input',e=>{pq=e.target.value;drawPrompts();});
-
 /* style transfer */
 const sslug=x=>x.en.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const svPair={};
@@ -1556,15 +1571,17 @@ function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i],n=svPair
  showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:x.kw.join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(x.prompt)}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
 function openSkill(i){if(i<0||i>=SKILLS.length)return;const s=SKILLS[i];
  showReader('skill',i,{bt:`AI SKILLS · ${no2(i)} / ${SKILLS.length}`,meta:s.id,title:s.t,sum:s.d,links:`<button class="rl pri" type="button" data-skcopy="${i}">复制 Skill</button><a class="rl" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub SKILL.md ↗</a>`,html:`<p class="lead">触发示例：“${esc(s.tr)}”</p><pre class="rd-pre">${esc(s.body)}</pre>`,unit:'个 Skill',prev:SKILLS[i-1]&&SKILLS[i-1].t,next:SKILLS[i+1]&&SKILLS[i+1].t,hash:'skill-'+s.id});}
+function openPrompt(i){if(i<0||i>=PROMPTS.length)return;const p=PROMPTS[i];
+ showReader('prompt',i,{bt:`PROMPT · ${no2(i)} / ${PROMPTS.length}`,meta:p.c,title:p.t,sum:p.d,links:`<button class="rl pri" type="button" data-pcopy="${i}">复制 Prompt</button>`,html:(p.b.includes('{{')?'<p class="lead">{{ }} 中的内容替换为你的信息。</p>':'')+`<pre class="rd-pre">${esc(p.b)}</pre>`,unit:'条',prev:PROMPTS[i-1]&&PROMPTS[i-1].t,next:PROMPTS[i+1]&&PROMPTS[i+1].t,hash:'prompt-'+i});}
 function closePost(){if(rdI<0)return;const last=rdI,kind=rdKind;rdI=-1;rd.classList.remove('open');root.classList.remove('rd-lock');if(lenis)lenis.start();
  setTimeout(()=>{if(rdI<0){rd.hidden=true;const lf=rd.querySelector('.rd-live iframe');if(lf)lf.remove();}},420);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
  if(kind==='post'&&last!==jcur)goPost(last);if(rdFocus&&rdFocus.focus)rdFocus.focus({preventScroll:true});}
-const rdOpen=i=>({post:openPost,work:openWork,style:openStyle,skill:openSkill}[rdKind])(i);
+const rdOpen=i=>({post:openPost,work:openWork,style:openStyle,skill:openSkill,prompt:openPrompt}[rdKind])(i);
 rd.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closePost();return;}const g=e.target.closest('[data-go]');if(g&&!g.disabled)rdOpen(rdI+ +g.dataset.go);});
 rdIn.addEventListener('scroll',()=>{const m=rdIn.scrollHeight-rdIn.clientHeight;$('.rd-prog',rd).style.width=(m>0?rdIn.scrollTop/m*100:0)+'%';},{passive:true});
 document.addEventListener('keydown',e=>{if(rdI<0)return;if(e.key==='Escape'){e.preventDefault();closePost();}else if(e.key==='ArrowRight'&&e.altKey){rdOpen(rdI+1);}else if(e.key==='ArrowLeft'&&e.altKey){rdOpen(rdI-1);}});
 document.addEventListener('focusin',e=>{if(rdI>=0&&!rd.contains(e.target))rdIn.focus({preventScroll:true});});
-function hashPost(){const id=location.hash.slice(1);if(id.startsWith('style-')){const k=STYLES.findIndex(x=>'style-'+sslug(x)===id);if(k>=0){selTab('style');openStyle(k);return;}}if(id.startsWith('work-')){const k=VIBE.findIndex(w=>'work-'+w.id===id);if(k>=0){openWork(k);return;}}if(id.startsWith('skill-')){const k=SKILLS.findIndex(s=>'skill-'+s.id===id);if(k>=0){openSkill(k);return;}}
+function hashPost(){const id=location.hash.slice(1);if(id.startsWith('style-')){const k=STYLES.findIndex(x=>'style-'+sslug(x)===id);if(k>=0){selTab('style');openStyle(k);return;}}if(id.startsWith('work-')){const k=VIBE.findIndex(w=>'work-'+w.id===id);if(k>=0){openWork(k);return;}}if(id.startsWith('skill-')){const k=SKILLS.findIndex(s=>'skill-'+s.id===id);if(k>=0){openSkill(k);return;}}if(/^prompt-\d+$/.test(id)){const k=+id.slice(7);if(PROMPTS[k]){selTab('text');openPrompt(k);return;}}
  const i=POSTS.findIndex(p=>p.id===id);if(i>=0){if(!shelfSticky())setActive(i);openPost(i);}else if(rdI>=0)closePost();}
 addEventListener('hashchange',hashPost);
 

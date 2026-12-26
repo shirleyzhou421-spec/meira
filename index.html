@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff3d8b'/></svg>">
 <title>Meira · 史丽梅 — AI 产品经理</title>
-<meta name="claude:search" content="Personal site of Meira (史丽梅), an AI product manager. A pink glass 3D script wordmark floats over a white, pointer-reactive light field and dissolves into dots on scroll, followed by beliefs and capabilities, a vibe coding portfolio, a skills map with working principles, five AI product case studies with live demos, a prompt library with twelve photo style-transfer image prompts shown as before/after pairs plus searchable text prompts with copy buttons, a scroll-driven bookshelf of 20 AI essays with a reader, and an about page with work history. Similar to a designer portfolio or personal homepage.">
+<meta name="claude:search" content="Personal site of Meira (史丽梅), an AI product manager. A pink glass 3D script wordmark floats over a white, pointer-reactive light field and dissolves into dots on scroll, followed by beliefs and capabilities, a vibe coding portfolio, a skills map with working principles, five AI product case studies with live demos, a prompt library with thirteen photo style-transfer image prompts shown as before/after pairs plus searchable text prompts with copy buttons, a scroll-driven bookshelf of 20 AI essays with a reader, and an about page with work history. Similar to a designer portfolio or personal homepage.">
 <meta name="description" content="我是史丽梅（Meira），AI 产品经理。从界面设计走到智能体落地，专注一件事：把 AI 能力转化为可衡量的业务结果。">
 <script>(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){d.classList.remove('anim')},3500)}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -914,6 +914,18 @@ const STYLES=[
 基于真实照片但不机械描摹，优先提取人物最有辨识度的 3～5 个特征（脸型、眉眼、鼻子、嘴部表情、发型轮廓与头部角度），保留标志性配饰（如眼镜、发饰、耳饰等）与发型特征，将原图中最有记忆点的神态和表情轻微放大作为视觉焦点：眉毛粗而有性格、带干彩铅颗粒感；眼神直接生动；鼻子提炼为暖橘色几何色块并点缀极简鼻孔细节；嘴部用珊瑚红平涂色块与简洁线条强化表情张力；脸颊点缀柔和浅粉腮红，保留标志性的小痣等个人特征；头发简化为大块深色剪影，边缘仅保留几缕松弛飘逸的干彩铅碎发丝。服装简化为浅白或明快纯色平涂，领口带轻微干彩铅笔触。
 
 整体采用大面积干净平涂色块（flat color blocks）搭配轻微干彩铅毛边（digital crayon edge），线条少而松弛，避免光滑矢量感，色彩明快单纯（柔和暖调肤色、珊瑚红唇、暖橘色鼻头、浅天蓝背景、柔和浅白高光），弱化写实光影与复杂笔触。可搭配精简英文副标。仅在主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、写实皮肤、厚重蜡笔、上下对照、分割线与乱码。`},
+  {name:'浓色马克笔人物画',en:'Bold Marker Portrait',art:'marker',title:'MARKER',kw:['浓色马克笔','宽头笔触','马蒂斯纯色','手写英文'],pairs:[
+    {before:'media/sv-bold-marker-1a.jpg',after:'media/sv-bold-marker-1b.jpg'},
+    {before:'media/sv-bold-marker-2a.jpg',after:'media/sv-bold-marker-2b.jpg'}
+  ],prompt:`将上传照片中的人物重构为一幅当代艺术感的浓色马克笔人物画（bold chisel-tip marker portrait）。只输出一张完整的横向画面，画面铺满到四边，不要出现原照片，不要上下对照、左右拼图、分割线或相框。
+
+以上传照片为唯一人物参考。根据照片中人物最有辨识度的特征——脸型、发型、五官位置、头部角度、肩膀方向、姿势、服装轮廓与图案、手势、配饰与表情——将同一个人重新画出来。不是滤镜，不是写实临摹，而是像画家看过这个人后，用几支颜色浓郁的宽头马克笔，在白色画纸上快速重新画出这个瞬间。必须让人一眼感到绘画性，第二眼认出是照片里的同一个人。完整保留人物身份、年龄感、肤色深浅、神态、姿势、头部角度、发型、五官关系、服装、配饰与关键动作。闭眼不能改睁眼，闭嘴不能改露齿笑，侧脸不能改正脸，背影不能补面孔。
+
+色彩与造型参考 Matisse 式鲜明纯色关系、简化轮廓与色块节奏，但必须转译为马克笔绘画：使用饱和的钴蓝、天蓝、亮柠檬黄、鲜艳橙红、活泼绿色等浓郁纯色。人物本身也要用宽头马克笔来画：皮肤、头发、衣服都由扁平凿形的宽笔触和方向明确的排线铺成，每一笔都能看出马克笔的笔宽、笔触起止和重叠痕迹，肤色用两三块概括的暖色平涂，不要细腻渐变，不要一根根刻画发丝，不要写实皮肤纹理、毛孔、高光或闪粉。五官用简洁的深色马克笔线条概括，但要保留原照片的脸型、五官特征和表情。笔触之间与画面边缘留出自然未着色的白纸呼吸空隙，呈现手绘纸面感。背景用少量大块马克笔色面概括原场景的主要颜色，不要写实描绘背景细节。笔触边缘要干脆利落，颜色饱和平涂，不要水彩或水粉式的晕染、渗化和柔和过渡。不能变成剪纸、拼贴、像素、贝壳材质、光滑矢量、油画、水彩、水粉、彩铅素描或 3D。整张图就是白色画纸本身，四边直接是纸面，不要画出纸的边缘、书页、装订线、阴影边框或桌面。
+
+在背景留白处，用黑色马克笔手写一句简短、俏皮的英文短句，可配一个小笑脸或简单涂鸦，带当代速写本式的轻松幽默，自然融入负空间，不遮挡人物面部。文字必须拼写正确、清晰可读。
+
+可搭配精简英文副标。仅在主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、上下对照、分割线与乱码。`},
 ];
 // 新风格追加在数组末尾即可：页面倒序显示，最新的排在第一个
 STYLES.reverse();

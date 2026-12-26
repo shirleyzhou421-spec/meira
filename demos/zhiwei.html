@@ -11,7 +11,7 @@
   --pink:#ff3d8b;--rose:#ff8fb8;--blush:#fff0f5;
   --ok:#059669;
   --sans:"Inter","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-  --mono:"JetBrains Mono","Noto Sans SC",ui-monospace,monospace;
+  --mono:var(--sans);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -54,7 +54,7 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
 .btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
 
 .side{display:grid;gap:16px;position:sticky;top:80px}
-.capc{background:#fff;border:1px solid rgba(255,61,139,.4);border-radius:14px;padding:20px;box-shadow:0 20px 44px -28px rgba(255,61,139,.3)}
+.capc{background:#fff;border:1px solid rgba(255,61,139,.4);border-radius:14px;padding:20px;box-shadow:none}
 .ctag{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#fff;background:var(--pink);border-radius:99px;padding:2px 10px;margin-bottom:10px}
 .capc h4{font-size:17px;margin-bottom:8px;line-height:1.4}
 .capc p{font-size:13.5px;color:var(--grey);line-height:1.7}
@@ -62,14 +62,36 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
 .capc .mx .r{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
 .capc .mx .r em{font-style:normal;color:var(--pink);font-weight:700;white-space:nowrap}
 .steps{list-style:none;display:grid;gap:8px;margin-top:12px}
-.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;transition:all .3s}
-.steps li .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 11.5px var(--mono);border:1px solid var(--line2);color:var(--grey);transition:all .3s}
-.steps li b{display:block;font-size:14px}
-.steps li span{color:var(--grey);font-size:12.5px}
-.steps li.cur{border-color:rgba(255,61,139,.55);background:rgba(255,61,139,.07);transform:translateX(-2px)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line2);border-radius:999px;background:#fff}
+.seg button{min-height:38px;padding:0 18px;border:0;border-radius:999px;background:transparent;font:600 13.5px var(--sans);color:var(--grey);cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pbtn{min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:999px;background:#fff;font:13.5px var(--sans);color:var(--ink);cursor:pointer;transition:border-color .2s}
+.pbtn:hover{border-color:var(--ink)}
+.pbtn[hidden]{display:none}
+.phint{font-size:13.5px;color:var(--grey)}
+.cursor{position:absolute;left:0;top:0;width:26px;height:26px;z-index:20;pointer-events:none;opacity:0;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .3s}
+.cursor.show{opacity:1}
+.cursor svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 6px rgba(31,14,23,.35));transform-origin:20% 10%}
+.cursor.down svg{animation:press .32s ease}
+.cursor.hold svg{transform:scale(.82)}
+@keyframes press{45%{transform:scale(.74)}}
+.steps button{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:13.5px/1.7 var(--sans);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .25s,background .25s}
+.steps button:hover{border-color:var(--rose)}
+.steps b,.steps small{display:block}
+.steps b{font-size:14px}
+.steps small{font-size:12.5px;color:var(--grey)}
+.steps .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 11.5px var(--sans);border:1px solid var(--line2);color:var(--grey);transition:all .25s}
+.steps li.cur button{border-color:rgba(255,61,139,.55);background:var(--blush)}
 .steps li.cur .n{background:var(--pink);border-color:var(--pink);color:#fff}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (max-width:680px){.phint{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.cursor{transition:none}}
 .steps li.done .n{background:#ecfdf5;border-color:#a7f3d0;color:var(--ok)}
-.steps li.done .n::before{content:"✓"}.steps li.done .n i{display:none}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:2px 0 14px;padding:3px;border-radius:10px;background:var(--blush)}
+.tabs button{min-height:36px;border:0;border-radius:8px;background:transparent;font:13px var(--sans);color:#7a5566;cursor:pointer;transition:background .2s,color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed="true"]{background:#fff;color:#c2185b;font-weight:600;box-shadow:0 1px 4px rgba(122,18,64,.14)}
 .live{display:flex;align-items:center;gap:8px;margin-top:12px;font:12px var(--mono);color:#c2185b}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 rgba(255,61,139,.5);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,61,139,0)}100%{box-shadow:0 0 0 0 rgba(255,61,139,0)}}
@@ -119,11 +141,17 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
 <section id="app">
   <div class="wrap">
     <h2>在手机框里直接上手</h2>
-    <p class="lead">跟着右侧三步走一遍；底部的星库、星图和双星对撞也都能点。手机上可以点「全屏打开」，再「添加到主屏幕」当 App 用。</p>
+    <p class="lead">先看它自己走一遍；点右侧任意一步可以跳过去，点手机画面就能自己上手。手机上可以点「全屏打开」，再「添加到主屏幕」当 App 用。</p>
+    <div class="player" id="player">
+      <div class="seg" role="group" aria-label="演示方式"><button type="button" id="mAuto" aria-pressed="true">自动演示</button><button type="button" id="mSelf" aria-pressed="false">自己体验</button></div>
+      <button class="pbtn" type="button" id="pp">暂停</button>
+      <button class="pbtn" type="button" id="rp">从头看</button>
+      <span class="phint" id="phint" role="status"></span>
+    </div>
 
     <div class="app-layout">
       <div class="stage">
-        <div class="phone"><iframe id="app-frame" src="zhiwei/" title="知微 Mote 在线体验" allow="microphone; clipboard-write"></iframe></div>
+        <div class="phone"><iframe id="app-frame" src="zhiwei/" title="知微 Mote 在线体验" allow="microphone; clipboard-write"></iframe><div class="cursor" id="simcur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2l14 10-6 1.5 3.5 6.5-2.5 1.3L10.5 15 5 18z" fill="#fff" stroke="#1f0e17" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
         <div class="stage-bar">
           <a class="btn pri" href="zhiwei/" target="_blank" rel="noopener">全屏打开 ↗</a>
           <button class="btn" type="button" id="resetBtn">↻ 恢复示例数据</button>
@@ -135,14 +163,14 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
           <span class="ctag">三步体验</span>
           <h4>从一闪念，到一颗新星</h4>
           <ol class="steps" id="steps">
-            <li class="cur"><span class="n"><i>01</i></span><div><b>长按底部 ✦</b><span>按住说话；不方便出声就轻点，改用文字速记</span></div></li>
-            <li><span class="n"><i>02</i></span><div><b>松手，坍缩进灵动岛</b><span>光子流线飞向顶部，岛里显示 AI 提炼进度</span></div></li>
-            <li><span class="n"><i>03</i></span><div><b>点亮新星轨</b><span>新卡片带 NEW 标记，并自动连上相关的星</span></div></li>
+            <li class="cur"><button type="button"><span class="n">1</span><span><b>长按底部 ✦</b><small>按住说话；不方便出声就轻点，改用文字速记</small></span></button></li>
+            <li><button type="button"><span class="n">2</span><span><b>松手，坍缩进灵动岛</b><small>光子流线飞向顶部，岛里显示 AI 提炼进度</small></span></button></li>
+            <li><button type="button"><span class="n">3</span><span><b>点亮新星轨</b><small>新卡片带 NEW 标记，并自动连上相关的星</small></span></button></li>
           </ol>
           <div class="live"><i></i><span id="liveText">等待你按下 ✦</span></div>
         </div>
         <div class="capc" id="tabCard">
-          <span class="ctag" id="tabTag">当前页 · 星轨</span>
+          <div class="tabs" id="tabs" role="group" aria-label="切换页面"><button type="button" data-tab="stream">星轨</button><button type="button" data-tab="vault">星库</button><button type="button" data-tab="cosmos">星图</button><button type="button" data-tab="spark">灵感</button></div>
           <h4 id="tabTitle">时间流里的每一颗星</h4>
           <p id="tabDesc">顶部的日食星盘显示星卡数量和双链数，下面按时间排开；左右滑动卡片可以置顶或标记已内化。</p>
           <div class="mx" id="tabMx"></div>
@@ -178,6 +206,36 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
 </section>
 
 <script>
+function makePlayer(o){
+  const $=id=>document.getElementById(id),mA=$('mAuto'),mS=$('mSelf'),pp=$('pp'),rp=$('rp'),hint=$('phint'),cur=$('simcur');
+  let auto=false,paused=false,seen=false,idx=0,timers=[],running=false;
+  const clear=()=>{timers.forEach(clearTimeout);timers=[];};
+  const P={
+    at(ms,f){timers.push(setTimeout(f,ms));},
+    point(x,y){cur.classList.add('show');cur.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';},
+    press(){cur.classList.remove('down');void cur.offsetWidth;cur.classList.add('down');},
+    hold(v){cur.classList.toggle('hold',v);},
+    hide(){cur.classList.remove('show','hold','down');},
+    get auto(){return auto;},get index(){return idx;},
+    next(){play((idx+1)%o.scenes.length);},
+    start(i){paused=false;if(!auto){auto=true;o.enter();}idx=i||0;ui();sync(true);},
+    self(){if(!auto)return;halt();auto=false;paused=false;P.hide();o.leave();ui();},
+    ready(){sync(true);}
+  };
+  function ui(){mA.setAttribute('aria-pressed',String(auto));mS.setAttribute('aria-pressed',String(!auto));pp.hidden=!auto;pp.textContent=paused?'继续':'暂停';
+    hint.textContent=auto?(paused?'已暂停，点右侧任意一步可以跳过去看':'正在自动演示，点画面就能自己操作'):o.selfHint;}
+  function halt(){clear();if(running&&o.halt)o.halt();running=false;}
+  function play(i){clear();idx=i;running=true;P.hold(false);o.scenes[i](P);}
+  function sync(force){const go=auto&&!paused&&seen&&!document.hidden&&o.isReady();if(go&&(force||!running)){if(running)halt();play(idx);}else if(!go&&running)halt();}
+  mA.onclick=()=>{if(!auto)P.start(0);};
+  mS.onclick=()=>P.self();
+  pp.onclick=()=>{paused=!paused;ui();sync();};
+  rp.onclick=()=>P.start(0);
+  document.addEventListener('visibilitychange',()=>sync());
+  new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;sync();},{threshold:.15}).observe(o.view);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)ui();else{auto=true;o.enter();ui();}
+  return P;
+}
 (function(){
   const frame=document.getElementById('app-frame');
   const steps=[...document.querySelectorAll('#steps li')];
@@ -190,13 +248,13 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
   };
   let step=0,lastTab='';
   function render(text){
-    steps.forEach((li,i)=>{li.classList.toggle('done',i<step);li.classList.toggle('cur',i===step);});
+    steps.forEach((li,i)=>{li.classList.toggle('done',i<step);li.classList.toggle('cur',i===step);li.querySelector('.n').textContent=i<step?'✓':i+1;});
     if(text)liveText.textContent=text;
   }
   function setStep(n,text){step=Math.max(step,n);render(text);}
   function setTab(k){
     const t=TABS[k];if(!t||k===lastTab)return;lastTab=k;
-    document.getElementById('tabTag').textContent='当前页 · '+t.tag;
+    document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===k)));
     document.getElementById('tabTitle').textContent=t.title;
     document.getElementById('tabDesc').textContent=t.desc;
     document.getElementById('tabMx').innerHTML=t.mx.map(([a,b])=>`<div class="r"><span>${a}</span><em>${b}</em></div>`).join('');
@@ -218,8 +276,35 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
     if(capOn&&step<1){render('文字速记：写完点「入轨」');}
   }
   setInterval(watch,250);
-  frame.addEventListener('load',()=>{step=0;render('等待你按下 ✦');lastTab='';setTab('stream');});
+
+  /* 自动演示：操作都发生在应用的演示状态里，不录音、不出声、不写入访客数据 */
+  const phone=frame.parentElement;
+  const api=()=>{try{return frame.contentWindow.MoteDemo||null;}catch(e){return null;}};
+  function aim(P,sel){let r;try{r=frame.contentDocument.querySelector(sel).getBoundingClientRect();}catch(e){return;}
+    P.point(frame.offsetLeft+r.left+r.width/2-6,frame.offsetTop+r.top+r.height/2-3);}
+  const page=(tab,ms,then)=>P=>{const a=api();a.begin();step=3;render('正在演示：'+TABS[tab].tag);aim(P,'[data-nav="'+tab+'"]');
+    P.at(900,()=>{P.press();a.tab(tab);if(then)then(P,a);});P.at(ms,P.next);};
+  const release=(P,a)=>{P.hold(false);a.release();step=1;render('AI 提炼中');P.at(700,()=>P.hide());P.at(3600,P.next);};
+  const SCENES=[
+    P=>{const a=api();a.begin(true);a.tab('stream');step=0;render('准备按下 ✦');P.at(500,()=>aim(P,'#captureOrbBtn'));P.at(1400,()=>{P.hold(true);a.hold();});P.at(4600,P.next);},
+    P=>{const a=api();a.begin();a.tab('stream');if(a.holding)release(P,a);else{step=0;render();aim(P,'#captureOrbBtn');a.hold();P.hold(true);P.at(900,()=>release(P,a));}},
+    P=>{const a=api();a.begin();a.tab('stream');P.hide();a.light();step=3;render('✓ 新星点亮，已连上相关的星');P.at(4200,P.next);},
+    page('vault',4200),page('cosmos',4800),
+    page('spark',7600,(P,a)=>{P.at(1300,()=>aim(P,'#fireCollisionBtn'));P.at(2200,()=>{P.press();a.collide();});P.at(2900,()=>P.hide());})
+  ];
+  const TABSCENE={stream:0,vault:3,cosmos:4,spark:5};
+  const player=makePlayer({view:phone,scenes:SCENES,selfHint:'现在由你操作，试试长按 ✦ 说一句话',
+    isReady:()=>!!api(),enter(){},halt(){const a=api();if(a)a.cancel();},
+    leave(){const a=api();if(a)a.end();step=0;render('等待你按下 ✦');}});
+  steps.forEach((li,i)=>li.querySelector('button').addEventListener('click',()=>{const a=api();if(i===2&&a)a.begin(true);player.start(i);}));
+  document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
+    if(player.auto)player.start(TABSCENE[b.dataset.tab]);else{const a=api();if(a)a.tab(b.dataset.tab);}});
+  frame.addEventListener('load',()=>{step=0;render('等待你按下 ✦');lastTab='';setTab('stream');
+    try{frame.contentDocument.addEventListener('pointerdown',e=>{if(e.isTrusted&&player.auto)player.self();},true);}catch(e){}
+    setTimeout(player.ready,900);});
+  if(api())player.ready();
   document.getElementById('resetBtn').addEventListener('click',()=>{
+    player.self();
     try{const s=frame.contentWindow.localStorage;Object.keys(s).filter(k=>/^mote_/.test(k)).forEach(k=>s.removeItem(k));}catch(e){}
     frame.src='zhiwei/?r='+Date.now();
   });

@@ -1,5 +1,5 @@
 /* 知微 · Mote — 01 日食视界 PWA Service Worker */
-const CACHE_NAME = "mote-eh-web-v2";
+const CACHE_NAME = "mote-eh-web-v3";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

@@ -7,6 +7,10 @@ if (IS_EMBED) document.documentElement.classList.add("is-embed");
 (() => {
   "use strict";
 
+  // 演示状态：由个站的自动演示开启。期间不录音、不出声、不请求云端、不写入本地存储，结束后还原访客的星卡
+  const DEMO = { on: false, gen: 0, saved: null, tab: "stream" };
+  const demoExpired = (card) => card.demoGen !== undefined && (!DEMO.on || card.demoGen !== DEMO.gen);
+
   const STORAGE_KEY = "mote_event_horizon_v1";
   const DRAFT_KEY = "mote_event_horizon_draft_v1";
   const AI_CONFIG_KEY = "mote_ai_config_v1";
@@ -109,7 +113,7 @@ if (IS_EMBED) document.documentElement.classList.add("is-embed");
     let enabled = true;
 
     function ensure() {
-      if (!enabled) return null;
+      if (!enabled || DEMO.on) return null;
       if (!ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) ctx = new AudioCtx();
@@ -428,6 +432,7 @@ if (IS_EMBED) document.documentElement.classList.add("is-embed");
   }
 
   function saveCards() {
+    if (DEMO.on) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cards));
     } catch (_) {}
@@ -2101,7 +2106,7 @@ if (IS_EMBED) document.documentElement.classList.add("is-embed");
       liveInterimText = "";
       usingRealMic = false;
 
-      if (aiConfig.realVoice && SpeechRec) {
+      if (aiConfig.realVoice && SpeechRec && !DEMO.on) {
         try {
           recognition = new SpeechRec();
           recognition.lang = "zh-CN";
@@ -2214,7 +2219,16 @@ if (IS_EMBED) document.documentElement.classList.add("is-embed");
       }, 2400);
     }
 
-    return { playAutoDemo };
+    // 演示中断时静默收起录音面板，不提示、不提交
+    function cancelQuiet() {
+      if (!isRecording) return;
+      isRecording = false;
+      cancelAnimationFrame(rafId);
+      el.captureOrbBtn.classList.remove("holding");
+      el.voiceSheet.classList.add("hidden");
+    }
+
+    return { playAutoDemo, hold: startRecording, release: stopRecording, cancelQuiet, isHolding: () => isRecording };
   })();
 
   // ==================== 14. 极速落笔 / 原生分享半屏 & 300ms 草稿防丢 ====================
@@ -2416,6 +2430,7 @@ if (IS_EMBED) document.documentElement.classList.add("is-embed");
   }
 
   function finalizeNewCard(newCard, statusPrefix) {
+    if (demoExpired(newCard)) return;
     (newCard.links || []).forEach((tid) => {
       const target = getCardById(tid);
       if (target) {
@@ -2439,9 +2454,11 @@ if (IS_EMBED) document.documentElement.classList.add("is-embed");
 
   // 核心招牌动画：光子流线飞入灵动岛 → 云端或本地 AI 提炼建链 → 新星卡点亮星轨
   function commitNewCardWithPhoton(newCard, startX, startY) {
+    if (DEMO.on) newCard.demoGen = DEMO.gen;
     Haptics.photonWhoosh();
     FxEngine.launchPhotonToIsland(startX, startY, () => {
-      if (MoteAI.isConfigured()) {
+      if (demoExpired(newCard)) return;
+      if (MoteAI.isConfigured() && !DEMO.on) {
         let pct = 18;
         Island.showProgress("✦ 云端 AI 提炼与织链中…", pct);
         const tickTimer = setInterval(() => {
@@ -3318,6 +3335,41 @@ if (IS_EMBED) document.documentElement.classList.add("is-embed");
     CosmosEngine.sync();
     SparkEngine.pickDefaultPair();
   }
+
+  // 个站自动演示接口（同源父页面调用）
+  window.MoteDemo = {
+    get holding() { return VoiceCapture.isHolding(); },
+    begin(fresh) {
+      if (!DEMO.on) {
+        DEMO.saved = JSON.stringify(state.cards);
+        DEMO.on = true;
+      } else if (!fresh) return;
+      DEMO.gen += 1;
+      state.cards = JSON.parse(DEMO.saved);
+      renderAll();
+    },
+    end() {
+      if (!DEMO.on) return;
+      VoiceCapture.cancelQuiet();
+      DEMO.on = false;
+      state.cards = JSON.parse(DEMO.saved);
+      DEMO.saved = null;
+      state.freshCardId = null;
+      // 等访客这一下点击完成后再重绘，避免点到的卡片被替换
+      setTimeout(renderAll, 400);
+    },
+    cancel: () => VoiceCapture.cancelQuiet(),
+    hold: () => { if (!VoiceCapture.isHolding()) VoiceCapture.hold(); },
+    release: () => VoiceCapture.release(true),
+    light() {
+      if (state.cards.some((c) => c.demoGen === DEMO.gen)) return;
+      const card = buildCardFromText(VOICE_SAMPLES[state.voiceSampleIdx % VOICE_SAMPLES.length], "voice");
+      card.demoGen = DEMO.gen;
+      finalizeNewCard(card, "新星点亮");
+    },
+    tab: (name) => { if (state.activeTab !== name) switchTab(name); },
+    collide: () => el.fireCollisionBtn.click(),
+  };
 
   // 初始化渲染与首屏欢迎脉冲
   syncSettingsUI();

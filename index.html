@@ -515,6 +515,90 @@ html.rd-lock{overflow:hidden}
 .vc-front{height:auto;margin-top:0;padding:12px 4px 0;background:none;border:0;border-top:1px solid rgba(31,14,23,.18);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;justify-content:flex-end}
 .vc-front i{display:none}.vc-front span{font-size:12.5px;color:var(--grey)}
 @media(max-width:860px){.vc-rec{margin-left:-90px}}
+
+/* ===== Vibe Coding · 程序坞 ===== */
+.dk{position:relative;padding-bottom:8px}
+.dk-win{position:relative;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(255,61,139,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 40px 80px -50px rgba(122,18,64,.45),inset 0 1px 0 #fff;overflow:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s}
+.dk-win.swap{transform:translateY(18px) scale(.97);opacity:.25}
+.dk-bar{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--grey)}
+.dk-bar b{font-weight:500;color:var(--ink)}.dk-bar span:last-child{margin-left:auto}
+.dk-dots{display:flex;gap:7px}.dk-dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dk-dots i:nth-child(2){background:#febc2e}.dk-dots i:nth-child(3){background:#28c840}
+.dk-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding:clamp(16px,2.2vw,28px);align-items:center}
+.dk-shot{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border-radius:10px;overflow:hidden;background:#fff3f7;border:1px solid var(--line);cursor:pointer}
+.dk-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.dk-shot:hover img{transform:scale(1.04)}
+.dk-open{position:absolute;right:12px;bottom:12px;padding:6px 12px;border-radius:99px;background:rgba(31,14,23,.82);color:#fff;font-family:var(--mono);font-size:12px;opacity:0;transform:translateY(6px);transition:.3s}
+.dk-shot:hover .dk-open,.dk-shot:focus-visible .dk-open{opacity:1;transform:none}
+.dk-no{font-family:var(--mono);font-size:12.5px;color:#d81b60;margin:0 0 10px}
+.dk-info h3{font-size:clamp(24px,2.6vw,36px);line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:0}
+.dk-sub{margin:14px 0 22px;font-size:clamp(15px,1.25vw,18px);line-height:1.7;color:#3a2230}
+.dk-act{display:flex;flex-wrap:wrap;gap:8px}
+.dk-flow{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:12px;color:var(--grey)}
+.dk-flow li{position:relative;padding:4px 10px;border-radius:99px;border:1px dashed rgba(31,14,23,.18);cursor:default;animation:dkflow 6s infinite}
+.dk-flow li:nth-child(2){animation-delay:1.5s}.dk-flow li:nth-child(3){animation-delay:3s}.dk-flow li:nth-child(4){animation-delay:4.5s}
+@keyframes dkflow{0%,20%{border-color:var(--pink);color:#d81b60;background:var(--blush)}26%,100%{border-color:rgba(31,14,23,.18);color:var(--grey);background:none}}
+.dk-flow li:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:220px;padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff;font-size:12px;line-height:1.5;z-index:3}
+.dk-dock{display:flex;justify-content:center;align-items:flex-end;gap:10px;width:max-content;max-width:100%;margin:-30px auto 0;padding:10px 14px;border-radius:22px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 20px 40px -24px rgba(122,18,64,.45),inset 0 0 0 1px rgba(255,61,139,.08);position:relative;z-index:2;height:86px}
+.dk-ic{position:relative;flex:none;width:calc(58px * var(--s,1));height:calc(58px * var(--s,1));padding:0;border-radius:calc(14px * var(--s,1));background:#fff center/cover no-repeat;border:1px solid rgba(31,14,23,.08);box-shadow:0 8px 16px -10px rgba(122,18,64,.5);transition:width .18s,height .18s,border-radius .18s;cursor:pointer}
+.dk-dock:not(:hover) .dk-ic{transition:width .35s,height .35s,border-radius .35s}
+.dk-ic::after{content:"";position:absolute;left:50%;bottom:-8px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ink);opacity:0}
+.dk-ic[aria-selected=true]::after{opacity:1}
+.dk-ic span{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);padding:4px 10px;border-radius:8px;background:rgba(31,14,23,.85);color:#fff;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.dk-ic:hover span,.dk-ic:focus-visible span{opacity:1}
+.dk-ic.soon{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#fff0f5 6px,#fff0f5 12px);border:1px dashed rgba(255,61,139,.4);display:grid;place-items:center;color:#d81b60;font-size:22px}
+.dk-sep{width:1px;height:46px;background:var(--line);margin:0 2px 6px}
+@media(max-width:820px){.dk-body{grid-template-columns:minmax(0,1fr)}.dk-dock{margin-top:16px;height:78px;overflow-x:auto}.dk-bar span:last-child{display:none}}
+
+/* ===== Skills · 调音台 ===== */
+.mx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:stretch}
+.mx-screen{position:relative;display:flex;flex-direction:column;border-radius:16px;padding:18px 20px 20px;background:linear-gradient(160deg,#fff,#fff4f8);border:1px solid rgba(255,61,139,.14);box-shadow:0 40px 80px -55px rgba(122,18,64,.45),inset 0 1px 0 #fff;min-height:360px}
+.mx-top{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--grey)}
+.mx-top>span:nth-child(2){color:#d81b60;font-weight:600}
+.mx-led{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(255,61,139,.15);animation:mxled 1.6s infinite}
+@keyframes mxled{50%{box-shadow:0 0 0 8px rgba(255,61,139,0)}}
+.mx-note{transition:opacity .25s}
+.mx-wave{display:block;width:100%;height:110px;margin:12px 0 8px}
+.mx-tags{margin-top:auto;line-height:1.9}
+.mx-tags span{display:inline-block;margin:0 16px 0 0;font-size:calc(12.5px + var(--l,1) * 5px);font-weight:500;letter-spacing:-.005em;transition:opacity .3s,font-size .3s;opacity:calc(.16 + var(--l,1) * .84)}
+.mx-tags span::before{content:'';display:inline-block;width:5px;height:5px;margin:0 7px 3px 0;border-radius:50%;background:currentColor;opacity:.5}
+.mx-desk{display:flex;flex-direction:column;gap:16px;border-radius:16px;padding:18px;background:rgba(255,255,255,.7);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.mx-chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1}
+.mx-ch{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border-radius:12px;background:#fffafc;border:1px solid rgba(31,14,23,.07)}
+.mx-ch em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--grey)}
+.mx-ch b{font-size:14px;font-weight:600;text-align:center;line-height:1.3}
+.mx-ch output{font-family:var(--mono);font-size:12px;color:#d81b60}
+.mx-rail{position:relative;display:flex;gap:8px;height:150px;align-items:stretch}
+.mx-meter{width:6px;border-radius:3px;background:rgba(31,14,23,.07);overflow:hidden;display:flex;align-items:flex-end}
+.mx-meter i{display:block;width:100%;height:calc(var(--l,0) * 100%);background:linear-gradient(to top,var(--c),#ffd6e5);transition:height .12s}
+.mx-ch input{writing-mode:vertical-lr;direction:rtl;width:28px;height:150px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:ns-resize}
+.mx-ch input::-webkit-slider-runnable-track{width:4px;border-radius:2px;background:linear-gradient(to top,var(--c) var(--p,50%),rgba(31,14,23,.1) var(--p,50%))}
+.mx-ch input::-moz-range-track{width:4px;border-radius:2px;background:rgba(31,14,23,.1)}
+.mx-ch input::-moz-range-progress{width:4px;background:var(--c)}
+.mx-ch input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:14px;margin-left:-12px;border-radius:4px;background:linear-gradient(#fff,#f3e6ec);border:1px solid rgba(31,14,23,.25);box-shadow:0 3px 6px -2px rgba(31,14,23,.35),inset 0 -2px 0 rgba(31,14,23,.08)}
+.mx-ch input::-moz-range-thumb{width:28px;height:14px;border-radius:4px;background:#fff;border:1px solid rgba(31,14,23,.25)}
+.mx-ch input:focus-visible{outline:2px solid var(--pink);outline-offset:4px;border-radius:6px}
+.mx-fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mx-pd{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 12px 14px;min-height:44px;border-radius:12px;text-align:left;background:#fff;border:1px solid rgba(31,14,23,.1);transition:transform .15s,border-color .25s,box-shadow .25s}
+.mx-pd:active{transform:translateY(2px)}
+.mx-pd i{position:absolute;right:12px;top:14px;width:9px;height:9px;border-radius:50%;background:rgba(31,14,23,.15);transition:.25s}
+.mx-pd em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--grey)}
+.mx-pd b{font-size:15px;font-weight:600}
+.mx-pd small{font-size:12.5px;color:var(--grey);line-height:1.5}
+.mx-pd[aria-pressed=true]{border-color:rgba(255,61,139,.5);box-shadow:0 10px 22px -16px rgba(255,61,139,.8)}
+.mx-pd[aria-pressed=true] i{background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.aiskg.pads{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pad{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:150px;padding:40px 16px 16px;border-radius:14px;text-align:left;background:linear-gradient(160deg,#fff,var(--pc,#fff0f5));border:1px solid rgba(31,14,23,.08);box-shadow:0 14px 26px -22px rgba(122,18,64,.6),inset 0 -3px 0 rgba(31,14,23,.05);transition:transform .12s,box-shadow .25s}
+.pad:hover{box-shadow:0 18px 30px -20px rgba(255,61,139,.7),inset 0 -3px 0 rgba(31,14,23,.05)}
+.pad:active,.pad.hit{transform:scale(.96)}
+.pad .pk{position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:11.5px;color:var(--grey)}
+.pad b{font-size:17px;font-weight:600}
+.pad small{font-family:var(--mono);font-size:11.5px;color:var(--grey)}
+.pad .pd{font-size:13px;color:#5a4450;line-height:1.5}
+.pad::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,61,139,.35),transparent 60%);opacity:0;transition:opacity .5s}
+.pad.hit::after{opacity:1;transition:none}
+@media(max-width:1000px){.mx{grid-template-columns:minmax(0,1fr)}.aiskg.pads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mx-tags span{margin-right:12px;font-size:calc(12px + var(--l,1) * 3px)}.mx-rail,.mx-ch input{height:120px}.mx-fx{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.dk-flow li,.mx-led{animation:none}}
 </style>
 </head>
 <body>
@@ -563,49 +647,61 @@ html.rd-lock{overflow:hidden}
 <p class="q">设计出身，让我始终从<mark>人</mark>出发，去重塑传统的业务流程。</p>
 </div>
 <div class="feats" data-rv>
-<article class="feat"><h3 lang="en">Agent &amp; Workflow</h3><small>智能体与工作流</small><p>搭建 Agent 与 Workflow，先划清边界：确定性交给规则，理解交给模型，高风险操作交给人确认。</p></article>
-<article class="feat"><h3 lang="en">Model craft</h3><small>微调 · 评测 · 部署</small><p>具备基座模型微调、性能评测与训练部署能力。用评测集和离线回放驱动迭代，而不是凭感觉调参。</p></article>
-<article class="feat"><h3 lang="en">Full cycle</h3><small>产品全流程</small><p>能独立跑通从用户调研、需求分析、PRD 与原型，到排期推进、上线和数据迭代的完整链路。</p></article>
+<article class="feat"><h3 lang="en">Agent &amp; Workflow</h3><small>智能体与工作流</small><p>确定的交给规则，理解交给模型，高风险交给人。</p></article>
+<article class="feat"><h3 lang="en">Model craft</h3><small>微调 · 评测 · 部署</small><p>微调、评测、部署，用数据驱动每一次迭代。</p></article>
+<article class="feat"><h3 lang="en">Full cycle</h3><small>产品全流程</small><p>从调研、PRD 到上线迭代，一个人跑通全链路。</p></article>
 </div>
 </section>
 
 <section class="sec" id="vibecoding" aria-labelledby="h-vc">
 <div class="sh" data-rv>
 <h2 class="h2" id="h-vc">Vibe Coding</h2>
-<div class="sd"><p>用自然语言写软件。我把产品经理的判断力和 AI 编程工具结合起来，把一个想法直接做成能打开、能用的东西。这里收录我的 Vibe Coding 作品。</p></div>
+<div class="sd"><p>用自然语言写软件：把一个想法，直接做成能打开、能用的东西。点下面的程序坞切换作品。</p></div>
 </div>
-<ol class="steps" data-rv>
-<li class="step"><em lang="en">Spec</em><b>写清楚</b><p>先写一页需求：给谁用、在什么场景、怎样算成功。</p></li>
-<li class="step"><em lang="en">Prompt</em><b>对话生成</b><p>让 AI 先搭起骨架，我负责判断取舍与边界。</p></li>
-<li class="step"><em lang="en">Play</em><b>跑起来看</b><p>在真实设备上体验，像用户一样挑毛病并记录。</p></li>
-<li class="step"><em lang="en">Ship</em><b>收敛交付</b><p>小步修改、逐项验收，直到可以放心交给别人用。</p></li>
-</ol>
-<div class="flt" id="wflt" role="group" aria-label="按类型筛选作品"></div>
-<div class="works" id="works" data-rv></div>
+<div class="dk" data-rv>
+<div class="dk-win" id="dkWin">
+<div class="dk-bar"><span class="dk-dots" aria-hidden="true"><i></i><i></i><i></i></span><b id="dkTitle"></b><span id="dkCat"></span></div>
+<div class="dk-body">
+<button class="dk-shot" id="dkShot" type="button"><img id="dkImg" alt=""><span class="dk-open">查看详情 →</span></button>
+<div class="dk-info">
+<p class="dk-no" id="dkNo"></p>
+<h3 id="dkName"></h3>
+<p class="dk-sub" id="dkSub"></p>
+<div class="dk-act" id="dkAct"></div>
+<ol class="dk-flow" aria-label="做法"><li data-tip="先写一页需求：给谁用、怎样算成功">Spec</li><li data-tip="让 AI 搭骨架，我判断取舍与边界">Prompt</li><li data-tip="在真实设备上像用户一样挑毛病">Play</li><li data-tip="小步修改、逐项验收后交付">Ship</li></ol>
+</div>
+</div>
+</div>
+<div class="dk-dock" id="dkDock" role="tablist" aria-label="作品"></div>
+</div>
+
 </section>
 
 <section class="sec" id="skills" aria-labelledby="h-sk">
 <div class="sh" data-rv>
 <h2 class="h2" id="h-sk">Skills</h2>
-<div class="sd"><p>我的能力图谱，以及在 AI 落地时一直坚持的三条原则。</p></div>
+<div class="sd"><p>能力像一张调音台：推子是能力，效果器是原则。推一推，听听它们怎么叠加。</p></div>
 </div>
-<div class="sub" data-rv><h3>能力图谱</h3><p>设计 → 产品 → AI，十余年一路叠加起来的能力。</p></div>
-<div class="skl" id="skl" data-rv></div>
-<div class="sub" data-rv><h3>我怎么做 AI 落地</h3><p>从实践里沉淀下来的三条原则。</p></div>
-<div class="prs" data-rv>
-<article class="pr"><span class="ad" lang="en">Boundaries first</span><div><h4>边界先行</h4><p>先决定哪些交给规则、哪些交给模型、哪些必须由人确认。边界清楚了，"幻觉"才有地方可管。</p></div></article>
-<article class="pr"><span class="ad" lang="en">Eval-driven</span><div><h4>评测驱动</h4><p>上线之前先有评测集和离线回放。每一次迭代都拿数据说话，而不是拿几个好看的例子说话。</p></div></article>
-<article class="pr"><span class="ad" lang="en">Make it reusable</span><div><h4>沉淀复用</h4><p>把一线经验写成知识库、操作规范和设计规范，让成熟的方案可以被团队复用，并迁移到新场景。</p></div></article>
+<div class="mx" data-rv>
+<div class="mx-screen">
+<div class="mx-top"><i class="mx-led" aria-hidden="true"></i><span lang="en">MIX</span><span class="mx-note" id="mxNote">设计 → 产品 → AI，十余年一路叠加起来的能力</span></div>
+<canvas class="mx-wave" id="mxWave" aria-hidden="true"></canvas>
+<div class="mx-tags" id="mxTags"></div>
 </div>
-<div class="sub" data-rv><h3>AI Skills · 可复用技能包</h3><p>日常工作里最常用的 8 个 Skill：做演示、写需求、改文案、出图文、存资料、理思路。</p></div>
-<p class="aisk-lead">每个 Skill 写清了何时触发、按什么步骤做、交付前怎么自检。可放进 Claude 的 skills 目录，也可把 <span lang="en">SKILL.md</span> 当作提示词交给其他模型。完整仓库：<a href="https://github.com/shirleyzhou421-spec/meira-skills" target="_blank" rel="noopener">github.com/shirleyzhou421-spec/meira-skills ↗</a></p>
+<div class="mx-desk">
+<div class="mx-chs" id="mxChs"></div>
+<div class="mx-fx" id="mxFx" aria-label="三条原则"></div>
+</div>
+</div>
+<div class="sub" data-rv><h3>AI Skills · 音色库</h3><p>常用的 8 个 Skill，像采样垫一样一按就出声。点开看完整 SKILL.md。</p></div>
+<p class="aisk-lead">完整仓库：<a href="https://github.com/shirleyzhou421-spec/meira-skills" target="_blank" rel="noopener">meira-skills ↗</a></p>
 <div class="aiskg" id="aiskGrid" data-rv></div>
 </section>
 
 <section class="sec" id="prompt" aria-labelledby="h-pr">
 <div class="sh" data-rv>
 <h2 class="h2" id="h-pr">Prompt</h2>
-<div class="sd"><p>Prompt 是写给 AI 的需求文档。这里收录两类：日常工作中的文字提示词，以及把一张照片转换成另一种风格的图像提示词，均可一键复制。</p></div>
+<div class="sd"><p>Prompt 是写给 AI 的需求文档。文字提示词和风格转换，都能一键复制。</p></div>
 </div>
 <div class="ptabs" role="tablist" aria-label="提示词分类">
 <button class="ptab" type="button" role="tab" id="tab-text" aria-controls="tp-text" aria-selected="true" tabindex="0" data-tab="text">文字提示词<sup id="cntText"></sup></button>
@@ -1105,19 +1201,59 @@ const SPINE=['对话门槛','协作视图','插件发现','局部重绘','席位
 const POST_CAT='AI 深度观察';
 /* ======================================================================= */
 
-/* vibecoding */
-const wcat=w=>w.cat.split('/').pop().trim();
-let vf='全部';const vtags=['全部',...new Set(VIBE.map(wcat))];const wflt=$('#wflt');
-function drawWorks(){wflt.innerHTML=vtags.map(t=>`<button class="fb" type="button" aria-pressed="${t===vf}">${esc(t)}</button>`).join('');
- $('#works').innerHTML=VIBE.map((w,i)=>({w,i})).filter(({w})=>vf==='全部'||wcat(w)===vf).map(({w,i})=>`<article class="work"><button class="thumb" type="button" data-w="${i}" aria-label="查看「${esc(w.t)}」详情">${w.img?`<img src="${esc(w.img)}" alt="${esc(w.t)}" loading="lazy">`:(ART[w.art]||'')}<span class="go" aria-hidden="true">→</span></button><div class="wmeta"><h3 class="wt"><button type="button" data-w="${i}">${esc(w.t)}</button></h3><span class="wy">${esc(w.cat)}</span><p class="wd">${esc(w.sub)}</p><div class="tags"><button class="wl pri" type="button" data-w="${i}">查看详情</button>${w.demo?`<a class="wl" href="${esc(w.demo)}" target="_blank" rel="noopener">${DEMO_LABEL} ↗</a>`:''}${w.gh?`<a class="wl" href="${esc(w.gh)}" target="_blank" rel="noopener">GitHub ↗</a>`:''}</div></div></article>`).join('');}
-drawWorks();
-wflt.addEventListener('click',e=>{const b=e.target.closest('.fb');if(!b)return;vf=b.textContent;drawWorks();});
-$('#works').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)openWork(+b.dataset.w);});
+/* vibecoding · 程序坞 */
+{let di=0,dbusy=false;const dock=$('#dkDock'),win=$('#dkWin');
+ const ICON={cutflow:'✂︎',zhiwei:'✦',lumi:'☾',linkmind:'✦'};
+ dock.innerHTML=VIBE.map((w,i)=>`<button class="dk-ic" type="button" role="tab" data-di="${i}" aria-selected="${i===0}" aria-label="${esc(w.t)}" style="background-image:url('${esc(w.img)}')"><span>${esc(w.t.split('·')[0].trim())}</span></button>`).join('')+'<i class="dk-sep" aria-hidden="true"></i><button class="dk-ic soon" type="button" tabindex="-1" aria-label="下一个作品筹备中">+<span>下一个，在做了</span></button>';
+ function dFill(){const w=VIBE[di];$('#dkTitle').textContent=w.t.split('·')[0].trim();$('#dkCat').textContent=w.cat;
+  $('#dkImg').src=w.img;$('#dkImg').alt=w.t;$('#dkNo').textContent=`${String(di+1).padStart(2,'0')} / ${String(VIBE.length).padStart(2,'0')} · ${w.cat}`;
+  $('#dkName').textContent=w.t;$('#dkSub').textContent=w.sub;
+  $('#dkAct').innerHTML=`<button class="wl pri" type="button" data-w="${di}">查看详情</button>${w.demo?`<a class="wl" href="${esc(w.demo)}" target="_blank" rel="noopener">${DEMO_LABEL} ↗</a>`:''}${w.gh?`<a class="wl" href="${esc(w.gh)}" target="_blank" rel="noopener">GitHub ↗</a>`:''}`;
+  $$('.dk-ic[data-di]',dock).forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.di===di)));}
+ function dGo(i){if(i===di||dbusy||i<0||i>=VIBE.length)return;dbusy=true;const im=new Image();im.src=VIBE[i].img;win.classList.add('swap');
+  Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,1200))]).then(()=>setTimeout(()=>{di=i;dFill();win.classList.remove('swap');dbusy=false;},RM?0:220));}
+ dock.addEventListener('click',e=>{const b=e.target.closest('[data-di]');if(b)dGo(+b.dataset.di);});
+ dock.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=di+(e.key==='ArrowRight'?1:-1);dGo(n);const t=$(`.dk-ic[data-di="${n}"]`,dock);if(t)t.focus();}});
+ if(!RM&&matchMedia('(hover:hover)').matches){const ics=()=>$$('.dk-ic',dock);
+  dock.addEventListener('mousemove',e=>{ics().forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));b.style.setProperty('--s',(1+.42*Math.max(0,1-d/130)).toFixed(3));});});
+  dock.addEventListener('mouseleave',()=>ics().forEach(b=>b.style.setProperty('--s',1)));}
+ $('#dkShot').addEventListener('click',()=>openWork(di));
+ $('#dkAct').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)openWork(+b.dataset.w);});
+ VIBE.forEach(w=>{const im=new Image();im.src=w.img;});dFill();}
 
-/* skills */
-$('#skl').innerHTML=CAP.map(c=>`<div class="sk"><h4 class="skn">${esc(c.t)}<small lang="en">${esc(c.en)}</small></h4><p class="skd">${esc(c.d)}</p><div class="skt">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`).join('');
-$('#aiskGrid').innerHTML=SKILLS.map((s,i)=>`<article class="aisk"><p class="aisk-k">${String(i+1).padStart(2,'0')} · ${esc(s.id)}</p><h4>${esc(s.t)}<small lang="en">${esc(s.en)}</small></h4><p class="aisk-d">${esc(s.d)}</p><p class="aisk-tr"><span>触发示例</span>“${esc(s.tr)}”</p><div class="aisk-act"><button class="wl pri" type="button" data-sk="${i}">查看 Skill</button><button class="cbtn" type="button" data-skcopy="${i}">复制 Skill</button><a class="wl" href="${esc(s.gh)}" target="_blank" rel="noopener">SKILL.md ↗</a></div></article>`).join('');
-$('#aiskGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)openSkill(+b.dataset.sk);});
+/* skills · 调音台 */
+{const CC=['#ff3d8b','#e0569c','#b45ab0','#1f0e17'],LV=[.92,.8,.86,.74],lv=LV.map(()=>0);
+ const FX=[{en:'Boundaries first',t:'边界先行',s:'规则、模型、人，各管一段',d:'先决定哪些交给规则、哪些交给模型、哪些必须由人确认。边界清楚了，“幻觉”才有地方可管。'},
+  {en:'Eval-driven',t:'评测驱动',s:'拿数据说话，不拿例子',d:'上线前先有评测集和离线回放，每次迭代都对比上一版，用胜率决定要不要换。'},
+  {en:'Make it reusable',t:'沉淀复用',s:'一次经验，多次使用',d:'把一线经验写成知识库、操作规范和设计规范，让成熟方案能被团队复用、迁移到新场景。'}];
+ const fx=[false,false,false],NOTE0=$('#mxNote').textContent;
+ $('#mxChs').innerHTML=CAP.map((c,i)=>`<div class="mx-ch" style="--c:${CC[i]}"><em lang="en">CH ${i+1}</em><div class="mx-rail"><span class="mx-meter"><i id="mxM${i}"></i></span><input type="range" min="0" max="100" value="0" id="mxF${i}" aria-label="${esc(c.t)} 推子"></div><output id="mxO${i}">0</output><b>${esc(c.t)}</b></div>`).join('');
+ $('#mxTags').innerHTML=CAP.map((c,i)=>c.tags.map(t=>`<span data-ch="${i}" style="color:${CC[i]}">${esc(t)}</span>`).join('')).join('');
+ $('#mxFx').innerHTML=FX.map((f,i)=>`<button class="mx-pd" type="button" data-fx="${i}" aria-pressed="false"><i aria-hidden="true"></i><em lang="en">${esc(f.en)}</em><b>${esc(f.t)}</b><small>${esc(f.s)}</small></button>`).join('');
+ function setL(i,v){lv[i]=v/100;const f=$('#mxF'+i);f.value=v;f.style.setProperty('--p',v+'%');$('#mxO'+i).textContent=Math.round(v);$('#mxM'+i).style.setProperty('--l',lv[i]);
+  $$(`#mxTags [data-ch="${i}"]`).forEach(t=>t.style.setProperty('--l',lv[i]));}
+ CAP.forEach((_,i)=>{setL(i,0);$('#mxF'+i).addEventListener('input',e=>setL(i,+e.target.value));});
+ $('#mxFx').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const k=+b.dataset.fx;fx[k]=!fx[k];b.setAttribute('aria-pressed',String(fx[k]));
+  const n=$('#mxNote');n.style.opacity=0;setTimeout(()=>{n.textContent=fx[k]?`${FX[k].t}：${FX[k].d}`:(fx.some(Boolean)?`${FX[fx.lastIndexOf(true)].t}：${FX[fx.lastIndexOf(true)].d}`:NOTE0);n.style.opacity=1;},200);});
+ const cv=$('#mxWave'),g=cv.getContext('2d');let W=0,H=0,t0=0,on=false;
+ function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);}
+ const mxro=new ResizeObserver(()=>{size();draw(t0);});mxro.observe(cv);
+ function wave(x,t,amp){let y=0;for(let i=0;i<4;i++)y+=lv[i]*Math.sin(x*(.012+i*.007)+t*(1.1+i*.35)+i*1.7)*(amp/4);return y;}
+ function draw(t){if(!W)return;g.clearRect(0,0,W,H);const mid=H/2,amp=H*.42*(fx[0]?.72:1),lim=H*.3;
+  if(fx[0]){g.save();g.setLineDash([4,6]);g.strokeStyle='rgba(255,61,139,.45)';g.lineWidth=1;[mid-lim,mid+lim].forEach(y=>{g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();});g.restore();}
+  if(fx[1]){g.beginPath();for(let x=0;x<=W;x+=4){const y=mid+wave(x,t-0.9,amp)*.7;x?g.lineTo(x,y):g.moveTo(x,y);}g.strokeStyle='rgba(31,14,23,.22)';g.setLineDash([3,4]);g.lineWidth=1.2;g.stroke();g.setLineDash([]);}
+  const reps=fx[2]?3:1;for(let k=reps-1;k>=0;k--){g.beginPath();for(let x=0;x<=W;x+=3){let y=wave(x-k*26,t-k*.25,amp);if(fx[0])y=Math.max(-lim,Math.min(lim,y));x?g.lineTo(x,mid+y):g.moveTo(x,mid+y);}
+   const gr=g.createLinearGradient(0,0,W,0);gr.addColorStop(0,CC[0]);gr.addColorStop(.5,CC[2]);gr.addColorStop(1,CC[1]);g.strokeStyle=gr;g.globalAlpha=k?0.25:1;g.lineWidth=k?1.5:2.4;g.stroke();g.globalAlpha=1;}}
+ function loop(ts){if(!on)return;t0=ts/1000;draw(t0);requestAnimationFrame(loop);}
+ const mxio=new IntersectionObserver(es=>{const vis=es[0].isIntersecting;if(vis&&!on){on=!RM;if(on)requestAnimationFrame(loop);else draw(0);
+   if(!$('#mxChs').dataset.up){$('#mxChs').dataset.up=1;const st=performance.now();const up=ts=>{const p=Math.min(1,(ts-st)/1200),e=1-Math.pow(1-p,3);LV.forEach((v,i)=>setL(i,v*100*e));if(p<1)requestAnimationFrame(up);else draw(t0);};RM?LV.forEach((v,i)=>setL(i,v*100)):requestAnimationFrame(up);}}
+  else if(!vis)on=false;},{threshold:.2});mxio.observe($('.mx'));
+ /* 音色库：采样垫 */
+ const PC=['#fff0f5','#ffeef8','#f8eefd','#fff4ee','#eef6ff','#fff0f5','#f3f0ff','#fff7ec'];
+ $('#aiskGrid').classList.add('pads');
+ $('#aiskGrid').innerHTML=SKILLS.map((s,i)=>`<button class="pad" type="button" data-sk="${i}" style="--pc:${PC[i%PC.length]}"><span class="pk" lang="en">PAD ${i+1} · ${esc(s.id)}</span><b>${esc(s.t)}</b><small lang="en">${esc(s.en)}</small><span class="pd">${esc(s.d)}</span></button>`).join('');
+ $('#aiskGrid').addEventListener('pointerdown',e=>{const p=e.target.closest('.pad');if(!p)return;const r=p.getBoundingClientRect();p.style.setProperty('--x',(e.clientX-r.left)+'px');p.style.setProperty('--y',(e.clientY-r.top)+'px');p.classList.add('hit');setTimeout(()=>p.classList.remove('hit'),180);});
+ $('#aiskGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)openSkill(+b.dataset.sk);});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-skcopy]');if(b)copy(SKILLS[+b.dataset.skcopy].body,b);});
 
 /* prompts */

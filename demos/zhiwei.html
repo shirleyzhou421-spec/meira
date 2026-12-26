@@ -212,7 +212,7 @@ h2{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;letter-spacin
     const txt=di?di.textContent.trim():'';
     const voiceOn=voice&&!voice.classList.contains('hidden');
     const capOn=cap&&!cap.classList.contains('hidden');
-    if(voiceOn){if(step>=3){step=0;}render('正在收音… 松手提交，上滑取消');return;}
+    if(voiceOn){if(step>=3){step=0;}render('正在收音……松手提交，上滑取消');return;}
     if(isl&&isl.classList.contains('loading')){setStep(1,(txt||'AI 提炼中')+(pct&&!pct.classList.contains('hidden')?' '+pct.textContent:''));return;}
     if(isl&&isl.classList.contains('expanded')&&/新星点亮|已织就|入轨/.test(txt)){setStep(3,'✓ '+txt);return;}
     if(capOn&&step<1){render('文字速记：写完点「入轨」');}

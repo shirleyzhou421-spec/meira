@@ -822,7 +822,7 @@ html.rd-lock{overflow:hidden}
 @media(max-width:520px){.kb-grid{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
 @media (prefers-reduced-motion:reduce){.tile{animation:none}}
 </style>
-</head>
+<style>#vcTurn.play #vcIns{padding:0}#vcTurn.play #vcA{object-position:top}#vcTurn.play #vcB,.vc-rec img[src$="01-Sunny-Days.png"]{object-position:bottom}.rd-fig.full div{width:min(100%,520px)}.rd-fig.full img{object-fit:contain}</style></head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -1235,18 +1235,13 @@ const STYLES=[
   {name:'日系复古极简手绘',en:'Japanese Retro Minimalist Line Art',art:'naive',title:'Better Together',kw:['炭黑线条','奶油留白','巨型字母','丝网颗粒'],before:'media/sv-jp-line-a.jpg',after:'media/sv-jp-line-b.jpg',prompt:`将上传照片重构为一张独立的横向风格图，画面铺满到四边。只输出一张完整作品，不出现原照片、拼图或相框。保留原图主体的身份、外形、姿态、服装、数量及核心叙事关系。所有人物面部、主体和文字都放在画面中央安全区域内。
 风格：日系复古极简手绘。以奶油白为底，保留大面积连续留白。主体放在画面中央，周围留出呼吸空间。人物以炭黑自由线条勾勒，线条粗细约 0.5—1.5mm，边缘带有自然抖动和不规则笔触，五官仅保留最低限度的简化符号，使用平涂限色。总色数控制在奶油白、炭黑、明黄及最多两种低饱和辅助色以内。人物与巨型黄色英文手写母形形成自然穿插关系：字母作为主要视觉色块，人物肢体、衣物或头发可以从字母前后、上下及镂空处穿入穿出，前后遮挡与接触关系清晰可信，但字母不得压住人物面部核心特征。整体叠加少量丝网印刷颗粒与不规则干笔触。英文手写标题、微型文案及 3—5 个趣味符号根据画面自由错落排布在主体附近留白处，字号中等，手写感强；微型文案沿边缘或字母间隙低密度分布，趣味符号以简笔小图形点缀，不形成第二视觉中心。
 可搭配精简英文副标。仅在主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、上下对照、分割线与乱码。`},
-  {name:'复古少女漫画破框艺术',en:'Retro Shoujo Manga Breakout',art:'cine',title:'Sakura Girl',kw:['少女漫画','破框构图','赛璐璐','复古印刷'],before:'media/sv-shoujo-manga-a.jpg',after:'media/sv-shoujo-manga-b.jpg',prompt:`将上传照片重构为一张独立的横向风格图，画面铺满到四边。只输出一张完整作品，不出现原照片、拼图或相框。保留原图主体的身份、外形、姿态、服装、数量及核心叙事关系。所有人物面部、主体和文字都放在画面中央安全区域内。
-风格：复古少女漫画破框艺术。将照片中的人物绘制成精致的复古日系少女漫画主角，采用细腻流畅的墨线、清透的赛璐璐明暗和复古印刷颗粒，保留人物神态、发型、服装与配饰。背景使用从原图提炼的柔和单色，如淡紫或雾粉。主角身后放置一组略微倾斜的单色漫画分镜，描绘同一人物的面部特写、局部物件和环境细节；全彩主角站在分镜前方，身体、头发或手持物突破分镜边界，形成立体破框效果。在人物附近的留白处加入自由错落、带阴影的复古粗体手写英文主标题，搭配少量简短斜体副标题，并点缀星光和与场景相关的花卉。
-可搭配精简英文副标。仅在主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、上下对照、分割线与乱码。`},
-  {name:'复古漫画丝网印刷艺术',en:'Retro Comic Screen Print',art:'impress',title:'Sunny Days',kw:['丝网印刷','半色调网点','限色撞色','复古漫画'],before:'media/sv-halftone-comic-a.jpg',after:'media/sv-halftone-comic-b.jpg',prompt:`将上传照片重构为一张独立的横向风格图，画面铺满到四边。只输出一张完整作品，不出现原照片、拼图或相框。保留原图主体的身份、外形、姿态、服装、数量及核心叙事关系。所有人物面部、主体和文字都放在画面中央安全区域内。
-风格：复古漫画丝网印刷艺术。以暖奶油色为底，使用富有生命力的手绘油墨线条、限色撞色和细腻的半色调网点，将原图重绘为复古漫画插画。主体线条使用深蓝或深青色，阴影和背景云朵、景物转化为同色系网点；保留人物的姿态、神态、服装和手持物。在人物侧边的留白处放置大型、倾斜、带有手写感的复古衬线英文主标题，使用朱红或橙红色，与主体形成撞色。标题下方加入一小段简短的斜体英文副标和一条细短线。整体像旧日时光中温暖、松弛的复古漫画海报，构图自由而克制。
-可搭配精简英文副标。仅在主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、上下对照、分割线与乱码。`},
   {name:'钢笔速写照片海报',en:'Ink Sketch Photo Poster',art:'marker',title:'BICYCLE TRIP',kw:['钢笔速写','局部上色','手写标题','丝网颗粒'],before:'media/sv-ink-sketch-a.jpg',after:'media/sv-ink-sketch-b.jpg',prompt:`将上传照片重构为一张独立的横向风格图，画面铺满到四边。只输出一张完整作品，不出现原照片、拼图或相框。保留原图主体的身份、外形、姿态、服装、数量及核心叙事关系。所有人物面部、主体和文字都放在画面中央安全区域内。
 风格：钢笔速写照片海报。以暖白纸面为底，将原图主体绘制成黑白钢笔速写，线条粗细不一，用自然的排线表现明暗。从照片中挑选一处彩色主体，保留其鲜明颜色，例如人物的衣物或手持物，其余部分以黑白速写为主。主体身后叠加从原场景提取的自然色块或复古矩形背景，色块边缘略带印刷磨损感。画面上方放置醒目的双色英文手写笔刷标题，搭配一处自由手写英文短句。整体加入丝网颗粒和油墨旧化质感，主体与背景自然错落，拒绝无意义的装饰。
 可搭配精简英文副标。仅在主字群附近以极小字号添加"Prompt by @Meira"。整体保持原图辨识度，避免廉价卡通、塑料 3D、上下对照、分割线与乱码。`},
 ];
 // 新风格追加在数组末尾即可：页面倒序显示，最新的排在第一个
 STYLES.reverse();
+STYLES.unshift({"name":"摄影 × 稚趣插画","en":"Photo & Play","art":"marker","title":"Sunny Days","kw":["摄影","韩式扁平插画","手写标题","上下等分"],"pairs":[{"full":"media/01-Sunny-Days.png"},{"full":"media/02-Sakura-Girl.png"}],"prompt":"请将我上传的每张照片分别制作成一张独立的 3:4 竖版海报。每张海报只对应一张照片，上方展示原片，下方绘制同一瞬间。多张输入逐张输出，禁止把不同照片拼成一张。\n\n【画幅】以 1500 × 2000 像素为例，上下各 1500 × 1000 像素，交界线严格位于总高度的 50%。两幅左右满版，中间无缝衔接，不加边框、分隔线、圆角、卡片外框或轮播控件。\n\n【上半幅 · 摄影】直接使用原照片。保留主体身份、比例、表情、姿势、材质、自然光向和原有色调。只轻微调整白平衡、对比度和高光，保留真实皮肤和环境细节。若比例不合，优先自然延展周边环境，仅在必要时裁去无关边缘。不要拉伸、换脸、改动主体结构或添加标题。\n\n【下半幅 · 插画】先找出最能讲清这张照片的一个动作或轮廓。让主体在上下两幅中处于相近的横向位置，保持朝向、视线、关键物件和遮挡关系。将这个瞬间重新画成韩式扁平编辑插画。用少量圆润、略夸张的几何形概括主体，弱化透视。黑色手绘线条略粗粝，转折有轻微抖动，局部留出断口。用纯色块完成造型，允许色块与轮廓略微错位。减少背景细节，借大小、裁切、重叠和不对称留白形成节奏。缩小看仍能一眼认出上下是同一个场景。\n\n【配色】从原片挑出最鲜明的两三种颜色，提亮后分配给大面积背景、主体和一处小亮点，配合纸白和墨黑。每张图根据原片独立选色。插画部分不用渐变、投影、写实材质、塑料高光、立体渲染或贴纸白边。\n\n【文字】只在插画留白处写一个与画面故事有关的简短英文标题，用略倾斜、粗细不均的手写字。再配一行很小的英文短句或编号。控制字量，避开主体和关键动作。除原片已有文字、标题、注释和署名外，不添加其他文字。\n\n【个人水印】在下半幅右下角的留白处，以清晰、低调的小字准确署名 “Prompt by @Meira”。与右边和底边各留约 4% 的安全距离。只出现一次，保留大小写、空格和 @ 符号，不加引号、底框或其他标志。"});
 const PROMPTS=[
  {t:'Agent 项目记忆与上下文恢复',c:'Agent',d:'装一次就够：换窗口、重开会话或压缩上下文后，Agent 都能从项目状态文档接着干。',b:`请完整读取并执行附件中的 MD 文档，为当前 Agent 安装全局项目记忆与上下文恢复机制。请直接实施配置，保留已有的有效规则，完成后实际测试并报告生效情况。需要额外授权时请让我确认。
 
@@ -1475,9 +1470,9 @@ function svCredit(x,n){const c=stylePairAt(x,n).credit;if(!c)return '';
 function svCard(x,i){const n=svPair[i]||0,shot=`<button class="svf" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x,n)}</button>`;
  const media=stylePairs(x).length>1?`<div class="svshot">${shot}${svSwitcher(i,x,n)}</div>`:shot;
  return `<article class="sv" data-svcard="${i}">${media}<div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`;}
-function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs(x);n=Math.max(0,Math.min(pairs.length-1,n|0));svPair[i]=n;const p=pairs[n];
+function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs(x);n=Math.max(0,Math.min(pairs.length-1,n|0));svPair[i]=n;const p=pairs[n];if(p.full)$("#vcTurn").dispatchEvent(new CustomEvent("sync-poster",{detail:{i,n}}));
  const card=$(`[data-svcard="${i}"]`);if(card){const b=$('[data-sv-img="before"]',card),a=$('[data-sv-img="after"]',card);if(b)b.src=p.before;if(a)a.src=p.after;$$('[data-svpair]',card).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));}
- if(rdKind==='style'&&rdI===i){const fig=$('.rd-fig',rd);if(fig){const imgs=$$('img',fig);if(imgs[0]&&p.before)imgs[0].src=p.before;if(imgs[1]&&p.after)imgs[1].src=p.after;}
+ if(rdKind==='style'&&rdI===i){const fig=$('.rd-fig',rd);if(fig){const imgs=$$('img',fig);if(imgs[0]&&p.full)imgs[0].src=p.full;if(imgs[0]&&p.before)imgs[0].src=p.before;if(imgs[1]&&p.after)imgs[1].src=p.after;}
   $$('[data-svpair]',rd).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));
   const cred=$('.svcred',rd),html=svCredit(x,n);if(cred){if(html)cred.outerHTML=html;else cred.remove();}else if(html&&fig)fig.insertAdjacentHTML('afterend',html);}}
 {const T=$('#vcTurn'),COL=['#ff3d8b','#1f0e17','#e8a92c','#5b7fa6','#c86b98','#3d2f5c','#ff7a59','#2f4a5a','#8aa3b5'],LAB=['#ffd23f','#ff3d8b','#1f0e17','#ffd6e5','#ffd23f','#ff8fb8','#1f0e17','#ff3d8b','#fff'],VM=matchMedia('(max-width:860px)');let vi=0,va=0,vb=false;
@@ -1490,7 +1485,7 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
  function vPlace(){if(VM.matches)return;const h=T.clientHeight,w=T.clientWidth;if(!h)return;const sw=h,iw=h*.78*1.5,d=h*.86,out=Math.max(sw*.55,Math.min(w-iw-d*.3,sw-30)),inn=T.classList.contains('in');
   $('#vcIns').style.left=(inn?sw*.1:out)+'px';$('#vcDisc').style.left=(inn?sw*.08:Math.min(out+iw-d*.55,w-d))+'px';}
  function vFill(){const x=STYLES[vi],p=stylePairAt(x,va),n=stylePairs(x).length;
-  vTint();
+  T.classList.toggle("play",!!p.full);vTint();
   $('#vcA').src=p.before||p.full;$('#vcA').alt=x.name+' 原图';$('#vcB').src=p.after||p.full;$('#vcB').alt=x.name+' 风格图';
   $('#vcEn').textContent=x.en;$('#vcCn').textContent=x.name;$('#vcNo').textContent=`第 ${vi+1} / ${STYLES.length} 张 · ${x.en}`;$('#vcNm').textContent=x.name;
   $('#vcKw').innerHTML=x.kw.map(k=>`<span>${esc(k)}</span>`).join('');
@@ -1503,6 +1498,7 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   const ready=vPre(STYLES[to],a);vb=true;
   if(VM.matches||RM){vWait(ready,6000).then(()=>{vi=to;va=a;vFill();vb=false;});return;}
   T.classList.add('in');vPlace();Promise.all([vWait(ready,6000),new Promise(r=>setTimeout(r,480))]).then(()=>{vi=to;va=a;vFill();T.classList.remove('in');vPlace();setTimeout(()=>vb=false,650);});}
+ T.addEventListener("sync-poster",e=>{if(vi===e.detail.i){va=e.detail.n;vFill();}});
  const vOpen=()=>{svPair[vi]=va;openStyle(vi);};
  $('#vcRow').innerHTML=STYLES.map((x,i)=>`<button class="vc-rec" type="button" data-vi="${i}" style="background:#fbeff4;--r:${[-3,2,-1.5,3,-2,1,-3,2,-1][i%9]}deg"><img src="${esc(stylePairAt(x,0).after||stylePairAt(x,0).full)}" alt="" loading="lazy"><b>${esc(x.name)}</b></button>`).join('');
  STYLES.forEach((_,i)=>vCalc(i));
@@ -1579,7 +1575,7 @@ function openWork(i){if(i<0||i>=VIBE.length)return;const w=VIBE[i];
  const live=w.embed?`<figure class="rd-live"><div class="rd-phone"><iframe src="${esc(w.embed)}" title="${esc(w.t)} · 在线体验" loading="lazy" allow="microphone; clipboard-write"></iframe></div><figcaption>直接在上面长按 ✦ 体验 · <a href="${esc(w.demo)}" target="_blank" rel="noopener">新窗口打开 ↗</a></figcaption></figure>`:'';
  showReader('work',i,{bt:`VIBE CODING · ${no2(i)} / ${VIBE.length}`,meta:w.cat,title:w.t,sum:w.sub,html:live+fmtBody(w.body),links,unit:'个作品',prev:VIBE[i-1]&&VIBE[i-1].t,next:VIBE[i+1]&&VIBE[i+1].t,hash:'work-'+w.id});}
 function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i],n=svPair[i]||0,p=stylePairAt(x,n);
- const fig=p.full?`<figure class="rd-fig full"><div><img src="${esc(p.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`${svSwitcher(i,x,n,'rdsw')}<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(p.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(p.after)}" alt="${esc(x.name)} 风格图"></div></figure>${svCredit(x,n)}`;
+ const fig=p.full?`${svSwitcher(i,x,n,"rdsw")}<figure class="rd-fig full"><div><img src="${esc(p.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`${svSwitcher(i,x,n,'rdsw')}<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(p.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(p.after)}" alt="${esc(x.name)} 风格图"></div></figure>${svCredit(x,n)}`;
  showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:x.kw.join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(x.prompt)}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
 function openSkill(i){if(i<0||i>=SKILLS.length)return;const s=SKILLS[i];
  showReader('skill',i,{bt:`AI SKILLS · ${no2(i)} / ${SKILLS.length}`,meta:s.id,title:s.t,sum:s.d,links:`<button class="rl pri" type="button" data-skcopy="${i}">复制 Skill</button><a class="rl" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub SKILL.md ↗</a>`,html:`<p class="lead">触发示例：“${esc(s.tr)}”</p><pre class="rd-pre">${esc(s.body)}</pre>`,unit:'个 Skill',prev:SKILLS[i-1]&&SKILLS[i-1].t,next:SKILLS[i+1]&&SKILLS[i+1].t,hash:'skill-'+s.id});}
@@ -1593,7 +1589,7 @@ rd.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closePost()
 rdIn.addEventListener('scroll',()=>{const m=rdIn.scrollHeight-rdIn.clientHeight;$('.rd-prog',rd).style.width=(m>0?rdIn.scrollTop/m*100:0)+'%';},{passive:true});
 document.addEventListener('keydown',e=>{if(rdI<0)return;if(e.key==='Escape'){e.preventDefault();closePost();}else if(e.key==='ArrowRight'&&e.altKey){rdOpen(rdI+1);}else if(e.key==='ArrowLeft'&&e.altKey){rdOpen(rdI-1);}});
 document.addEventListener('focusin',e=>{if(rdI>=0&&!rd.contains(e.target))rdIn.focus({preventScroll:true});});
-function hashPost(){const id=location.hash.slice(1);if(id.startsWith('style-')){const k=STYLES.findIndex(x=>'style-'+sslug(x)===id);if(k>=0){selTab('style');openStyle(k);return;}}if(id.startsWith('work-')){const k=VIBE.findIndex(w=>'work-'+w.id===id);if(k>=0){openWork(k);return;}}if(id.startsWith('skill-')){const k=SKILLS.findIndex(s=>'skill-'+s.id===id);if(k>=0){openSkill(k);return;}}if(/^prompt-\d+$/.test(id)){const k=+id.slice(7);if(PROMPTS[k]){selTab('text');openPrompt(k);return;}}
+function hashPost(){const id=location.hash.slice(1);if(id.startsWith('style-')){const legacy=['style-retro-comic-screen-print','style-retro-shoujo-manga-breakout'].indexOf(id);const k=STYLES.findIndex(x=>'style-'+sslug(x)===(legacy<0?id:'style-photo-play'));if(legacy>=0&&k>=0)svPair[k]=legacy;if(k>=0){selTab('style');openStyle(k);return;}}if(id.startsWith('work-')){const k=VIBE.findIndex(w=>'work-'+w.id===id);if(k>=0){openWork(k);return;}}if(id.startsWith('skill-')){const k=SKILLS.findIndex(s=>'skill-'+s.id===id);if(k>=0){openSkill(k);return;}}if(/^prompt-\d+$/.test(id)){const k=+id.slice(7);if(PROMPTS[k]){selTab('text');openPrompt(k);return;}}
  const i=POSTS.findIndex(p=>p.id===id);if(i>=0){if(!shelfSticky())setActive(i);openPost(i);}else if(rdI>=0)closePost();}
 addEventListener('hashchange',hashPost);
 

@@ -599,6 +599,37 @@ html.rd-lock{overflow:hidden}
 @media(max-width:1000px){.mx{grid-template-columns:minmax(0,1fr)}.aiskg.pads{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.mx-tags span{margin-right:12px;font-size:calc(12px + var(--l,1) * 3px)}.mx-rail,.mx-ch input{height:120px}.mx-fx{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.dk-flow li,.mx-led{animation:none}}
+
+/* ===== Prompt · 组装台 ===== */
+.pb{display:grid;gap:14px}
+.pb-blocks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.pbk{position:relative;display:flex;flex-direction:column;gap:2px;min-height:64px;padding:10px 12px;border-radius:12px;text-align:left;background:#fff;border:1px dashed rgba(31,14,23,.2);color:var(--grey);transition:transform .2s cubic-bezier(.2,.9,.3,1.4),background .25s,border-color .25s,color .25s,box-shadow .25s}
+.pbk b{font-size:16px;font-weight:600}
+.pbk small{font-family:var(--mono);font-size:11px}
+.pbk:hover{transform:translateY(-2px)}
+.pbk[aria-pressed=true]{border-style:solid;border-color:rgba(255,61,139,.35);background:linear-gradient(160deg,#fff,var(--blush));color:var(--ink);box-shadow:0 10px 20px -16px rgba(255,61,139,.9)}
+.pbk[aria-pressed=true] small{color:#d81b60}
+.pb-out{border-radius:14px;background:#fff;border:1px solid var(--line);padding:14px 18px 16px;box-shadow:0 30px 60px -50px rgba(122,18,64,.5)}
+.pb-head{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;color:var(--grey)}
+.pb-meter{flex:1;height:6px;border-radius:3px;background:rgba(31,14,23,.07);overflow:hidden}
+.pb-meter i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#ffb3cf,var(--pink));transition:width .4s cubic-bezier(.2,.9,.3,1)}
+.pb-head b{font-weight:600;color:#d81b60;min-width:6em;text-align:right}
+.pb-pre{margin:12px 0 0;min-height:7.5em;white-space:pre-wrap;font-family:var(--mono);font-size:13.5px;line-height:1.85;color:#3a2230}
+.pb-pre span{display:block;animation:pbin .35s ease both}
+.pb-pre em{font-style:normal;color:#d81b60}
+@keyframes pbin{from{opacity:0;transform:translateY(4px)}}
+.pb-miss{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--grey);line-height:1.6}
+.pb-miss b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.pb-blocks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ===== 复制邮箱彩蛋 ===== */
+.mailfx{position:fixed;left:0;top:0;z-index:9999;pointer-events:none}
+.mailfx .env{position:fixed;width:74px;height:52px;border-radius:6px;background:#fff;border:1.5px solid var(--ink);box-shadow:0 18px 30px -14px rgba(122,18,64,.5);transform:translate(-50%,-50%);animation:envfly 2s cubic-bezier(.2,.8,.3,1) forwards}
+.mailfx .env::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49%,var(--ink) 49.5%,var(--ink) 50.5%,transparent 51%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49%,var(--ink) 49.5%,var(--ink) 50.5%,transparent 51%) right/50% 100% no-repeat;height:60%}
+.mailfx .stamp{position:absolute;right:-26px;top:-18px;padding:3px 8px;border:2px solid var(--pink);border-radius:6px;color:var(--pink);background:rgba(255,255,255,.9);font:700 12px/1.2 var(--mono);white-space:nowrap;transform:rotate(14deg) scale(2.2);opacity:0;animation:stamp .35s .6s cubic-bezier(.3,1.6,.5,1) forwards}
+.mailfx .sp{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--pink);transform:translate(-50%,-50%);animation:spark .9s ease-out forwards}
+@keyframes envfly{0%{transform:translate(-50%,-50%) scale(.3) rotate(-8deg);opacity:0}22%{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1.15) rotate(-4deg);opacity:1}75%{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1) rotate(2deg);opacity:1}100%{transform:translate(calc(-50% + var(--tx) + 260px),calc(-50% + var(--ty) - 220px)) scale(.4) rotate(18deg);opacity:0}}
+@keyframes stamp{to{transform:rotate(14deg) scale(1);opacity:1}}
+@keyframes spark{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
 </style>
 </head>
 <body>
@@ -710,17 +741,15 @@ html.rd-lock{overflow:hidden}
 <div class="tpanel" id="tp-text" role="tabpanel" aria-labelledby="tab-text">
 <p class="tdesc">日常工作里反复用到的文字提示词。点开查看，一键复制。</p>
 <div class="pstr" data-rv>
-<div><h3>一个好 Prompt 的结构</h3><p class="lead">六个部分，缺一个就多一分不确定。</p></div>
-<div>
-<ol class="pparts">
-<li><b>角色</b><span>决定回答的视角和专业深度。</span></li>
-<li><b>任务</b><span>只写一件事，动词开头，可被检验。</span></li>
-<li><b>上下文</b><span>模型不知道你知道的事，要写出来。</span></li>
-<li><b>约束</b><span>写清边界与禁区，比写"要做好"更有用。</span></li>
-<li><b>输出格式</b><span>让结果能直接进入下一个环节。</span></li>
-<li><b>示例</b><span>一个例子胜过十句描述。</span></li>
-</ol>
-<p class="ab"><b>A/B 迭代</b>：每次只改一个变量，用同一批评测输入对比两版输出，记录胜率后再决定是否替换。</p>
+<div><h3>一个好 Prompt 的结构</h3><p class="lead">六块积木，缺一块就多一分不确定。点亮它们，看提示词怎么变稳。</p></div>
+<div class="pb">
+<div class="pb-blocks" id="pbBlocks" role="group" aria-label="提示词积木"></div>
+<div class="pb-out">
+<div class="pb-head"><span lang="en">PROMPT PREVIEW</span><span class="pb-meter" aria-hidden="true"><i id="pbBar"></i></span><b id="pbScore"></b></div>
+<pre class="pb-pre" id="pbPre" aria-live="polite"></pre>
+<p class="pb-miss" id="pbMiss"></p>
+</div>
+<p class="ab"><b>A/B 迭代</b>：每次只改一块积木，用同一批输入对比两版输出，赢了再换。</p>
 </div>
 </div>
 <div class="ptools"><input id="pq" type="search" placeholder="搜索 Prompt" aria-label="搜索 Prompt" autocomplete="off"><p class="pcount" id="pcount" aria-live="polite"></p></div>
@@ -819,7 +848,6 @@ html.rd-lock{overflow:hidden}
 </div>
 </div>
 <div class="sec more">
-<div class="sub top" data-rv><h3>简介</h3><p class="intro">有丰富的 AI 产品落地经验与多年政企产品经验，曾在商用密码安全领域任 AI 产品经理，擅长将 AI 能力转化为业务结果。能独立跑通从用户调研到上线迭代的产品全流程；具备基座模型微调、性能评测与训练部署能力，能搭建 Agent 与 Workflow；善于从落地实践中沉淀可复用的 AI 赋能方法论，用 AI 重塑传统业务流程，并将成熟方案迁移到新场景。</p></div>
 <div class="sub" data-rv><h3>一路走来</h3><p>每一站都留下了一种能力。</p></div>
 <ol class="road" data-rv>
 <li><b>新闻学</b><span>学会提问、倾听和讲清楚一件事。</span></li>
@@ -827,7 +855,7 @@ html.rd-lock{overflow:hidden}
 <li><b>UE 设计师 · 华为</b><span>用研究与可用性测试理解人。</span></li>
 <li><b>AI 产品经理</b><span>把模型能力变成业务结果。</span></li>
 </ol>
-<div class="pnote" data-rv><h3>关于项目经历</h3><p>过往项目均为公司项目，涉及客户与业务信息，不在此公开。很乐意在面试中详细聊聊背景、我的思考与取舍，以及最终的结果。</p></div>
+<div class="pnote" data-rv><h3>关于项目经历</h3><p>过往项目涉及客户信息，不在此公开。很乐意在面试中细聊背景、取舍和结果。</p></div>
 <p class="copy">© 2026 史丽梅 · hi@shilimeiai.com</p>
 </div>
 </section>
@@ -1256,6 +1284,27 @@ const POST_CAT='AI 深度观察';
  $('#aiskGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)openSkill(+b.dataset.sk);});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-skcopy]');if(b)copy(SKILLS[+b.dataset.skcopy].body,b);});
 
+/* prompt · 组装台 */
+{const P=[{k:'角色',en:'Role',l:'你是一位资深项目经理，说话直接但有分寸。',m:'语气和专业度全靠模型猜，每次都不一样。'},
+ {k:'任务',en:'Task',l:'写一封邮件，催设计团队周五前交付首页设计稿。',m:'模型不知道要做什么，只能泛泛而谈。'},
+ {k:'上下文',en:'Context',l:'原定周三交付，已延期两天；周五下午要给客户演示。',m:'写不出为什么急，催了也没说服力。'},
+ {k:'约束',en:'Constraint',l:'不超过 120 字；不指责个人；不抄送领导。',m:'容易写得又长又重，甚至伤人。'},
+ {k:'输出格式',en:'Format',l:'输出：邮件标题 + 正文，正文分三段。',m:'每次结构都不同，没法直接拿去用。'},
+ {k:'示例',en:'Example',l:'语气参考：「辛苦大家，最后冲一下，周五见稿。」',m:'风格很难对齐，要来回改好几轮。'}];
+ const on=[false,true,false,false,false,false],LV=['很不确定','还要猜','差不多','比较稳','很稳','稳定可复用'];
+ $('#pbBlocks').innerHTML=P.map((p,i)=>`<button class="pbk" type="button" data-pb="${i}" aria-pressed="${on[i]}"><b>${esc(p.k)}</b><small lang="en">${esc(p.en)}</small></button>`).join('');
+ function pbDraw(){const n=on.filter(Boolean).length;$('#pbBar').style.width=(n/6*100)+'%';$('#pbScore').textContent=n?LV[n-1]:'空白';
+  $('#pbPre').innerHTML=n?P.map((p,i)=>on[i]?`<span><em>【${esc(p.k)}】</em>${esc(p.l)}</span>`:'').join(''):'<span>点上面的积木，把提示词拼起来。</span>';
+  const miss=P.map((p,i)=>on[i]?null:p).filter(Boolean);
+  $('#pbMiss').innerHTML=miss.length?`缺了<b>${esc(miss[0].k)}</b>：${esc(miss[0].m)}${miss.length>1?`（还差 ${miss.length-1} 块）`:''}`:'六块齐了：这就是一份可以交给团队复用的提示词。';}
+ $('#pbBlocks').addEventListener('click',e=>{const b=e.target.closest('[data-pb]');if(!b)return;const i=+b.dataset.pb;on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]));pbDraw();});
+ pbDraw();}
+/* 复制邮箱彩蛋 */
+document.addEventListener('click',e=>{const b=e.target.closest('.ctr [data-copy]');if(!b||RM)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top;
+ const fx=document.createElement('div');fx.className='mailfx';fx.setAttribute('aria-hidden','true');
+ const ty=Math.min(Math.max(140,y-110),innerHeight-140)-y,tx=Math.min(Math.max(120,x),innerWidth-200)-x;
+ fx.innerHTML=`<div class="env" style="left:${x}px;top:${y}px;--tx:${tx}px;--ty:${ty}px"><span class="stamp">已收到 ✦</span></div>`+Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2,d=50+Math.random()*60;return `<i class="sp" style="left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-20}px;background:${i%3?'#ff3d8b':'#ffb3cf'};animation-delay:${i%4*40}ms"></i>`;}).join('');
+ document.body.appendChild(fx);setTimeout(()=>fx.remove(),2200);});
 /* prompts */
 let cat='全部',pq='';const cats=['全部',...new Set(PROMPTS.map(p=>p.c))];
 const flt=$('#flt'),pg=$('#pg'),pcount=$('#pcount');

@@ -823,7 +823,7 @@ html.rd-lock{overflow:hidden}
 @media(max-width:520px){.kb-grid{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
 @media (prefers-reduced-motion:reduce){.tile{animation:none}}
 </style>
-<style>#vcTurn.play #vcIns{padding:0}#vcTurn.play #vcA{object-position:top}#vcTurn.play #vcB,.vc-rec img[src$="01-Sunny-Days.png"]{object-position:bottom}.rd-fig.full div{width:min(100%,520px)}.rd-fig.full img{object-fit:contain}</style></head>
+<style>#vcTurn.play #vcIns{padding:0}#vcTurn.play #vcA{object-position:top}#vcTurn.play #vcB,.vc-rec img[data-poster]{object-position:bottom}.rd-fig.full div{width:min(100%,520px)}.rd-fig.full img{object-fit:contain}</style></head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -1496,6 +1496,24 @@ const STYLES=[
 // 新风格追加在数组末尾即可：页面倒序显示，最新的排在第一个
 STYLES.reverse();
 STYLES.unshift({"name":"摄影 × 稚趣插画","en":"Photo & Play","art":"marker","title":"Sunny Days","kw":["摄影","韩式扁平插画","手写标题","上下等分"],"pairs":[{"full":"media/01-Sunny-Days.png"},{"full":"media/02-Sakura-Girl.png"}],"prompt":"【任务】\n请把我上传的照片制作成一张「摄影 × 稚趣插画」海报：上半幅是原照片，下半幅把同一瞬间重绘成插画。每张照片单独输出一张，不把不同照片拼在一起。\n\n【可调项】\n- 画幅：竖版 3:4，上下各占 50%\n- 英文标题：根据照片里的故事自动拟定\n- 署名：Prompt by @Meira\n\n【保留】\n- 上半幅：直接使用原照片，保留主体身份、比例、表情、姿势、材质、光向、色调和环境细节，只轻微调整白平衡、对比度和高光。比例不合时优先自然延展周边环境，必要时只裁无关边缘。\n- 下半幅：保留主体的朝向、视线、关键物件和遮挡关系，缩小看也能认出上下是同一个场景。\n\n【风格】（只用于下半幅）\n- 媒介：韩式扁平编辑插画，黑色手绘线条略粗粝，转折轻微抖动，局部留出断口。\n- 造型：找出最能讲清这张照片的一个动作或轮廓，用少量圆润、略夸张的几何形概括主体，弱化透视；允许色块与轮廓略微错位。\n- 色彩：从原照片挑出最鲜明的 2–3 种颜色，提亮后分给大面积背景、主体和一处小亮点，配合纸白和墨黑，全部用纯色块。\n\n【构图】\n两幅左右满版，在画面正中无缝衔接。主体在上下两幅中处于相近的横向位置。下半幅减少背景细节，用大小、裁切、重叠和不对称留白形成节奏。标题和署名距画面边缘至少 4%。\n\n【文字】\n只放在下半幅的留白处：一个简短标题，用略倾斜、粗细不均的手写字；再配一行很小的英文短句或编号，避开主体和关键动作。署名用清晰的小字放在下半幅右下角，只出现一次。除原照片已有的文字外，不出现其他文字；全部拼写正确、清晰可读。\n\n【避免】\n拉伸、换脸、改动照片主体；在照片上加字；边框、分隔线、圆角、卡片外框；插画部分出现渐变、投影、写实材质、塑料高光、3D 或贴纸白边；乱码文字。"});
+// 新版双联海报优先，同一风格沿用原链接和横版示例。
+const featuredPosters = [
+{"name":"复古几何色谱","en":"Retro Geometric Illustration","title":"Lemon Orbit","full":"media/sv-poster-lemon-orbit.jpg","kw":["几何叠印","色样","复古印刷"],"prompt":"【任务】\n将上传的每张照片分别制作成一张「复古几何色谱」海报。单独输出，3:4 竖版，无外框或界面元素。\n\n【构图】\n上下各占 50%，中线无缝衔接。上半幅直接使用原照片，保留构图、身份、动作和自然光，不加字，比例不足时只延展环境。下半幅按以下方法转写同一场景。\n\n【风格】\n保留拍摄视角与前景遮挡。用圆、扇形和折面概括主要轮廓，细弧线穿过几处形体交点，半透明油墨交叠产生新颜色。暖米纸底，细小印刷颗粒。将主体置于下幅偏右，左侧预留排字空间。提取原片中主色、辅色、强调色、最深与最浅色，在左下竖排五个小圆色样。标题为两个英文单词，每行一词，高反差衬线体，首行用深色，次行用强调色。\n\n【文字】\n依据画面拟一个简短英文标题，可替换示例「Lemon Orbit」。标题与署名只出现在下幅。除标题外只在底部留白以小字准确署名“Prompt by @Meira”，留足安全边距。"},
+{"name":"复古漫画破框","en":"Manga Breakout","title":"Night Shift","full":"media/sv-poster-night-shift.jpg","kw":["彩色主角","单色分镜","破框构图"],"prompt":"【任务】\n将上传的每张照片分别制作成一张「复古漫画破框」海报。单独输出，3:4 竖版，无外框或界面元素。\n\n【构图】\n上下各占 50%，中线无缝衔接。上半幅直接使用原照片，保留构图、身份、动作和自然光，不加字，比例不足时只延展环境。下半幅按以下方法转写同一场景。\n\n【风格】\n前景把主角画成复古日系少女漫画中的全彩人物，保留原有动作、发型和服饰层次，使用细墨线和清透的赛璐璐阴影。在背后倾斜排列三格单色网点分镜，分别画神情特写、环境远景和随身物件。让发丝、衣摆或道具跨过分镜外缘，保持一个完整的彩色主角。左上放带错位阴影的粗斜体标题，色彩取自服装。\n\n【文字】\n依据画面拟一个简短英文标题，可替换示例「Night Shift」。标题与署名只出现在下幅。除标题外只在底部留白以小字准确署名“Prompt by @Meira”，留足安全边距。"},
+{"name":"手写切割版画","en":"Brushcut Print","title":"Clay Play","full":"media/sv-poster-clay-play.jpg","kw":["手写切割","木刻","飞白"],"prompt":"【任务】\n将上传的每张照片分别制作成一张「手写切割版画」海报。单独输出，3:4 竖版，无外框或界面元素。\n\n【构图】\n上方用原片，下方重绘同一场景，各约占一半，以手写字形成自然交界。\n\n【风格】\n用一笔连贯、粗细有变化的手写标题连接照片和版画。让字母下沿决定照片边界的起伏，笔势从左向右延伸，主要笔画压在高反差处，避开人物面部。下面在暖白纸上以三到五色木刻重画同一瞬间，保留关键动作和两处场景线索。色块里留刀刻飞白和少量套色错位，四周留白。不要另加直线或重复标题。\n\n【文字】\n依据画面拟一个简短英文标题，可替换示例「Clay Play」。标题与署名只出现在交界处和下幅。除标题外只在底部留白以小字准确署名“Prompt by @Meira”，留足安全边距。"},
+{"name":"电影光影拖影","en":"Cinematic Trails","title":"Last Ferry","full":"media/sv-poster-last-ferry.jpg","kw":["长曝光","电影感","光影拖尾"],"prompt":"【任务】\n将上传的每张照片分别制作成一张「电影光影拖影」海报。单独输出，3:4 竖版，无外框或界面元素。\n\n【构图】\n上下各占 50%，中线无缝衔接。上半幅直接使用原照片，保留构图、身份、动作和自然光，不加字，比例不足时只延展环境。下半幅按以下方法转写同一场景。\n\n【风格】\n选一条有辨识度的轮廓作为静止锚点，如鼻梁、车头或屋檐。其余轮廓顺着一个方向渐次拉成长曝光光带，把原片的反光、雾或水波融进拖尾。保留真实摄影暗部和细颗粒，从原片提取一冷一暖两种颜色，让亮部沿运动方向延伸。将细长斜体衬线标题排在光带趋于平静的区域。避免整张模糊、多张脸或机械复制。\n\n【文字】\n依据画面拟一个简短英文标题，可替换示例「Last Ferry」。标题与署名只出现在下幅。除标题外只在底部留白以小字准确署名“Prompt by @Meira”，留足安全边距。"},
+{"name":"蜡彩涂鸦肖像","en":"Crayon Doodles","title":"Mud Club","full":"media/sv-poster-mud-club.jpg","kw":["炭笔","彩铅","蜡彩涂鸦"],"prompt":"【任务】\n将上传的每张照片分别制作成一张「蜡彩涂鸦肖像」海报。单独输出，3:4 竖版，无外框或界面元素。\n\n【构图】\n上下各占 50%，中线无缝衔接。上半幅直接使用原照片，保留构图、身份、动作和自然光，不加字，比例不足时只延展环境。下半幅按以下方法转写同一场景。\n\n【风格】\n在奶油白纸上用断续炭笔搭轮廓，彩铅刻画视线与表情，用粗蜡笔侧锋反复擦出服装色块。保留毛发、神情或花纹等两三个辨识细节。主体缩小居中，边缘露出纸纹，空白里画两三笔呼应主题的星形、短线或小物件。用蜡笔写短标题，加一道亮色划线。保留原片神态，避免矢量描边和密集贴纸。\n\n【文字】\n依据画面拟一个简短英文标题，可替换示例「Mud Club」。标题与署名只出现在下幅。除标题外只在底部留白以小字准确署名“Prompt by @Meira”，留足安全边距。"},
+{"name":"运动巨字穿插","en":"Action Type","title":"SERVE","full":"media/sv-poster-serve.jpg","kw":["运动摄影","巨型窄体","空间遮挡"],"prompt":"【任务】\n将上传的每张照片分别制作成一张「运动巨字穿插」海报。单独输出，3:4 竖版，无外框或界面元素。\n\n【构图】\n上下各占 50%，中线无缝衔接。上半幅直接使用原照片，保留构图、身份、动作和自然光，不加字，比例不足时只延展环境。下半幅按以下方法转写同一场景。\n\n【风格】\n下幅仍用原照片，锁定视角、动作、装备和背景。把主体与飞散的雪、水或头发精确放在最前层，在主体与背景之间插入一个描述动作的英文单词。用高窄超粗无衬线大写体，占画宽约九成，顺着运动方向排。让主体自然遮住少量笔画，仍能认出完整单词。不要盖住脸或改变动作，不要添加第二个主体。\n\n【文字】\n依据画面拟一个简短英文标题，可替换示例「SERVE」。标题与署名只出现在下幅。除标题外只在底部留白以小字准确署名“Prompt by @Meira”，留足安全边距。"},
+{"name":"日系游戏立绘","en":"Game Key Visual","title":"Tide Runner","full":"media/sv-poster-tide-runner.jpg","kw":["游戏立绘","赛璐璐","角色海报"],"prompt":"【任务】\n将上传的每张照片分别制作成一张「日系游戏立绘」海报。单独输出，3:4 竖版，无外框或界面元素。\n\n【构图】\n上下各占 50%，中线无缝衔接。上半幅直接使用原照片，保留构图、身份、动作和自然光，不加字，比例不足时只延展环境。下半幅按以下方法转写同一场景。\n\n【风格】\n保持原片朝向、景别、肤色、发型和装备轮廓，转为原创二维日系游戏角色立绘。用有色细线、清晰分层的赛璐璐暗面和局部镜面高光区分皮肤、织物与硬质配件。从照片中取三至五色，用深色大面和少量高亮斜切形衬托轮廓。负空间内用硬朗斜体排两行标题。只画一个角色，不加技能栏或游戏界面。\n\n【文字】\n依据画面拟一个简短英文标题，可替换示例「Tide Runner」。标题与署名只出现在下幅。除标题外只在底部留白以小字准确署名“Prompt by @Meira”，留足安全边距。"},
+{"name":"日系街景旅行","en":"Travel Poster","title":"Hill Ride","full":"media/sv-poster-hill-ride.jpg","kw":["旅行海报","矢量平涂","街景"],"prompt":"【任务】\n将上传的每张照片分别制作成一张「日系街景旅行」海报。单独输出，3:4 竖版，无外框或界面元素。\n\n【构图】\n上下各占 50%，中线无缝衔接。上半幅直接使用原照片，保留构图、身份、动作和自然光，不加字，比例不足时只延展环境。下半幅按以下方法转写同一场景。\n\n【风格】\n用简洁平涂把原片转成日系旅行海报。保留主体的姿态和视线，以道路、栏杆或岸线引向远景。挑出两到四个能说明地点的细节，近景轮廓清楚，远景用浅蓝和低对比色面。将斑驳日光归纳成成片亮暗形，留出安静的天空或墙面，排两行纤细衬线标题。避免添加无关地标、厚重纹理和过多游客。\n\n【文字】\n依据画面拟一个简短英文标题，可替换示例「Hill Ride」。标题与署名只出现在下幅。除标题外只在底部留白以小字准确署名“Prompt by @Meira”，留足安全边距。"},
+{"name":"超现实巨物","en":"Surreal Scale","title":"Pear Season","full":"media/sv-poster-pear-season.jpg","kw":["巨物","真实摄影","比例反差"],"prompt":"【任务】\n将上传的每张照片分别制作成一张「超现实巨物」海报。单独输出，3:4 竖版，无外框或界面元素。\n\n【构图】\n上下各占 50%，中线无缝衔接。上半幅直接使用原照片，保留构图、身份、动作和自然光，不加字，比例不足时只延展环境。下半幅按以下方法转写同一场景。\n\n【风格】\n仅选择原图里一个有互动关系的物件或动物，将它放大到原来的数倍，其余环境维持原尺度。调整人物的支撑和接触位置，让手臂、身体与放大物自然贴合，保留双方视线的联系。匹配真实光线、接触阴影、毛发或材质以及遮挡。把高反差衬线标题排在背景里，只允许轮廓遮住少量字边。避免充气玩具质感、悬浮或肢体穿插。\n\n【文字】\n依据画面拟一个简短英文标题，可替换示例「Pear Season」。标题与署名只出现在下幅。除标题外只在底部留白以小字准确署名“Prompt by @Meira”，留足安全边距。"}
+];
+for(const poster of featuredPosters.slice().reverse()){
+ const oldIndex=STYLES.findIndex(x=>x.en===poster.en);
+ if(oldIndex<0){STYLES.unshift(poster);continue;}
+ const [old]=STYLES.splice(oldIndex,1);
+ STYLES.unshift({...poster,name:old.name,pairs:[{full:poster.full}, {before:old.before,after:old.after,prompt:old.prompt,kw:old.kw}]});
+}
 const PROMPTS=[
  {t:'Agent 项目记忆与上下文恢复',c:'Agent',d:'装一次就够：换窗口、重开会话或压缩上下文后，Agent 都能从项目状态文档接着干。',b:`# 任务
 
@@ -1863,11 +1881,17 @@ function svCredit(x,n){const c=stylePairAt(x,n).credit;if(!c)return '';
 function svCard(x,i){const n=svPair[i]||0,shot=`<button class="svf" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x,n)}</button>`;
  const media=stylePairs(x).length>1?`<div class="svshot">${shot}${svSwitcher(i,x,n)}</div>`:shot;
  return `<article class="sv" data-svcard="${i}">${media}<div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`;}
-function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs(x);n=Math.max(0,Math.min(pairs.length-1,n|0));svPair[i]=n;const p=pairs[n];if(p.full)$("#vcTurn").dispatchEvent(new CustomEvent("sync-poster",{detail:{i,n}}));
+function styleFigure(x,n){const p=stylePairAt(x,n);return p.full?`<figure class="rd-fig full"><div><img src="${esc(p.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(p.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(p.after)}" alt="${esc(x.name)} 风格图"></div></figure>${svCredit(x,n)}`;}
+function stylePrompt(i,n=svPair[i]||0){const x=STYLES[i];return stylePairAt(x,n).prompt||x.prompt;}
+function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs(x);n=Math.max(0,Math.min(pairs.length-1,n|0));svPair[i]=n;const p=pairs[n];$("#vcTurn").dispatchEvent(new CustomEvent("sync-poster",{detail:{i,n}}));
  const card=$(`[data-svcard="${i}"]`);if(card){const b=$('[data-sv-img="before"]',card),a=$('[data-sv-img="after"]',card);if(b)b.src=p.before;if(a)a.src=p.after;$$('[data-svpair]',card).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));}
- if(rdKind==='style'&&rdI===i){const fig=$('.rd-fig',rd);if(fig){const imgs=$$('img',fig);if(imgs[0]&&p.full)imgs[0].src=p.full;if(imgs[0]&&p.before)imgs[0].src=p.before;if(imgs[1]&&p.after)imgs[1].src=p.after;}
+ if(rdKind==='style'&&rdI===i){
+  const fig=$('.rd-fig',rd);$('.svcred',rd)?.remove();
+  if(fig)fig.outerHTML=styleFigure(x,n);
+  $('.rd-pre',rd).textContent=stylePrompt(i,n);
+  $('.rd-s',rd).textContent=(p.kw||x.kw).join(' · ');
   $$('[data-svpair]',rd).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));
-  const cred=$('.svcred',rd),html=svCredit(x,n);if(cred){if(html)cred.outerHTML=html;else cred.remove();}else if(html&&fig)fig.insertAdjacentHTML('afterend',html);}}
+ }}
 {const T=$('#vcTurn'),COL=['#ff3d8b','#1f0e17','#e8a92c','#5b7fa6','#c86b98','#3d2f5c','#ff7a59','#2f4a5a','#8aa3b5'],LAB=['#ffd23f','#ff3d8b','#1f0e17','#ffd6e5','#ffd23f','#ff8fb8','#1f0e17','#ff3d8b','#fff'],VM=matchMedia('(max-width:860px)');let vi=0,va=0,vb=false;
  const vTones={},vHue=h=>`linear-gradient(160deg,hsl(${h} 80% 96%),hsl(${h} 55% 88%))`;
  function vToneOf(img){const c=document.createElement('canvas'),w=c.width=48,h=c.height=32,g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h).data,bk=Array.from({length:24},()=>[0,0,0]);
@@ -1881,7 +1905,7 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   T.classList.toggle("play",!!p.full);vTint();
   $('#vcA').src=p.before||p.full;$('#vcA').alt=x.name+' 原图';$('#vcB').src=p.after||p.full;$('#vcB').alt=x.name+' 风格图';
   $('#vcEn').textContent=x.en;$('#vcCn').textContent=x.name;$('#vcNo').textContent=`第 ${vi+1} / ${STYLES.length} 张 · ${x.en}`;$('#vcNm').textContent=x.name;
-  $('#vcKw').innerHTML=x.kw.map(k=>`<span>${esc(k)}</span>`).join('');
+  $('#vcKw').innerHTML=(p.kw||x.kw).map(k=>`<span>${esc(k)}</span>`).join('');
   $('#vcAlts').innerHTML=n>1?stylePairs(x).map((_,j)=>`<button class="vc-alt" type="button" data-va="${j}" aria-pressed="${j===va}">第 ${j+1} 组</button>`).join(''):'';
   $('#vcCred').innerHTML=svCredit(x,va);$('#vcPrev').disabled=vi===0;$('#vcNext').disabled=vi===STYLES.length-1;
   $$('.vc-rec').forEach((r,j)=>r.setAttribute('aria-current',String(j===vi)));
@@ -1893,17 +1917,17 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   T.classList.add('in');vPlace();Promise.all([vWait(ready,6000),new Promise(r=>setTimeout(r,480))]).then(()=>{vi=to;va=a;vFill();T.classList.remove('in');vPlace();setTimeout(()=>vb=false,650);});}
  T.addEventListener("sync-poster",e=>{if(vi===e.detail.i){va=e.detail.n;vFill();}});
  const vOpen=()=>{svPair[vi]=va;openStyle(vi);};
- $('#vcRow').innerHTML=STYLES.map((x,i)=>`<button class="vc-rec" type="button" data-vi="${i}" style="background:#fbeff4;--r:${[-3,2,-1.5,3,-2,1,-3,2,-1][i%9]}deg"><img src="${esc(stylePairAt(x,0).after||stylePairAt(x,0).full)}" alt="" loading="lazy"><b>${esc(x.name)}</b></button>`).join('');
+ $('#vcRow').innerHTML=STYLES.map((x,i)=>`<button class="vc-rec" type="button" data-vi="${i}" style="background:#fbeff4;--r:${[-3,2,-1.5,3,-2,1,-3,2,-1][i%9]}deg"><img ${stylePairAt(x,0).full?"data-poster":""} src="${esc(stylePairAt(x,0).after||stylePairAt(x,0).full)}" alt="" loading="lazy"><b>${esc(x.name)}</b></button>`).join('');
  STYLES.forEach((_,i)=>vCalc(i));
  $('#vcRow').addEventListener('click',e=>{const b=e.target.closest('[data-vi]');if(b)vGo(+b.dataset.vi);});
  $('#vcAlts').addEventListener('click',e=>{const b=e.target.closest('[data-va]');if(b)vGo(vi,+b.dataset.va);});
  $('#vcPrev').addEventListener('click',()=>vGo(vi-1));$('#vcNext').addEventListener('click',()=>vGo(vi+1));
  $('#vcRead').addEventListener('click',vOpen);$('#vcIns').addEventListener('click',vOpen);
- $('#vcCopy').addEventListener('click',e=>copy(STYLES[vi].prompt,e.currentTarget));
+ $('#vcCopy').addEventListener('click',e=>copy(stylePrompt(vi,va),e.currentTarget));
  let sx=null;T.addEventListener('pointerdown',e=>sx=e.clientX);T.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)vGo(vi+(dx<0?1:-1));});
  const vro=new ResizeObserver(vPlace);vro.observe(T);vFill();
  const vio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){vio.disconnect();STYLES.forEach(x=>stylePairs(x).forEach((_,a)=>vPre(x,a)));}},{rootMargin:'300px'});vio.observe(T);}
-document.addEventListener('click',e=>{const sw=e.target.closest('#reader [data-svpair]');if(sw){setStylePair(+sw.dataset.svstyle,+sw.dataset.svpair);return;}const b=e.target.closest('[data-scopy]');if(b)copy(STYLES[+b.dataset.scopy].prompt,b);});
+document.addEventListener('click',e=>{const sw=e.target.closest('#reader [data-svpair]');if(sw){setStylePair(+sw.dataset.svstyle,+sw.dataset.svpair);return;}const b=e.target.closest('[data-scopy]');if(b)copy(stylePrompt(+b.dataset.scopy),b);});
 $('#cntStyle').textContent=STYLES.length;$('#cntText').textContent=PROMPTS.length;
 const ptabs=$$('.ptab');
 function selTab(k){ptabs.forEach(t=>{const on=t.dataset.tab===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;$('#tp-'+t.dataset.tab).hidden=!on;});}
@@ -1968,8 +1992,8 @@ function openWork(i){if(i<0||i>=VIBE.length)return;const w=VIBE[i];
  const live=w.embed?`<figure class="rd-live"><div class="rd-phone"><iframe src="${esc(w.embed)}" title="${esc(w.t)} · 在线体验" loading="lazy" allow="microphone; clipboard-write"></iframe></div><figcaption>直接在上面长按 ✦ 体验 · <a href="${esc(w.demo)}" target="_blank" rel="noopener">新窗口打开 ↗</a></figcaption></figure>`:'';
  showReader('work',i,{bt:`VIBE CODING · ${no2(i)} / ${VIBE.length}`,meta:w.cat,title:w.t,sum:w.sub,html:live+fmtBody(w.body),links,unit:'个作品',prev:VIBE[i-1]&&VIBE[i-1].t,next:VIBE[i+1]&&VIBE[i+1].t,hash:'work-'+w.id});}
 function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i],n=svPair[i]||0,p=stylePairAt(x,n);
- const fig=p.full?`${svSwitcher(i,x,n,"rdsw")}<figure class="rd-fig full"><div><img src="${esc(p.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`${svSwitcher(i,x,n,'rdsw')}<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(p.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(p.after)}" alt="${esc(x.name)} 风格图"></div></figure>${svCredit(x,n)}`;
- showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:x.kw.join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(x.prompt)}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
+ const fig=svSwitcher(i,x,n,"rdsw")+styleFigure(x,n);
+ showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:(p.kw||x.kw).join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(stylePrompt(i,n))}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
 function openSkill(i){if(i<0||i>=SKILLS.length)return;const s=SKILLS[i];
  showReader('skill',i,{bt:`AI SKILLS · ${no2(i)} / ${SKILLS.length}`,meta:s.id,title:s.t,sum:s.d,links:`<button class="rl pri" type="button" data-skcopy="${i}">复制 Skill</button><a class="rl" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub SKILL.md ↗</a>`,html:`<p class="lead">触发示例：“${esc(s.tr)}”</p><pre class="rd-pre">${esc(s.body)}</pre>`,unit:'个 Skill',prev:SKILLS[i-1]&&SKILLS[i-1].t,next:SKILLS[i+1]&&SKILLS[i+1].t,hash:'skill-'+s.id});}
 function openPrompt(i){if(i<0||i>=PROMPTS.length)return;const p=PROMPTS[i];

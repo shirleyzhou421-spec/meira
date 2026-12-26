@@ -443,70 +443,46 @@ html.rd-lock{overflow:hidden}
 }
 .rd-live{margin:0 0 34px;display:flex;flex-direction:column;align-items:center;gap:14px}.rd-phone{position:relative;width:min(100%,402px);height:min(840px,calc(100vh - 130px));height:min(840px,calc(100dvh - 130px));min-height:600px;border-radius:52px;padding:11px;background:linear-gradient(145deg,#4a4246,#1b171a 40%,#2c272a 70%,#141113);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),0 44px 80px -40px rgba(122,18,64,.5)}.rd-phone iframe{display:block;width:100%;height:100%;border:0;border-radius:42px;background:#030305}.rd-live figcaption{font-family:var(--sans);font-size:12.5px;color:var(--grey);text-align:center}.rd-live figcaption a{color:#d81b60}@media (max-width:520px){.rd-phone{height:min(780px,calc(100dvh - 110px));min-height:520px;border-radius:40px;padding:8px}.rd-phone iframe{border-radius:33px}}
 
-/* 风格转换 · 唱片架 */
-.vc-deck{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:center}
-.vc-turn{position:relative;height:min(44vh,400px);min-height:280px}
-.vc-slv{position:absolute;left:0;top:50%;height:100%;aspect-ratio:1;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;padding:4%;border-radius:4px;color:#fff;box-shadow:0 26px 40px -22px rgba(60,10,35,.6),inset 0 0 0 1px rgba(255,255,255,.12);transition:background .5s}
-.vc-ph{aspect-ratio:3/2;overflow:hidden;border-radius:2px;background:#0003}
-.vc-ph img,.vc-ins img{display:block;width:100%;height:100%;object-fit:cover}
-.vc-band{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding-top:4%}
-.vc-band b{font-size:clamp(18px,2.2vw,28px);line-height:1.1;font-weight:700}
-.vc-band span{font-size:13px;opacity:.85}
-.vc-side{position:absolute;right:4%;bottom:4%;font-family:var(--sans);font-size:11px;opacity:.75}
-.vc-disc{position:absolute;top:50%;height:86%;aspect-ratio:1;border-radius:50%;z-index:1;background:radial-gradient(circle,var(--lab,#ff3d8b) 0 15%,#111 15.5% 17%,#1b1b1b 17.5%,#0d0d0d 30%,#1e1e1e 31%,#0c0c0c 46%,#1a1a1a 47%,#0e0e0e 70%);box-shadow:0 16px 30px -16px #000;transform:translate(0,-50%);transition:left .7s cubic-bezier(.3,.8,.3,1);animation:vcspin 6s linear infinite}
-.vc-disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(255,255,255,.10) 25%,transparent 32% 70%,rgba(255,255,255,.08) 75%,transparent 82%)}
-@keyframes vcspin{to{transform:translate(0,-50%) rotate(360deg)}}
-.vc-ins{position:absolute;top:50%;height:78%;aspect-ratio:3/2;margin:0;z-index:2;background:#fbf8f6;padding:2.2%;border-radius:3px;box-shadow:0 26px 40px -22px rgba(60,10,35,.6);transform:translateY(-50%);transition:left .7s cubic-bezier(.3,.8,.3,1),opacity .4s;cursor:pointer}
-.vc-ins em{position:absolute;right:2.2%;top:-24px;font-family:var(--sans);font-size:12px;font-style:normal;color:#d81b60}
-.vc-turn.in .vc-ins{opacity:0}
-.vc-no{margin:0;font-family:var(--sans);font-size:12.5px;color:#d81b60}
-.vc-info h3{margin:6px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.2;font-weight:700}
-.vc-kw{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
-.vc-kw span{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--blush);color:#d81b60}
-.vc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.vc-read{font-family:var(--sans);font-size:13px;padding:0 18px;min-height:44px;border-radius:99px;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:background .25s}
-.vc-read:hover{background:var(--pink);border-color:var(--pink)}
-.vc-alt{font-family:var(--sans);font-size:13px;padding:0 14px;min-height:44px;border-radius:99px;border:1px solid var(--line)}
-.vc-alt[aria-pressed=true]{border-color:var(--pink);color:#d81b60}
-.vc-step{display:flex;gap:8px;margin-top:6px}
-.vc-step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:18px}
-.vc-step button:disabled{opacity:.3;cursor:default}
-.vc-tip{margin:22px 0 0;font-family:var(--sans);font-size:12.5px;color:var(--grey)}
-.vc-box{position:relative;padding:18px 26px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
-.vc-row{display:flex;align-items:flex-end;padding-left:8px;min-width:max-content;height:186px}
-.vc-rec{position:relative;flex:none;width:160px;aspect-ratio:1;margin-left:-54px;border-radius:3px;padding:7px 7px 0;color:#fff;text-align:left;transform:translateY(26px) rotate(var(--r,0deg));transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.4,.5,1),margin .35s;box-shadow:-10px 0 18px -12px rgba(30,5,18,.7)}
-.vc-rec:first-child{margin-left:0}
-.vc-rec img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
-.vc-rec b{display:block;margin-top:5px;font-size:13.5px;line-height:1.25;font-weight:700}
-.vc-rec:hover,.vc-rec:focus-visible{transform:translateY(-4px) rotate(0);z-index:5}
-.vc-rec[aria-current=true]{transform:translateY(-14px) rotate(0);z-index:6;margin-right:36px}
-.vc-rec[aria-current=true]+.vc-rec{margin-left:-20px}
-.vc-front{position:relative;height:58px;margin-top:-36px;border-radius:6px;background:linear-gradient(#f3c9d8,#e7b0c4);box-shadow:0 18px 30px -20px rgba(60,10,35,.5);z-index:10;display:flex;align-items:center;justify-content:center}
-.vc-front span{font-family:var(--sans);font-size:14px;color:#a8506f}
-.vc-front i{position:absolute;top:18px;width:70px;height:16px;border-radius:99px;background:rgba(0,0,0,.14);left:8%}.vc-front i+span+i{left:auto;right:8%}
-@media(max-width:860px){.vc-deck{grid-template-columns:minmax(0,1fr);gap:16px}.vc-turn{height:auto;min-height:0;display:grid;gap:12px}
-.vc-slv,.vc-ins{position:relative;left:auto!important;top:auto;transform:none;height:auto;width:100%}.vc-slv{aspect-ratio:auto;order:-1}.vc-band{padding:10px 0 4px}
-.vc-disc{display:none}.vc-ins em{top:10px;right:14px;color:#fff;text-shadow:0 1px 3px #0008;z-index:1}}
-@media (prefers-reduced-motion:reduce){.vc-disc{animation:none}}
-.vc-rec{color:#1f0e17;box-shadow:-8px 0 16px -12px rgba(122,18,64,.28),inset 0 0 0 1px rgba(255,255,255,.75)}
-.vc-rec b{color:#3a2230}
-.vc-slv{color:#1f0e17;box-shadow:0 26px 44px -26px rgba(122,18,64,.35),inset 0 0 0 1px rgba(255,255,255,.8)}
-.vc-band span{opacity:.7}.vc-side{opacity:.55}
-.vc-front{background:linear-gradient(rgba(255,255,255,.72),rgba(255,236,244,.6));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,61,139,.16);box-shadow:0 18px 34px -24px rgba(122,18,64,.35),inset 0 1px 0 rgba(255,255,255,.9)}
-.vc-front span{color:#d81b60}.vc-front i{background:rgba(255,61,139,.12)}
-.vc-box{perspective:1600px;padding:34px 30px 0;overflow-x:auto;overflow-y:visible}
-.vc-row{height:210px;padding-left:20px;transform-style:preserve-3d}
-.vc-rec{width:156px;margin-left:-84px;padding:6px 6px 0;transform:rotateY(42deg);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),margin .45s;box-shadow:-14px 10px 22px -16px rgba(122,18,64,.35),inset 0 0 0 1px rgba(255,255,255,.85)}
-.vc-rec:first-child{margin-left:0}
-.vc-rec b{opacity:0;transition:opacity .3s}
-.vc-rec:hover,.vc-rec:focus-visible{transform:rotateY(22deg) translateY(-12px);z-index:5}
-.vc-rec[aria-current=true]{transform:rotateY(0) translateY(-22px);margin-left:-20px;margin-right:56px;z-index:6;box-shadow:0 24px 34px -20px rgba(122,18,64,.45),inset 0 0 0 1px rgba(255,255,255,.9)}
-.vc-rec[aria-current=true] b,.vc-rec:hover b{opacity:1}
-.vc-rec[aria-current=true]+.vc-rec{margin-left:-30px}
-.vc-front{height:auto;margin-top:0;padding:12px 4px 0;background:none;border:0;border-top:1px solid rgba(31,14,23,.18);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;justify-content:flex-end}
-.vc-front i{display:none}.vc-front span{font-size:12.5px;color:var(--grey)}
-@media(max-width:860px){.vc-rec{margin-left:-90px}}
-
+/* 风格转换 */
+#gallery{padding:20px 0 6px;background:radial-gradient(ellipse at 50% 40%,var(--glow),transparent 72%)}
+#gallery button{cursor:pointer;color:inherit;border:0;background:none;padding:0}
+#vcTurn,.gbar{width:min(80%,110vh,1140px);margin:auto;position:relative}
+#vcTurn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25vw;touch-action:pan-y}
+.glabel,.gbar,.gstep{display:flex;align-items:center;gap:10px}
+.glabel{margin-bottom:10px;font-size:14px;font-weight:600}
+.glabel small,.gbar small,.gstep{font:12px var(--mono);color:var(--grey)}
+.glabel small{margin-left:auto;letter-spacing:.13em}
+.glabel b{color:var(--pink);font:13px var(--mono)}
+.gpic{display:block;position:relative;overflow:hidden;aspect-ratio:1.5;border-radius:4px}
+.gpic img{display:block;position:absolute;left:0;width:100%;height:100%;object-fit:cover;object-position:top;top:0}
+.gpic.result img{object-position:bottom;top:auto;bottom:0}
+.gpic.night{aspect-ratio:1.38}
+.gpic.night:not(.result) img{width:130%;left:-15%}
+.gpic.pear.result img{width:109%;left:-4.5%}
+.gpic.clay:not(.result) img{width:140%;left:-20%}
+.gpic.clay.result{aspect-ratio:1.2}
+#gallery #gnudge{position:absolute;left:50%;top:calc(50% + 14px);transform:translate(-50%,-50%);border-radius:50%;background:var(--pink);color:white;width:46px;height:46px;font-size:25px}
+.gbar{display:grid;grid-template-columns:1fr auto 1fr;border-top:1px solid #42142a26;margin-top:18px;padding:16px 0}
+.gbar h3{font-size:clamp(18px,1.7vw,26px);line-height:1.3;margin:0}
+#gallery .gstep button{width:42px;height:42px;border:1px solid #42142a40;border-radius:50%;font-size:20px;color:var(--ink)}
+#gallery #gopen{justify-self:end;border-radius:40px;padding:13px 22px;background:var(--ink);color:white;font-size:14px;font-weight:600}
+#gallery #gopen:hover,#gallery .gstep button:hover{background:var(--pink);color:white}
+.gstrip{display:flex;position:relative;gap:14px;overflow-x:auto;padding:8px 5px;scrollbar-width:thin;scrollbar-color:#e4bdcc transparent}
+.gstrip button{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:0 0 calc((100% - 56px)/5);min-width:0;text-align:left;border-radius:3px;align-items:center}
+.gstrip button:is([aria-current=true],:hover){outline:2px solid var(--pink);outline-offset:2px}
+.gstrip span.gpic{aspect-ratio:1.5}
+.gstrip b{grid-column:1/-1;padding:4px;font-size:13px}
+#gallery .svcred{margin:0 auto 8px;text-align:center}
+@media(max-width:800px){
+#vcTurn,.gbar{width:100%}
+#vcTurn{grid-template-columns:1fr;gap:8px;max-width:480px}
+#vcTurn button{position:relative}
+.glabel{position:absolute;top:8px;left:8px;z-index:1;background:#190917c9;color:white;font-size:12px;padding:4px 8px;border-radius:3px}
+.glabel small,.glabel b,#gnudge,.gbar small{display:none}
+.gbar{grid-template-columns:1fr auto;margin-top:10px;padding:10px 0}
+#gallery #gopen{grid-column:1/-1;width:100%;padding:10px}
+.gstrip button{flex-basis:44%}.gstrip b{font-size:11px}
+}
 /* ===== Vibe Coding · 程序坞 ===== */
 .dk{position:relative;padding-bottom:8px}
 .dk-win{position:relative;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(255,61,139,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 40px 80px -50px rgba(122,18,64,.45),inset 0 1px 0 #fff;overflow:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s}
@@ -834,7 +810,8 @@ html.rd-lock{overflow:hidden}
 @media(max-width:520px){.kb-grid{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
 @media (prefers-reduced-motion:reduce){.tile{animation:none}}
 </style>
-<style>#vcTurn.play #vcIns{padding:0}#vcTurn.play #vcA{object-position:top}#vcTurn.play #vcB,.vc-rec img[data-poster]{object-position:bottom}.rd-fig.full div{width:min(100%,520px)}.rd-fig.full img{object-fit:contain}</style></head>
+<style>
+.rd-fig.full div{width:min(100%,520px)}.rd-fig.full img{object-fit:contain}</style></head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -933,25 +910,15 @@ html.rd-lock{overflow:hidden}
 </div>
 </div>
 <div class="tpanel" id="tp-style" role="tabpanel" aria-labelledby="tab-style" hidden>
-<p class="tdesc">同一张照片，换一种风格。每张唱片是一种风格：封套印着原图，滑出来的内页是风格图，内页里写着完整提示词。</p>
-<div class="vc" id="vc">
-<div class="vc-deck">
-<div class="vc-turn" id="vcTurn">
-<div class="vc-disc" id="vcDisc"></div>
-<figure class="vc-ins" id="vcIns"><em>side B · 风格图</em><img id="vcB" alt=""></figure>
-<div class="vc-slv" id="vcSlv"><div class="vc-ph"><img id="vcA" alt=""></div><div class="vc-band"><b id="vcEn"></b><span id="vcCn"></span></div><span class="vc-side">SIDE A · 原图</span></div>
+<div id="gallery">
+<div id="vcTurn"></div>
+<div class="gbar">
+<div aria-live="polite" id="gname"></div>
+<div class="gstep"><button id="gprev" aria-label="上一种风格">←</button><span id="gcount"></span><button id="gnext" aria-label="下一种风格">→</button></div>
+<button id="gopen">查看提示词　↗</button>
 </div>
-<div class="vc-info" aria-live="polite">
-<p class="vc-no" id="vcNo"></p><h3 id="vcNm"></h3><div class="vc-kw" id="vcKw"></div>
-<div class="vc-btns"><button class="vc-read" type="button" id="vcRead">读内页 · 提示词</button><button class="cbtn" type="button" id="vcCopy">复制提示词</button></div>
-<div class="vc-btns" id="vcAlts"></div>
-<div class="vc-step"><button type="button" id="vcPrev" aria-label="上一张">←</button><button type="button" id="vcNext" aria-label="下一张">→</button></div>
-<div id="vcCred"></div>
-</div>
-</div>
-<p class="vc-tip">唱片箱 · 全部风格，点一张抽出来</p>
-<div class="vc-box"><div class="vc-row" id="vcRow"></div></div>
-<div class="vc-front"><i></i><span>Meira's style records</span><i></i></div>
+<div id="gcredit"></div>
+<div class="gstrip" aria-label="风格缩略图"></div>
 </div>
 </div>
 </section>
@@ -1518,6 +1485,8 @@ for(const poster of featuredPosters.slice().reverse()){
  const [old]=STYLES.splice(oldIndex,1);
  STYLES.unshift({...poster,name:old.name,pairs:[{full:poster.full}, {before:old.before,after:old.after,prompt:old.prompt,kw:old.kw}]});
 }
+const galleryOrder=["Manga Breakout", "Game Key Visual", "Travel Poster", "Prism Refraction", "Editorial Type", "Surreal Scale", "Action Type", "Cinematic Trails", "Photo & Play", "Ink Sketch Photo Poster", "Japanese Retro Minimalist Line Art", "Bold Marker Portrait", "Naive Crayon Avatar", "Retro Risograph", "Naive Geometric", "Crayon Kids", "Pop Art Comic", "Urban Collage", "Spectrum Dream", "Kinetic Blueprint", "Retro Geometric Illustration", "Crayon Doodles", "Brushcut Print"];
+STYLES.sort((a,b)=>galleryOrder.indexOf(a.en)-galleryOrder.indexOf(b.en));
 const PROMPTS=[
  {t:'Agent 项目记忆与上下文恢复',c:'Agent',d:'装一次就够：换窗口、重开会话或压缩上下文后，Agent 都能从项目状态文档接着干。',b:`# 任务
 
@@ -1897,45 +1866,50 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   $('.rd-s',rd).textContent=(p.kw||x.kw).join(' · ');
   $$('[data-svpair]',rd).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));
  }}
-{const T=$('#vcTurn'),COL=['#ff3d8b','#1f0e17','#e8a92c','#5b7fa6','#c86b98','#3d2f5c','#ff7a59','#2f4a5a','#8aa3b5'],LAB=['#ffd23f','#ff3d8b','#1f0e17','#ffd6e5','#ffd23f','#ff8fb8','#1f0e17','#ff3d8b','#fff'],VM=matchMedia('(max-width:860px)');let vi=0,va=0,vb=false;
- const vTones={},vHue=h=>`linear-gradient(160deg,hsl(${h} 80% 96%),hsl(${h} 55% 88%))`;
- function vToneOf(img){const c=document.createElement('canvas'),w=c.width=48,h=c.height=32,g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h).data,bk=Array.from({length:24},()=>[0,0,0]);
-  for(let i=0;i<d.length;i+=4){const r=d[i]/255,G=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,G,b),mn=Math.min(r,G,b),dl=mx-mn,s=mx?dl/mx:0;if(s<.2||mx<.18)continue;let hh=mx===r?((G-b)/dl)%6:mx===G?(b-r)/dl+2:(r-G)/dl+4;hh=(hh*60+360)%360;let wt=s*s*mx;if(hh>=12&&hh<=45&&s<.6)wt*=.2;const q=bk[Math.floor(hh/15)];q[0]+=Math.cos(hh*Math.PI/180)*wt;q[1]+=Math.sin(hh*Math.PI/180)*wt;q[2]+=wt;}
-  const sc=k=>bk[k][2]+.6*(bk[(k+23)%24][2]+bk[(k+1)%24][2]);let bi=0;for(let k=1;k<24;k++)if(sc(k)>sc(bi))bi=k;const q=bk[bi];if(q[2]<.5)return 330;return Math.round((Math.atan2(q[1],q[0])*180/Math.PI+360)%360);}
- function vTint(){const h=vTones[vi];$('#vcSlv').style.background=h==null?'#fbeff4':vHue(h);$('#vcDisc').style.setProperty('--lab',h==null?'#ffd6e5':`hsl(${h} 70% 82%)`);}
- function vCalc(i){const p=stylePairAt(STYLES[i],0),im=new Image();im.onload=()=>{let h=null;try{h=vToneOf(im);}catch(e){}if(h==null)return;vTones[i]=h;const r=$(`.vc-rec[data-vi="${i}"]`);if(r)r.style.background=vHue(h);if(i===vi)vTint();};im.src=p.after||p.full;}
- function vPlace(){if(VM.matches)return;const h=T.clientHeight,w=T.clientWidth;if(!h)return;const sw=h,iw=h*.78*1.5,d=h*.86,out=Math.max(sw*.55,Math.min(w-iw-d*.3,sw-30)),inn=T.classList.contains('in');
-  $('#vcIns').style.left=(inn?sw*.1:out)+'px';$('#vcDisc').style.left=(inn?sw*.08:Math.min(out+iw-d*.55,w-d))+'px';}
- function vFill(){const x=STYLES[vi],p=stylePairAt(x,va),n=stylePairs(x).length;
-  T.classList.toggle("play",!!p.full);vTint();
-  $('#vcA').src=p.before||p.full;$('#vcA').alt=x.name+' 原图';$('#vcB').src=p.after||p.full;$('#vcB').alt=x.name+' 风格图';
-  $('#vcEn').textContent=x.en;$('#vcCn').textContent=x.name;$('#vcNo').textContent=`第 ${vi+1} / ${STYLES.length} 张 · ${x.en}`;$('#vcNm').textContent=x.name;
-  $('#vcKw').innerHTML=(p.kw||x.kw).map(k=>`<span>${esc(k)}</span>`).join('');
-  $('#vcAlts').innerHTML=n>1?stylePairs(x).map((_,j)=>`<button class="vc-alt" type="button" data-va="${j}" aria-pressed="${j===va}">第 ${j+1} 组</button>`).join(''):'';
-  $('#vcCred').innerHTML=svCredit(x,va);$('#vcPrev').disabled=vi===0;$('#vcNext').disabled=vi===STYLES.length-1;
-  $$('.vc-rec').forEach((r,j)=>r.setAttribute('aria-current',String(j===vi)));
-  if(typeof vPre==='function')[vi+1,vi-1].forEach(j=>STYLES[j]&&vPre(STYLES[j],0));}
- const vCache={},vPre=(x,a)=>{const p=stylePairAt(x,a);return Promise.all([p.before||p.full,p.after||p.full].map(u=>{if(!u)return null;if(!vCache[u]){const im=new Image();im.src=u;vCache[u]=im.decode().catch(()=>{});}return vCache[u];}));},vWait=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
- function vGo(to,a=0){if(vb||to<0||to>=STYLES.length||(to===vi&&a===va))return;
-  const ready=vPre(STYLES[to],a);vb=true;
-  if(VM.matches||RM){vWait(ready,6000).then(()=>{vi=to;va=a;vFill();vb=false;});return;}
-  T.classList.add('in');vPlace();Promise.all([vWait(ready,6000),new Promise(r=>setTimeout(r,480))]).then(()=>{vi=to;va=a;vFill();T.classList.remove('in');vPlace();setTimeout(()=>vb=false,650);});}
- T.addEventListener("sync-poster",e=>{if(vi===e.detail.i){va=e.detail.n;vFill();}});
- const vOpen=()=>{svPair[vi]=va;openStyle(vi);};
- $('#vcRow').innerHTML=STYLES.map((x,i)=>`<button class="vc-rec" type="button" data-vi="${i}" style="background:#fbeff4;--r:${[-3,2,-1.5,3,-2,1,-3,2,-1][i%9]}deg"><img ${stylePairAt(x,0).full?"data-poster":""} src="${esc(stylePairAt(x,0).after||stylePairAt(x,0).full)}" alt="" loading="lazy"><b>${esc(x.name)}</b></button>`).join('');
- STYLES.forEach((_,i)=>vCalc(i));
- $('#vcRow').addEventListener('click',e=>{const b=e.target.closest('[data-vi]');if(b)vGo(+b.dataset.vi);});
- $('#vcAlts').addEventListener('click',e=>{const b=e.target.closest('[data-va]');if(b)vGo(vi,+b.dataset.va);});
- $('#vcPrev').addEventListener('click',()=>vGo(vi-1));$('#vcNext').addEventListener('click',()=>vGo(vi+1));
- $('#vcRead').addEventListener('click',vOpen);$('#vcIns').addEventListener('click',vOpen);
- $('#vcCopy').addEventListener('click',e=>copy(stylePrompt(vi,va),e.currentTarget));
- let sx=null;T.addEventListener('pointerdown',e=>sx=e.clientX);T.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)vGo(vi+(dx<0?1:-1));});
- const vro=new ResizeObserver(vPlace);vro.observe(T);vFill();
- const vio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){vio.disconnect();STYLES.forEach(x=>stylePairs(x).forEach((_,a)=>vPre(x,a)));}},{rootMargin:'300px'});vio.observe(T);}
+{
+ const stage=$('#vcTurn'),strip=$('.gstrip'),total=STYLES.length;
+ let current=0,start=null,dragged=false;
+ const num=i=>String(i+1).padStart(2,'0');
+ function imagePair(i,n,mini){
+  const x=STYLES[i],p=stylePairAt(x,n);
+  const crop=p.full?({'Night Shift':'night','Clay Play':'clay','Pear Season':'pear'}[x.title]||''):'';
+  return ['原始照片','风格转写'].map((label,j)=>{
+   const src=p.full||(j?p.after:p.before);
+   const pic=`<span class="gpic ${crop} ${j?'result':''}"><img loading="lazy" draggable="false" alt="${mini?'':esc(x.name)+label}" src="${esc(src)}"></span>`;
+   return mini?pic:`<button data-view><span class="glabel"><b>0${j+1}</b>${label}<small>${j?'AFTER':'BEFORE'}</small></span>${pic}</button>`;
+  }).join('');
+ }
+ strip.innerHTML=STYLES.map((x,i)=>`<button data-index="${i}">${imagePair(i,0,true)}<b>${num(i)}　${esc(x.name)}</b></button>`).join('');
+ function select(i,n=0){
+  current=(i+total)%total;
+  svPair[current]=n;
+  const x=STYLES[current];
+  stage.innerHTML=imagePair(current,n,false)+'<button id="gnudge" aria-label="下一种风格">→</button>';
+  $('#gname').innerHTML=`<h3>${esc(x.name)}</h3><small>${esc(x.en.toUpperCase())}</small>`;
+  $('#gcredit').innerHTML=svCredit(x,n);
+  $('#gcount').textContent=num(current)+' / '+total;
+  $('#gallery').style.setProperty('--glow',['#ffddc6','#d6eaff','#ffedc8','#ffe0e9'][current%4]);
+  Array.from(strip.children).forEach((b,k)=>b.setAttribute('aria-current',String(k===current)));
+  const tile=strip.children[current];
+  strip.scrollTo({left:tile.offsetLeft+(tile.offsetWidth-strip.clientWidth)/2,behavior:RM?'instant':'smooth'});
+ }
+ strip.onclick=e=>{const b=e.target.closest('[data-index]');if(b)select(+b.dataset.index)};
+ $('#gprev').onclick=()=>select(current-1);
+ $('#gnext').onclick=()=>select(current+1);
+ $('#gopen').onclick=()=>openStyle(current);
+ stage.onclick=e=>{if(dragged&&e.detail)return;if(e.target.closest('#gnudge'))select(current+1);else if(e.target.closest('[data-view]'))openStyle(current)};
+ stage.addEventListener('sync-poster',e=>{if(current===e.detail.i)select(current,e.detail.n)});
+ stage.onpointerdown=e=>{start=e.clientX;dragged=false};
+ stage.onpointercancel=()=>start=null;
+ stage.onpointerup=e=>{if(start!==null&&Math.abs(e.clientX-start)>45){dragged=true;select(current+(e.clientX<start?1:-1))}start=null};
+ $('#gallery').addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();select(current+(e.key==='ArrowRight'?1:-1));strip.children[current].focus({preventScroll:true})}});
+ select(0);
+}
 document.addEventListener('click',e=>{const sw=e.target.closest('#reader [data-svpair]');if(sw){setStylePair(+sw.dataset.svstyle,+sw.dataset.svpair);return;}const b=e.target.closest('[data-scopy]');if(b)copy(stylePrompt(+b.dataset.scopy),b);});
 $('#cntStyle').textContent=STYLES.length;$('#cntText').textContent=PROMPTS.length;
 const ptabs=$$('.ptab');
 function selTab(k){ptabs.forEach(t=>{const on=t.dataset.tab===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;$('#tp-'+t.dataset.tab).hidden=!on;});}
+if(location.hash==='#tp-style')selTab('style');
 ptabs.forEach(t=>t.addEventListener('click',()=>selTab(t.dataset.tab)));
 $('.ptabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const i=ptabs.findIndex(t=>t.getAttribute('aria-selected')==='true');const n=ptabs[(i+(e.key==='ArrowRight'?1:-1)+ptabs.length)%ptabs.length];selTab(n.dataset.tab);n.focus();});
 

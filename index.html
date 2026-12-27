@@ -251,10 +251,8 @@ main{position:relative;z-index:1}
 .svkw{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
 .svact{display:flex;flex-wrap:wrap;gap:10px}
 .rd-fig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}
-.rd-fig div{position:relative;aspect-ratio:3/2;overflow:hidden;border:1px solid var(--line)}
-.rd-fig img{display:block;width:100%;height:100%;object-fit:cover}
-.rd-fig.full{grid-template-columns:minmax(0,1fr)}
-.rd-fig.full div{aspect-ratio:3/4;width:min(100%,320px);margin:0 auto}
+.rd-fig .svl{position:static;display:inline-block;margin-top:9px;background:#f5edf1}
+.rd-fig .svl.pk{background:var(--pink)}
 .rd-pre{font-family:var(--mono);font-size:13.5px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--blush);padding:20px 22px;color:#3a2230}
 .svshot{position:relative}
 .svsw{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;gap:6px}
@@ -449,9 +447,9 @@ html.rd-lock{overflow:hidden}
 #vcTurn,.gbar{width:min(80%,110vh,1140px);margin:auto;position:relative}
 #vcTurn{touch-action:pan-y}
 .glabel,.gbar,.gstep{display:flex;align-items:center;gap:10px}
-.mlab{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}
+.mlab,.gpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mlab{margin-bottom:10px;align-items:center}
 .glabel{font-size:14px;font-weight:600}
-.glabel+.glabel{padding-left:18px}
 .glabel small,.gbar small,.gstep{font:12px var(--sans);font-variant-numeric:tabular-nums;color:var(--grey)}
 .glabel b{color:var(--pink);font-weight:600}
 .gpic{display:block;position:relative;overflow:hidden;aspect-ratio:1.5;border-radius:4px}
@@ -461,25 +459,21 @@ html.rd-lock{overflow:hidden}
 .gpic.pear:not(.result) img{width:109%;left:-4.5%}
 .gpic.night.result img{object-position:50% 92%}.gpic.pear.result img{object-position:50% 97%}.gpic.clay.result img{object-position:50% 74%}
 .gpic.clay:not(.result) img{width:140%;left:-20%}
-/* 杂志：两页摊开，翻页时一张纸绕书脊转 180° */
-.mag{position:relative;aspect-ratio:3;perspective:2600px;filter:drop-shadow(0 22px 26px rgba(66,20,42,.2))}
-.mag::before{content:"";position:absolute;top:3px;bottom:-5px;left:calc(-1px - var(--pl,2px));right:calc(-1px - var(--pr,8px));border-radius:4px;background:repeating-linear-gradient(90deg,#fff 0 1px,#dccfd4 1px 2px);transition:left .8s,right .8s}
-.mpages{position:absolute;inset:0;transform-style:preserve-3d}
-#gallery .mpg,.leaf{position:absolute;top:0;width:50%;height:100%}
-#gallery .mpg{overflow:hidden;background:#fff}
-#gallery .mpg.ml,.leaf.bwd{left:0}
-#gallery .mpg.mr,.leaf.fwd{left:50%}
-#gallery .mpg:focus-visible{outline:3px solid var(--pink);outline-offset:-3px;z-index:1}
-.mag .gpic{height:100%;aspect-ratio:auto;border-radius:0}
-.mag .ml .gpic{border-radius:4px 0 0 4px}.mag .mr .gpic{border-radius:0 4px 4px 0}
-.mag .gpic::after{content:"";position:absolute;inset:0;pointer-events:none}
-.mag .ml .gpic::after{background:linear-gradient(270deg,rgba(25,9,23,.42),rgba(25,9,23,.12) 3%,transparent 11%)}
-.mag .mr .gpic::after{background:linear-gradient(90deg,rgba(25,9,23,.42),rgba(255,255,255,.16) 2.5%,rgba(25,9,23,.08) 6%,transparent 13%)}
-.leaf{transform-style:preserve-3d;z-index:3;pointer-events:none;will-change:transform}
-.leaf.fwd{transform-origin:0 50%}.leaf.bwd{transform-origin:100% 50%}
-.leaf>span{position:absolute;inset:0;overflow:hidden;background:#fff;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.leaf>.lb{transform:rotateY(180deg)}
-.msh{position:absolute;inset:0;background:#190917;opacity:0;pointer-events:none}
+.gview{position:relative}
+.ghold{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px dashed #e3a9bf;border-radius:inherit;background:#fff5f9;font-size:13px;font-weight:400;line-height:1.5;text-align:center;color:var(--grey)}
+.ghold b{font-size:15px;font-weight:600;color:var(--ink)}
+.rd-fig .ghold{font-size:12px}.rd-fig .ghold b{font-size:13px}
+.gpair+.gpair{position:absolute;inset:0}
+#gallery .gpair button{display:block;width:100%;border-radius:6px}
+.gpair .gpic{border-radius:6px;background:#f5edf1}
+#gallery .gpair button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.mcap{display:none}
+.gtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ggrp{display:flex;gap:6px}
+#gallery .ggrp button{font-size:12px;font-weight:500;line-height:1;padding:8px 12px;border:1px solid #42142a33;border-radius:99px;background:#fff;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+#gallery .ggrp button:hover{border-color:var(--pink);color:var(--pink)}
+#gallery .ggrp button[data-empty]{border-style:dashed;color:var(--grey)}
+#gallery .ggrp button[aria-pressed=true]{border-style:solid;background:var(--pink);border-color:var(--pink);color:#fff}
 #gallery .gnav{position:absolute;top:50%;margin-top:-6px;z-index:4;width:46px;height:46px;border-radius:50%;font-size:22px;background:#fff;color:var(--ink);box-shadow:0 6px 18px -6px rgba(66,20,42,.4);transition:background .25s,color .25s}
 #gallery .gnav.gp{left:-68px}
 #gallery .gnav.gn{right:-68px;background:var(--pink);color:#fff}
@@ -501,16 +495,12 @@ html.rd-lock{overflow:hidden}
 @media(max-width:800px){
 #vcTurn,.gbar{width:100%}
 #vcTurn{max-width:480px}
-.mlab,.gbar small,#gallery .gnav{display:none}
-.mag{aspect-ratio:.75;perspective:1600px}
-.mag::before{left:3px;right:3px;top:-3px;bottom:-6px;background:repeating-linear-gradient(0deg,#fff 0 1px,#dccfd4 1px 2px)}
-#gallery .mpg,.leaf{width:100%;height:50%}
-#gallery .mpg.mr,.leaf.fwd{left:0;top:50%}
-.mag .ml .gpic{border-radius:4px 4px 0 0}.mag .mr .gpic{border-radius:0 0 4px 4px}
-.mag .ml .gpic::after{background:linear-gradient(0deg,rgba(25,9,23,.42),rgba(25,9,23,.1) 4%,transparent 13%)}
-.mag .mr .gpic::after{background:linear-gradient(180deg,rgba(25,9,23,.42),rgba(255,255,255,.14) 3%,transparent 13%)}
-.leaf.fwd{transform-origin:50% 0}.leaf.bwd{transform-origin:50% 100%}
-.leaf>.lb{transform:rotateX(180deg)}
+.mlab .glabel,.gbar small,#gallery .gnav{display:none}
+.mlab{display:block;margin-bottom:12px}
+.ggrp{width:100%}
+#gallery .ggrp button{flex:1;white-space:nowrap;padding:12px 0;font-size:13px}
+.gpair{grid-template-columns:1fr;gap:12px}
+.mcap{display:block;margin-bottom:6px;font-size:13px;font-weight:600;text-align:left}
 .gbar{grid-template-columns:1fr auto;margin-top:10px;padding:10px 0}
 #gallery #gcopy{grid-column:1/-1;width:100%}
 .gstrip button{flex-basis:29%}
@@ -843,7 +833,7 @@ html.rd-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.tile{animation:none}}
 </style>
 <style>
-.rd-fig.full div{width:min(100%,520px)}.rd-fig.full img{object-fit:contain}</style></head>
+</style></head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -943,7 +933,7 @@ html.rd-lock{overflow:hidden}
 </div>
 <div class="tpanel" id="tp-style" role="tabpanel" aria-labelledby="tab-style" hidden>
 <div id="gallery">
-<div id="vcTurn"><div class="mlab"><span class="glabel"><b>01</b>原始照片<small>Before</small></span><span class="glabel"><b>02</b>风格转写<small>After</small></span></div><div class="mag"><div class="mpages"></div></div><button class="gnav gp" type="button" aria-label="上一种风格">←</button><button class="gnav gn" type="button" aria-label="下一种风格">→</button></div>
+<div id="vcTurn"><div class="mlab"><span class="glabel"><b>01</b>原始照片<small>Before</small></span><div class="gtop"><span class="glabel"><b>02</b>风格转写<small>After</small></span><span class="ggrp" role="group" aria-label="示例分组"></span></div></div><div class="gview"></div><button class="gnav gp" type="button" aria-label="上一种风格">←</button><button class="gnav gn" type="button" aria-label="下一种风格">→</button></div>
 <div class="gbar">
 <div aria-live="polite" id="gname"></div>
 <div class="gstep"><button id="gprev" aria-label="上一种风格">←</button><span id="gcount"></span><button id="gnext" aria-label="下一种风格">→</button></div>
@@ -1876,7 +1866,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('.ctr [data-copy]
 /* style transfer */
 const sslug=x=>x.en.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const svPair={};
-function stylePairs(x){if(x.pairs&&x.pairs.length)return x.pairs;if(x.full)return [{full:x.full}];return [{before:x.before,after:x.after}];}
+/* 每个提示词固定 3 组示例图。补图：在 STYLES 对应风格里写 pairs:[{before:'原图',after:'风格图'},…]；上下拼好的海报写 {full:'海报'}。没写的组自动显示占位。 */
+const GROUPS=3;
+function stylePairs(x){if(x._g)return x._g;const a=(x.pairs&&x.pairs.length?x.pairs:x.full?[{full:x.full}]:[{before:x.before,after:x.after}]).slice();while(a.length<GROUPS)a.push({empty:true});return x._g=a;}
+const gHold=(n,j)=>`<span class="ghold"><b>第 ${n+1} 组</b>${j?'风格图':'原图'}准备中</span>`;
 function stylePairAt(x,n){const p=stylePairs(x);return p[Math.max(0,Math.min(p.length-1,n|0))];}
 function svFrame(x,n){const p=stylePairAt(x,n);if(p.full)return `<div class="svfull"><img src="${esc(p.full)}" alt="${esc(x.name)} 海报" loading="lazy"></div>`;
  return `<div class="svh"><span class="svl">原图</span><img src="${esc(p.before)}" alt="${esc(x.name)} 原图" loading="lazy" data-sv-img="before"></div><div class="svh"><span class="svl pk">风格图</span><img src="${esc(p.after)}" alt="${esc(x.name)} 风格图" loading="lazy" data-sv-img="after"></div>`;}
@@ -1887,7 +1880,8 @@ function svCredit(x,n){const c=stylePairAt(x,n).credit;if(!c)return '';
 function svCard(x,i){const n=svPair[i]||0,shot=`<button class="svf" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x,n)}</button>`;
  const media=stylePairs(x).length>1?`<div class="svshot">${shot}${svSwitcher(i,x,n)}</div>`:shot;
  return `<article class="sv" data-svcard="${i}">${media}<div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`;}
-function styleFigure(x,n){const p=stylePairAt(x,n);return p.full?`<figure class="rd-fig full"><div><img src="${esc(p.full)}" alt="${esc(x.name)} 海报"></div></figure>`:`<figure class="rd-fig"><div><span class="svl">原图</span><img src="${esc(p.before)}" alt="${esc(x.name)} 原图"></div><div><span class="svl pk">风格图</span><img src="${esc(p.after)}" alt="${esc(x.name)} 风格图"></div></figure>${svCredit(x,n)}`;}
+const svCrop=(x,p)=>p.full?({'Night Shift':'night','Clay Play':'clay','Pear Season':'pear'}[x.title]||''):'';
+function styleFigure(x,n){const p=stylePairAt(x,n);return `<figure class="rd-fig">${[0,1].map(j=>`<div><span class="gpic ${svCrop(x,p)} ${j?'result':''}">${p.empty?gHold(n,j):`<img src="${esc(p.full||(j?p.after:p.before))}" alt="${esc(x.name)} ${j?'风格图':'原图'}">`}</span><span class="svl ${j?'pk':''}">${j?'风格图':'原图'}</span></div>`).join('')}</figure>${svCredit(x,n)}`;}
 function stylePrompt(i,n=svPair[i]||0){const x=STYLES[i];return stylePairAt(x,n).prompt||x.prompt;}
 function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs(x);n=Math.max(0,Math.min(pairs.length-1,n|0));svPair[i]=n;const p=pairs[n];$("#vcTurn").dispatchEvent(new CustomEvent("sync-poster",{detail:{i,n}}));
  const card=$(`[data-svcard="${i}"]`);if(card){const b=$('[data-sv-img="before"]',card),a=$('[data-sv-img="after"]',card);if(b)b.src=p.before;if(a)a.src=p.after;$$('[data-svpair]',card).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));}
@@ -1902,48 +1896,41 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
  const stage=$('#vcTurn'),strip=$('.gstrip'),total=STYLES.length;
  let current=0,start=null,dragged=false;
  const num=i=>String(i+1).padStart(2,'0');
- const pages=$('.mpages',stage),mag=$('.mag',stage);
- let turning=null,turnId=0;
+ const view=$('.gview',stage),grp=$('.ggrp',stage);let turnId=0;
+ grp.innerHTML=Array.from({length:GROUPS},(_,k)=>`<button type="button" data-gp="${k}">第 ${k+1} 组</button>`).join('');
  function srcOf(i,n,j){const p=stylePairAt(STYLES[i],n);return p.full||(j?p.after:p.before);}
  function pic(i,n,j,mini){
-  const x=STYLES[i],p=stylePairAt(x,n);
-  const crop=p.full?({'Night Shift':'night','Clay Play':'clay','Pear Season':'pear'}[x.title]||''):'';
-  return `<span class="gpic ${crop} ${j?'result':''}"><img ${mini?'loading="lazy"':''} draggable="false" alt="${mini?'':esc(x.name)+(j?'风格转写':'原始照片')}" src="${esc(srcOf(i,n,j))}"></span>`;
+  const x=STYLES[i];
+  if(stylePairAt(x,n).empty)return `<span class="gpic">${gHold(n,j)}</span>`;
+  return `<span class="gpic ${svCrop(x,stylePairAt(x,n))} ${j?'result':''}"><img ${mini?'loading="lazy"':'decoding="sync"'} draggable="false" alt="${mini?'':esc(x.name)+(j?'风格转写':'原始照片')}" src="${esc(srcOf(i,n,j))}"></span>`;
  }
- const page=(i,n,j)=>`<button class="mpg ${j?'mr':'ml'}" type="button" data-view title="点图看完整提示词">${pic(i,n,j)}<span class="msh"></span></button>`;
- const lay=(i,n)=>{pages.innerHTML=page(i,n,0)+page(i,n,1);};
- const ready=(i,n)=>Promise.all([0,1].map(j=>{const m=new Image();m.src=srcOf(i,n,j);return m.decode().catch(()=>{});}));
- const warm=()=>[1,-1].forEach(d=>ready((current+d+total)%total,0));
- new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();warm();}}).observe(stage);
- function stopTurn(){turnId++;if(turning){turning.forEach(a=>a.cancel());turning=null;}}
- async function turn(from,fn,to,n,dir){
-  stopTurn();const id=turnId;lay(from,fn);
-  await Promise.race([ready(to,n),new Promise(r=>setTimeout(r,900))]);
+ const ready=(i,n)=>stylePairAt(STYLES[i],n).empty?Promise.resolve():Promise.all([0,1].map(j=>{const m=new Image();m.src=srcOf(i,n,j);return m.decode().catch(()=>{});}));
+ /* 图片就绪后，新的一组淡入盖住旧的 */
+ async function show(i,n){
+  const id=++turnId,old=[...view.children];
+  if(old.length&&!RM)await Promise.race([ready(i,n),new Promise(r=>setTimeout(r,900))]);
   if(id!==turnId)return;
-  const f=dir>0,vert=matchMedia('(max-width:800px)').matches;
-  pages.innerHTML=f?page(from,fn,0)+page(to,n,1):page(to,n,0)+page(from,fn,1);
-  const leaf=document.createElement('div');leaf.className='leaf '+(f?'fwd':'bwd');
-  leaf.innerHTML=`<span class="lf ${f?'mr':'ml'}">${pic(from,fn,f?1:0)}<span class="msh"></span></span><span class="lb ${f?'ml':'mr'}">${pic(to,n,f?0:1)}<span class="msh"></span></span>`;
-  pages.appendChild(leaf);
-  const ax=vert?'rotateX':'rotateY',end=(vert?1:-1)*(f?180:-180),o={duration:950,easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'};
-  const sh=(el,k)=>el.animate(k.map(v=>({opacity:v})),o);
-  turning=[leaf.animate([{transform:ax+'(0deg)'},{transform:ax+'('+end+'deg)'}],o),
-   sh($('.lf .msh',leaf),[0,.38,.38]),sh($('.lb .msh',leaf),[.38,.38,0]),
-   sh($(f?'.mpg.mr .msh':'.mpg.ml .msh',pages),[.42,.1,0]),sh($(f?'.mpg.ml .msh':'.mpg.mr .msh',pages),[0,.05,.3])];
-  turning[0].onfinish=()=>{if(id!==turnId)return;turning=null;lay(to,n);};
+  [...view.children].slice(0,-1).forEach(e=>e.remove());
+  const el=document.createElement('div');el.className='gpair';
+  el.innerHTML=[0,1].map(j=>`<button type="button" data-view title="点图看完整提示词"><span class="mcap">${j?'风格转写':'原始照片'}</span>${pic(i,n,j)}</button>`).join('');
+  const prev=view.lastElementChild;view.appendChild(el);
+  if(!prev)return;
+  if(RM){prev.remove();return;}
+  el.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'}).onfinish=()=>{while(view.firstElementChild!==el&&el.isConnected)view.firstElementChild.remove();};
  }
+ const warm=()=>{[1,-1].forEach(d=>{const k=(current+d+total)%total;ready(k,svPair[k]||0);});stylePairs(STYLES[current]).forEach((_,k)=>ready(current,k));};
+ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();warm();}}).observe(stage);
  strip.innerHTML=STYLES.map((x,i)=>`<button type="button" data-index="${i}">${pic(i,0,1,true)}<b>${num(i)} ${esc(x.name)}</b></button>`).join('');
- function select(i,n=0,dir){
-  const from=current,fn=svPair[from]||0,first=!pages.children.length;
+ function select(i,n){
+  const first=!view.children.length;
   current=(i+total)%total;
+  n=n??(stylePairAt(STYLES[current],svPair[current]).empty?0:svPair[current]||0);
   svPair[current]=n;
   const x=STYLES[current];
-  if(first||RM||from===current){stopTurn();lay(current,n);}
-  else turn(from,fn,current,n,dir||(current>from?1:-1));
+  show(current,n);
   if(!first)warm();
-  mag.style.setProperty('--pl',(1+7*current/(total-1)).toFixed(1)+'px');
-  mag.style.setProperty('--pr',(8-7*current/(total-1)).toFixed(1)+'px');
   $('#gname').innerHTML=`<h3>${esc(x.name)}</h3><small>${esc(x.en)}</small>`;
+  $$('button',grp).forEach((b,k)=>{b.setAttribute('aria-pressed',String(k===n));b.toggleAttribute('data-empty',!!stylePairAt(x,k).empty);});
   $('#gcredit').innerHTML=svCredit(x,n);
   $('#gcount').textContent=num(current)+' / '+total;
   $('#gallery').style.setProperty('--glow',['#ffddc6','#d6eaff','#ffedc8','#ffe0e9'][current%4]);
@@ -1952,15 +1939,16 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   strip.scrollTo({left:tile.offsetLeft+(tile.offsetWidth-strip.clientWidth)/2,behavior:RM?'instant':'smooth'});
  }
  strip.onclick=e=>{const b=e.target.closest('[data-index]');if(b)select(+b.dataset.index)};
- $('#gprev').onclick=()=>select(current-1,0,-1);
- $('#gnext').onclick=()=>select(current+1,0,1);
+ $('#gprev').onclick=()=>select(current-1);
+ grp.onclick=e=>{const b=e.target.closest('[data-gp]');if(b)setStylePair(current,+b.dataset.gp);};
+ $('#gnext').onclick=()=>select(current+1);
  $('#gcopy').onclick=e=>copy(stylePrompt(current,svPair[current]||0),e.currentTarget);
- stage.onclick=e=>{if(dragged&&e.detail)return;const g=e.target.closest('.gnav');if(g){const d=g.classList.contains('gn')?1:-1;select(current+d,0,d);}else if(e.target.closest('[data-view]'))openStyle(current)};
+ stage.onclick=e=>{if(dragged&&e.detail)return;const g=e.target.closest('.gnav');if(g){const d=g.classList.contains('gn')?1:-1;select(current+d);}else if(e.target.closest('[data-view]'))openStyle(current)};
  stage.addEventListener('sync-poster',e=>{if(current===e.detail.i)select(current,e.detail.n)});
  stage.onpointerdown=e=>{start=e.clientX;dragged=false};
  stage.onpointercancel=()=>start=null;
- stage.onpointerup=e=>{if(start!==null&&Math.abs(e.clientX-start)>45){dragged=true;const d=e.clientX<start?1:-1;select(current+d,0,d)}start=null};
- $('#gallery').addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;select(current+d,0,d);strip.children[current].focus({preventScroll:true})}});
+ stage.onpointerup=e=>{if(start!==null&&Math.abs(e.clientX-start)>45){dragged=true;const d=e.clientX<start?1:-1;select(current+d)}start=null};
+ $('#gallery').addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;select(current+d);strip.children[current].focus({preventScroll:true})}});
  select(0);
 }
 document.addEventListener('click',e=>{const sw=e.target.closest('#reader [data-svpair]');if(sw){setStylePair(+sw.dataset.svstyle,+sw.dataset.svpair);return;}const b=e.target.closest('[data-scopy]');if(b)copy(stylePrompt(+b.dataset.scopy),b);});

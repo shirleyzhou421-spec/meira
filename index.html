@@ -343,7 +343,7 @@ html.rd-lock{overflow:hidden}
 /* mine */
 .about{--oy:max(0px,calc((100vh - 900 * var(--u)) / 2))}
 .card{left:calc(var(--ox) + 63 * var(--ux));top:calc(var(--oy) + 132 * var(--u));width:calc(440 * var(--ux));height:calc(620 * var(--u));background:#ffd3e2;overflow:hidden}
-.card svg{display:block;width:100%;height:100%}
+.card .meira-art{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 26%}
 .sig{position:absolute;right:calc(34 * var(--u));bottom:calc(14 * var(--u));font-family:"Ms Madi",cursive;font-size:calc(84 * var(--u));line-height:1;color:#ff8fb8;white-space:nowrap;pointer-events:none}
 /* 右侧文字共用一条左边线；标题顶端、最后一条线分别与画像上下对齐 */
 .who{left:calc(var(--ox) + 607 * var(--ux));top:calc(var(--oy) + 132 * var(--u));width:calc(770 * var(--ux));height:calc(620 * var(--u));display:flex;flex-direction:column}
@@ -410,7 +410,7 @@ html.rd-lock{overflow:hidden}
 .hl>span{padding-bottom:calc(3 * var(--n));margin-bottom:calc(-3 * var(--n))}
 .about .frame{padding:calc(60 * var(--n)) calc(18 * var(--n)) calc(30 * var(--n))}
 .card{width:auto;height:calc(500 * var(--n));margin:calc(30 * var(--n)) calc(-18 * var(--n)) 0}
-.card .meira-head{transform:translateY(26px)}
+
 .sig{right:calc(34 * var(--n));bottom:calc(24 * var(--n));font-size:calc(64 * var(--n))}
 .who{height:auto;display:block}
 .st{font-size:calc(46 * var(--n));line-height:1.05;margin:calc(36 * var(--n)) 0 0;white-space:normal}
@@ -986,57 +986,8 @@ html.rd-lock{overflow:hidden}
 <section id="mine" aria-label="Mine">
 <div class="screen about">
 <div class="frame">
-<div class="card"><div role="img" aria-label="Meira 的插画肖像，偏分黑色长发，微笑着看向前方" style="height:100%">
-<svg viewBox="0 0 440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
- <linearGradient id="m-paper" x2=".65" y2="1"><stop stop-color="#fff1ec"/><stop offset="1" stop-color="#ffbad0"/></linearGradient>
- <linearGradient id="m-hair" x2=".4" y2="1"><stop stop-color="#452b36"/><stop offset="1" stop-color="#211924"/></linearGradient>
- <radialGradient id="m-blush"><stop stop-color="#f57f75" stop-opacity=".4"/><stop offset="1" stop-color="#ff9383" stop-opacity="0"/></radialGradient>
- <g id="m-eye">
-  <path fill="#fffaf4" d="M-23 1Q-6-20 19-1Q3 14-23 1"/>
-  <ellipse cy="-1" rx="10" ry="10.6" fill="#47282b"/><circle cy="-2" r="7.2" fill="#241924"/>
-  <path d="M-6 5Q0 9 6 5" fill="none" stroke="#bc7252" stroke-width="1.7"/>
-  <circle cx="-3" cy="-5" r="3" fill="#fff"/><circle cx="4" cy="1" r="1.4" fill="white"/>
-  <path d="M-26-4Q-24-3-19-5Q2-21 20 0Q-1-14-20 3Q-26 1-26-4" fill="#311f28"/>
-  <path d="M-19 5Q-10 12 2 10M-21-10Q-5-21 11-12" fill="none" stroke="#cb7868" stroke-width="1.3" stroke-linecap="round"/>
- </g>
- <path id="m-star" d="M0-18Q1-1 13 0Q1 1 0 18Q-1 1-13 0Q-1-1 0-18" fill="#fffbee"/>
-</defs>
-<path fill="url(#m-paper)" d="M0 0H440V620H0Z"/>
-<g class="meira-head">
-<circle cx="245" cy="245" r="181" fill="#ff83a6"/>
-<use href="#m-star" x="59" y="140"/><use href="#m-star" transform="translate(385 307) scale(.72)"/>
-<path fill="#2c1e29" d="M74 416C105 333 65 192 125 118C166 67 245 65 272 86C355 78 364 204 353 285Q349 363 389 423L343 484L99 497Z"/>
-<path fill="#ffbf9e" d="M182 277L276 284L280 378L174 390Z"/>
-<path fill="#ed907d" d="M181 313Q208 355 278 328L276 302Z"/>
-<path fill="#27202f" d="M-20 640Q-2 476 58 438C94 415 149 412 165 380L173 340Q223 363 285 336L296 385C340 405 414 385 442 473Q460 543 472 640Z"/>
-<path fill="#403044" d="M285 337L296 385Q321 401 363 405C320 401 312 431 231 420Q277 407 281 391Q252 404 203 392Q257 395 282 374Z"/>
-<path d="M176 362Q216 383 278 361M169 381Q208 410 271 390M374 614Q370 479 409 443" fill="none" stroke="#64465e" stroke-width="2"/>
-<g transform="rotate(-6 226 222)">
-<path fill="url(#m-hair)" d="M86 340C81 180 92 66 233 68C343 59 369 160 353 271L330 343L279 313L142 332Z"/>
-<path fill="#ffb291" d="M306 226C334 193 347 228 325 253Q313 266 301 255Z"/>
-<path d="M315 235Q330 214 327 235L318 247" fill="none" stroke="#cc7163" stroke-width="2.3" stroke-linecap="round"/>
-<path fill="#ffd0ae" d="M129 211C126 141 179 108 247 111C292 113 317 163 313 221C308 282 265 329 229 331C200 332 154 299 142 263Z"/>
-<path fill="#faad91" d="M137 239Q134 148 250 123Q285 133 311 196Q298 105 229 104C151 105 117 165 137 239"/>
-<ellipse fill="url(#m-blush)" cx="172" cy="250" rx="34" ry="21"/><ellipse fill="url(#m-blush)" cx="282" cy="249" rx="31" ry="21"/>
-<path fill="#58332e" d="M154 199Q173 181 204 195Q207 201 200 200Q173 192 154 199M247 195Q275 180 297 199Q278 192 251 200Q245 201 247 195"/>
-<use href="#m-eye" transform="translate(183 221)"/><use href="#m-eye" transform="translate(269 221) scale(-1 1)"/>
-<path d="M225 230L220 251Q219 254 226 255" stroke="#de8a73" fill="none" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M222 258Q229 260 234 256" stroke="#bf6154" stroke-width="1.7" fill="none" stroke-linecap="round"/>
-<path fill="#d94a51" d="M200 276Q206 280 220 278L227 280L234 278Q248 279 254 275Q246 294 226 294Q207 294 200 276"/>
-<path fill="#fffaf4" d="M201 277Q225 284 253 276Q228 292 201 277"/>
-<path d="M218 291Q225 293 233 291" fill="none" stroke="#ff9991" stroke-width="2" stroke-linecap="round"/>
-<path fill="url(#m-hair)" d="M257 111C213 157 142 137 145 247C145 325 183 373 172 470Q168 516 129 552Q141 527 136 492Q125 528 89 540C115 490 59 431 78 311C90 231 106 66 232 81Z"/>
-<path fill="#392432" d="M250 110Q277 131 314 212Q347 152 291 106Z"/>
-<path d="M253 114Q208 143 178 150C127 165 117 223 131 301M249 108Q275 103 292 134M111 277C100 155 142 119 207 98M279 94Q337 120 328 194" fill="none" stroke="#744553" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M244 93C192 117 147 112 129 181C163 126 210 147 244 93M112 250C92 341 151 423 121 495C166 436 114 349 112 250M275 103Q314 130 317 182Q328 124 275 103" fill="#543442"/>
-<path d="M201 144C136 162 162 229 137 244M129 139C57 228 119 349 53 396M147 297C154 366 205 446 152 519M337 155Q369 274 344 317" stroke="#3a2432" fill="none" stroke-linecap="round" stroke-width="2"/>
-<circle cx="318" cy="257" r="8" fill="#ffca64"/><circle cx="316" cy="255" r="5" fill="#fff9de"/>
-</g>
-<use href="#m-star" transform="translate(350 170) scale(.7)"/>
-</g>
-</svg>
-</div><div class="sig" aria-hidden="true">Meira</div></div>
+<div class="card"><img class="meira-art" src="media/meira-smile.webp" width="1060" height="1484" alt="Meira 的抽象插画，偏分长发，戴着金色耳环微笑">
+<div class="sig" aria-hidden="true">Meira</div></div>
 <div class="who">
 <h2 class="st" lang="en">Hi, I’m Meira.</h2>
 <p class="role">史丽梅，AI 产品经理</p>

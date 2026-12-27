@@ -862,7 +862,7 @@ html.rd-lock{overflow:hidden}
 .sk-case p{font-size:16px;line-height:1.75;margin:0 0 18px;color:var(--quiet)}
 .sk-case .sk-example{margin:0}
 .sk-window{overflow:auto;overscroll-behavior:contain;border-radius:12px;background:var(--blush)}
-.sk-window img{display:block;width:100%;height:auto;cursor:zoom-in}
+.sk-window img{display:block;width:100%;height:auto}
 .sk-large .sk-window{max-height:62vh;max-height:62dvh}
 .sk-large img{width:max(720px,150%);max-width:none;cursor:zoom-out}
 .sk-case figcaption,.sk-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--quiet);font-size:13px}
@@ -932,7 +932,7 @@ html.rd-lock{overflow:hidden}
 .clip-note{font-size:13px;color:#756370;padding:11px 12px}
 .clip-actions{justify-content:flex-end;gap:18px;min-height:44px;margin:0}
 .clip-actions a:first-child{margin-right:auto}
-.clip-hint{text-align:center;font-size:13px;color:var(--quiet);margin:4px 0 20px}
+.clip-hint{text-align:center;font-size:13px;color:var(--quiet);margin:16px 0 20px}
 .clip-ask{display:flex;align-items:center;gap:20px;background:#ffe6f0;border-radius:15px;padding:20px}
 .clip-ask strong{background:#cc195b;border-radius:30px;color:white;font-size:15px;white-space:nowrap;padding:7px 14px}
 .clip-ask blockquote{font-size:19px;line-height:1.5;font-weight:600;margin:0}
@@ -2439,28 +2439,14 @@ function showWebClipper(s){
     "csv": "﻿版本,报价,用户规模,付费说明,来源,采集日期\r\n免费版,¥0 人/月,支持 100 用户,*所有版本需按年付费,https://www.feishu.cn/service?tab=enterprise,2026-12-27\r\n商业标准版,¥50 人/月,支持 500 用户,*所有版本需按年付费,https://www.feishu.cn/service?tab=enterprise,2026-12-27\r\n商业专业版,¥80 人/月,支持 500 用户,*所有版本需按年付费,https://www.feishu.cn/service?tab=enterprise,2026-12-27\r\n商业旗舰版,¥120 人/月,支持 500 用户,*所有版本需按年付费,https://www.feishu.cn/service?tab=enterprise,2026-12-27\r\n企业旗舰版,为您定制最佳方案,无规模上限,*所有版本需按年付费,https://www.feishu.cn/service?tab=enterprise,2026-12-27\r\n"
   }
 }
- const shot=`<figure class="sk-example"><div class="sk-window"><div class="clip-shot"><img src="media/feishu-pricing.png" width="1440" height="900" alt="${esc(c.alt1)}">${clipMarks(c.clip)}</div></div>
- <figcaption><a href="${c.clip.source}" target="_blank" rel="noopener">查看飞书官网 ↗</a><button type="button" class="sk-zoom" aria-expanded="false">放大查看</button></figcaption></figure>`
+ const shot=`<figure class="sk-example"><div class="sk-window"><div class="clip-shot"><img src="media/feishu-pricing.png" width="1440" height="900" alt="${esc(c.alt1)}">${clipMarks(c.clip)}</div></div></figure>`
  return clipPanel(s,c,shot)
 }
-rd.addEventListener('click',e=>{
- const fig=e.target.closest('.sk-example');
- if(!fig||!e.target.closest('.sk-zoom,img'))return;
- const win=fig.querySelector('.sk-window'),btn=fig.querySelector('.sk-zoom');
- const big=fig.classList.toggle('sk-large');
- btn.setAttribute('aria-expanded',String(big));
- btn.textContent=big?'还原大小':'放大查看';
- win.tabIndex=big?0:-1;
- win.scrollTop=win.scrollLeft=0;
- if(big){win.focus({preventScroll:true});win.scrollIntoView({block:'center',behavior:'instant'})}
- else if(btn.getBoundingClientRect().bottom<60)fig.scrollIntoView({block:'center',behavior:'instant'});
-});
 function clipMarks({rows}){
  return rows.map(([label],i)=>`<button class="clip-zone" aria-label="对照${esc(label)}" type="button" data-plan="${i}" aria-pressed="${i===1}" style="left:${[10.55,27.3,42.3,57.9,74][i]}%;width:${[15.55,15,15.6,15,15.5][i]}%"></button>`).join('')
 }
 function clipPanel(s,c,screen){
- const {name,source,md,csv,head,rows,note,date}=c.clip
- const dl=(ext,type,txt,label)=>`<a download="${esc(name)}.${ext}" href="data:text/${type};charset=utf-8,${encodeURIComponent(txt)}">${label}</a>`
+ const {source,head,rows,note,date}=c.clip
  return `<div class="sk-case clip-case">
  <h3>竞品定价，<span>不用逐项抄进 Excel</span></h3>
  <p>把定价页链接发给 AI，五张卡片里的报价、人数和付费条件就能整理成一张表。</p>
@@ -2472,7 +2458,6 @@ function clipPanel(s,c,screen){
  <table aria-label="从飞书定价页提取的数据"><thead><tr>${head.map(t=>'<th>'+t+'</th>').join('')}</tr></thead>
  <tbody>${rows.map((row,i)=>`<tr data-plan="${i}"><td><button type="button" aria-pressed="${i===1}" data-plan="${i}">${esc(row[0])}</button></td><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('')}</tbody></table>
  <div class="clip-note">${esc(note)}　·　采集于 ${date}</div></div>
- <div class="clip-actions">${dl('csv','csv',csv,'下载 CSV ↓')}${dl('md','markdown',md,'下载笔记 ↓')}<button class="copy-md" data-copy="${esc(md)}">复制 Markdown</button></div>
  </div></div>
  <div class="clip-hint">点击截图或表格中的版本名，查看对应数据。</div>
  <div class="clip-ask"><strong>对 AI 说</strong><div><div class="clip-ready">装好「网页剪藏」Skill 后，发个链接，再说一句</div><blockquote>${esc(c.say)}</blockquote><a href="${source}" target="_blank" rel="noopener" class="clip-source">${source}</a></div><div class="sk-tools"><button data-copy="${esc(c.say+' '+source)}">复制指令</button></div></div>

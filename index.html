@@ -342,17 +342,21 @@ html.rd-lock{overflow:hidden}
 
 /* mine */
 .about{--oy:max(0px,calc((100vh - 900 * var(--u)) / 2))}
-.about .vl,.about .hz{background:rgba(31,14,23,.075)}
-.about .x{opacity:.35}
-.card{left:calc(var(--ox) + 52 * var(--ux));top:calc(var(--oy) + 132 * var(--u));width:calc(447 * var(--ux));height:calc(620 * var(--u));background:#f7c6d8;overflow:hidden}
+.card{left:calc(var(--ox) + 63 * var(--ux));top:calc(var(--oy) + 132 * var(--u));width:calc(440 * var(--ux));height:calc(620 * var(--u));background:#ffd3e2;overflow:hidden}
 .card svg{display:block;width:100%;height:100%}
-.sig{left:calc(var(--ox) + 40 * var(--ux));top:calc(var(--oy) + 196 * var(--u));font-family:"Ms Madi",cursive;font-size:calc(150 * var(--u));line-height:1;color:#ff3d8b;padding:0 calc(10 * var(--u));white-space:nowrap;transform:rotate(-17deg);transform-origin:0 50%;text-shadow:0 0 calc(1.5 * var(--u)) #ff8fbd,0 0 calc(7 * var(--u)) #ff4f94,0 0 calc(18 * var(--u)) rgba(255,61,139,.5);pointer-events:none}
-.st{left:calc(var(--ox) + 536 * var(--ux));top:calc(var(--oy) + 196 * var(--u));font-family:var(--wide);font-weight:800;font-stretch:112%;font-size:min(calc(104 * var(--u)),calc(104 * var(--ux)));line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.bio{left:calc(var(--ox) + 536 * var(--ux));top:calc(var(--oy) + 348 * var(--u));width:calc(800 * var(--ux));font-size:max(16px,calc(28 * var(--u)));line-height:1.7;text-wrap:balance}
-.facts{left:calc(var(--ox) + 536 * var(--ux));top:calc(var(--oy) + 498 * var(--u));width:calc(840 * var(--ux));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(24 * var(--ux))}
-.facts dt{font-family:var(--sans);font-size:max(11.5px,calc(13 * var(--u)));color:var(--grey);margin-bottom:6px}
-.facts dd{font-size:max(14.5px,calc(18 * var(--u)));line-height:1.5}
-.ct{left:calc(var(--ox) + 536 * var(--ux));top:calc(var(--oy) + 640 * var(--u))}
+.sig{position:absolute;right:calc(34 * var(--u));bottom:calc(14 * var(--u));font-family:"Ms Madi",cursive;font-size:calc(84 * var(--u));line-height:1;color:#ff8fb8;white-space:nowrap;pointer-events:none}
+/* 右侧文字共用一条左边线；标题顶端、最后一条线分别与画像上下对齐 */
+.who{left:calc(var(--ox) + 607 * var(--ux));top:calc(var(--oy) + 132 * var(--u));width:calc(770 * var(--ux));height:calc(620 * var(--u));display:flex;flex-direction:column}
+.st{font-family:var(--wide);font-weight:800;font-stretch:112%;font-size:min(calc(104 * var(--u)),calc(104 * var(--ux)));line-height:1;letter-spacing:-.03em;white-space:nowrap;margin:-.12em 0 0 -.04em}
+.role{margin-top:calc(44 * var(--u));font-size:max(19px,calc(28 * var(--u)));font-weight:600;line-height:1.4}
+.bio{margin-top:calc(14 * var(--u));font-size:max(16px,calc(20 * var(--u)));line-height:1.85;color:#4a3540}
+.bio span{display:block}
+.facts{margin-top:auto;border-bottom:1px solid var(--line)}
+.facts>div{display:grid;grid-template-columns:calc(120 * var(--ux)) minmax(0,1fr);align-items:center;min-height:calc(72 * var(--u));border-top:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--grey)}
+.facts dd{font-size:max(15px,calc(18 * var(--u)));line-height:1.5}
+.facts .ctr{justify-content:space-between}
+.facts .mail{font-size:inherit;letter-spacing:0}
 .ctr{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .mail{font-size:max(18px,calc(26 * var(--u)));letter-spacing:-.01em;background:linear-gradient(var(--ink),var(--ink)) no-repeat left bottom/100% 1px;transition:color .3s,background-size .45s cubic-bezier(.2,.7,.2,1)}
 .mail:hover{color:var(--pink);background-size:0 1px}
@@ -405,12 +409,15 @@ html.rd-lock{overflow:hidden}
 .hl{font-size:calc(35 * var(--n));line-height:1.02;padding-bottom:calc(40 * var(--n))}
 .hl>span{padding-bottom:calc(3 * var(--n));margin-bottom:calc(-3 * var(--n))}
 .about .frame{padding:calc(60 * var(--n)) calc(18 * var(--n)) calc(30 * var(--n))}
-.card{width:auto;height:calc(330 * var(--n));margin:calc(30 * var(--n)) calc(-18 * var(--n)) 0}
-.about .sig{position:absolute;left:calc(8 * var(--n));top:calc(132 * var(--n));font-size:calc(104 * var(--n))}
-.st{font-size:calc(46 * var(--n));line-height:1.05;margin-top:calc(34 * var(--n));white-space:normal}
-.bio{font-size:calc(15.5 * var(--n));line-height:1.75;margin-top:calc(14 * var(--n))}
-.facts{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:calc(24 * var(--n))}
-.ct{margin-top:calc(36 * var(--n))}
+.card{width:auto;height:calc(500 * var(--n));margin:calc(30 * var(--n)) calc(-18 * var(--n)) 0}
+.sig{right:calc(34 * var(--n));bottom:calc(8 * var(--n));font-size:calc(64 * var(--n))}
+.who{height:auto;display:block}
+.st{font-size:calc(46 * var(--n));line-height:1.05;margin:calc(36 * var(--n)) 0 0;white-space:normal}
+.role{font-size:calc(20 * var(--n));margin-top:calc(20 * var(--n))}
+.bio{font-size:calc(15.5 * var(--n));line-height:1.75;margin-top:calc(10 * var(--n))}
+.bio span{display:inline}
+.facts{margin-top:calc(28 * var(--n))}
+.facts>div{grid-template-columns:calc(64 * var(--n)) minmax(0,1fr);min-height:58px}
 .sec{padding:calc(96 * var(--n)) calc(18 * var(--n)) calc(72 * var(--n))}
 .sh,.sub,.pstr,.pr,.job{grid-template-columns:minmax(0,1fr);gap:10px}
 .sh{gap:18px;margin-bottom:36px}
@@ -978,47 +985,49 @@ html.rd-lock{overflow:hidden}
 <section id="mine" aria-label="Mine">
 <div class="screen about">
 <div class="frame">
-<div class="gridl agrid" aria-hidden="true">
-<i class="vl" style="left:calc(var(--ox) + 52 * var(--ux))"></i><i class="vl" style="left:calc(var(--ox) + 499 * var(--ux))"></i><i class="vl" style="left:calc(var(--ox) + 942 * var(--ux))"></i><i class="vl" style="left:calc(var(--ox) + 1387 * var(--ux))"></i>
-<i class="hz" style="top:calc(var(--oy) + 132 * var(--u))"></i><i class="hz" style="top:calc(var(--oy) + 752 * var(--u))"></i>
-<i class="x" style="left:calc(var(--ox) + 942 * var(--ux));top:calc(var(--oy) + 132 * var(--u))"></i><i class="x" style="left:calc(var(--ox) + 1387 * var(--ux));top:calc(var(--oy) + 132 * var(--u))"></i><i class="x" style="left:calc(var(--ox) + 942 * var(--ux));top:calc(var(--oy) + 752 * var(--u))"></i><i class="x" style="left:calc(var(--ox) + 1387 * var(--ux));top:calc(var(--oy) + 752 * var(--u))"></i>
-</div>
-<div class="card" role="img" aria-label="Meira 的插画肖像，粉色光线下的短卷发女孩">
-<svg viewBox="0 0 320 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<div class="card"><div role="img" aria-label="Meira 的插画肖像：中分黑色长直发，黑色高领毛衣" style="height:100%">
+<svg viewBox="0 0 440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
-<linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeaf2"/><stop offset=".55" stop-color="#ffaacb"/><stop offset="1" stop-color="#e0487c"/></linearGradient>
-<radialGradient id="pkey" cx=".16" cy=".38" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="pskin" x1="0" y1="0" x2="1" y2=".15"><stop offset="0" stop-color="#ffdce8"/><stop offset=".5" stop-color="#ec97b6"/><stop offset="1" stop-color="#8a3358"/></linearGradient>
-<linearGradient id="phair" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#8a3560"/><stop offset=".42" stop-color="#3b1229"/><stop offset="1" stop-color="#1a0610"/></linearGradient>
-<linearGradient id="pbody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e2a4d"/><stop offset=".34" stop-color="#2b0b1d"/><stop offset="1" stop-color="#13030b"/></linearGradient>
-<filter id="pblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
-<filter id="pgrain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter>
+<linearGradient id="pbg" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#ffe6ef"/><stop offset="1" stop-color="#ffb3cf"/></linearGradient>
+<linearGradient id="pdisc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d8b"/><stop offset="1" stop-color="#ff8fb8"/></linearGradient>
+<linearGradient id="phair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d1730"/><stop offset=".55" stop-color="#1f0e17"/></linearGradient>
+<linearGradient id="pstr" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="540"><stop offset="0" stop-color="#ff8fb8" stop-opacity="0"/><stop offset=".3" stop-color="#ff8fb8" stop-opacity=".85"/><stop offset=".62" stop-color="#ff8fb8" stop-opacity=".25"/><stop offset="1" stop-color="#ff8fb8" stop-opacity=".7"/></linearGradient>
+<clipPath id="pface"><path d="M166 214C164 162 192 134 226 134C262 134 288 164 287 218C287 266 276 304 252 326C239 336 219 336 206 326C180 304 167 264 166 214Z"/></clipPath>
 </defs>
-<rect width="320" height="320" fill="url(#pbg)"/>
-<rect width="320" height="320" fill="url(#pkey)"/>
-<circle cx="250" cy="78" r="54" fill="#fff" opacity=".18"/>
-<path d="M144 172h34l3 34h-40z" fill="#b25079"/>
-<path d="M144 186c10 8 24 8 34 0v14h-34z" fill="#7d2b52" opacity=".7"/>
-<path d="M28 320c10-52 54-78 96-86h72c42 8 86 34 96 86z" fill="url(#pbody)"/>
-<path d="M128 246c-3-22 3-38 9-48h46c6 10 12 26 9 48-20 10-44 10-64 0z" fill="url(#pbody)"/>
-<path d="M134 214c16 6 36 6 52 0M132 229c17 7 39 7 56 0" stroke="#ff9cc2" stroke-opacity=".35" stroke-width="1.5" fill="none"/>
-<ellipse cx="160" cy="134" rx="42" ry="54" fill="url(#pskin)" transform="rotate(-6 160 134)"/>
-<ellipse cx="139" cy="150" rx="13" ry="22" fill="#fff" opacity=".3" filter="url(#pblur)"/>
-<g transform="rotate(-6 160 134)" fill="none" stroke="#6a1f43" stroke-width="2.2" stroke-linecap="round" opacity=".75"><path d="M136 137q7 5 14 0"/><path d="M170 137q7 5 14 0"/><path d="M161 142q-3 12 1 16" stroke-width="1.6" opacity=".55"/></g>
-<path d="M152 168q8 4 16 0q-8 7-16 0z" fill="#c23c6e" transform="rotate(-6 160 134)" opacity=".85"/>
-<ellipse cx="139" cy="156" rx="8" ry="5" fill="#ff7fae" opacity=".28" filter="url(#pblur)"/><ellipse cx="182" cy="154" rx="7" ry="4.5" fill="#ff7fae" opacity=".22" filter="url(#pblur)"/>
-<path d="M112 184c-12-12-12-30-6-42-12-14-8-38 6-48 2-20 24-32 44-30 18-10 44-2 52 16 18 8 24 30 14 46 10 16 2 36-10 44 4 12-4 20-14 16 4-18 2-38-2-54-6-18-20-30-38-32-8 12-26 18-36 30-4 18-2 36 2 54-4 6-10 6-12 0z" fill="url(#phair)"/>
-<path d="M116 112c4-14 18-26 34-30" stroke="#ffb0cd" stroke-width="2.6" fill="none" opacity=".6" filter="url(#pblur)" stroke-linecap="round"/>
-<path d="M214 96c14 18 16 48 2 70" stroke="#ffe3ee" stroke-width="2.6" fill="none" opacity=".85" filter="url(#pblur)"/>
-<path d="M262 264c16 16 26 34 30 56" stroke="#ffd2e3" stroke-width="3" fill="none" opacity=".8" filter="url(#pblur)"/>
-<rect width="320" height="320" filter="url(#pgrain)" opacity=".16" style="mix-blend-mode:overlay"/>
+<rect width="440" height="620" fill="url(#pbg)"/>
+<circle cx="272" cy="206" r="150" fill="url(#pdisc)"/>
+<path d="M238 82C180 80 138 120 131 190C125 260 130 340 122 420H336C322 350 330 270 321 194C314 124 286 84 238 82Z" fill="#1f0e17"/>
+<path d="M198 296H256V372H198Z" fill="#f59bbb"/>
+<path d="M-10 620C-4 506 34 446 108 422C150 408 178 402 188 384H268C280 402 322 408 354 420C414 442 444 506 450 620Z" fill="#2c1021"/>
+<path d="M354 420C414 442 444 506 450 620H372C374 540 372 470 354 420Z" fill="#451a34"/>
+<path d="M186 346C208 362 250 362 270 344C271 368 276 392 288 410C258 434 200 434 170 410C181 392 186 370 186 346Z" fill="#451a34"/>
+<path d="M184 372C210 388 250 388 273 370M178 392C208 410 252 410 280 390" fill="none" stroke="#ff8fb8" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="289" cy="232" rx="9" ry="17" fill="#f59bbb"/>
+<g clip-path="url(#pface)">
+<rect x="150" y="120" width="150" height="230" fill="#ffeaf1"/>
+<path d="M236 120C240 170 236 196 240 226C244 244 250 250 240 258C234 264 240 284 236 296C234 310 230 330 226 350H310V120Z" fill="#ffc3d7"/>
+<circle cx="186" cy="262" r="17" fill="#ff8fb8" opacity=".35"/>
+</g>
+<g fill="none" stroke="#1f0e17" stroke-linecap="round" stroke-linejoin="round">
+<path d="M181 203C190 196 202 196 212 201M242 200C252 194 265 195 273 203" stroke-width="3.4"/>
+<path d="M184 224C192 233 206 233 213 224M243 223C250 232 264 232 271 223" stroke-width="2.6"/>
+<path d="M227 228C223 244 220 254 224 258C228 262 234 262 238 259" stroke-width="1.8" stroke="#c4487a"/>
+</g>
+<path d="M205 282C214 280 221 280 227 283C233 280 241 280 250 282C240 288 215 288 205 282Z" fill="#e0306f"/>
+<path d="M205 282C215 288 240 288 250 282C243 298 213 298 205 282Z" fill="#ff5f9d"/>
+<path d="M240 82C262 102 284 146 288 212C278 176 262 142 236 112Z" fill="#1f0e17"/>
+<path d="M240 82C218 116 186 148 178 206C172 250 184 292 196 340C210 396 212 452 198 502C192 526 182 540 172 548C174 538 175 530 174 522C168 540 158 554 144 564C147 552 148 542 146 532C138 536 124 526 114 508C100 440 124 340 125 256C126 170 156 84 240 82Z" fill="url(#phair)"/>
+<path d="M226 96C186 122 158 164 156 238C154 320 172 420 160 530M206 106C166 134 144 180 142 252C140 340 146 430 136 512M230 104C198 136 172 172 168 232C166 300 194 380 188 470" fill="none" stroke="url(#pstr)" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M252 94C286 118 306 160 308 220C310 290 306 340 316 400" fill="none" stroke="url(#pstr)" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M240 83C238 94 236 104 236 113" fill="none" stroke="#ff8fb8" stroke-width="2" stroke-linecap="round"/>
 </svg>
-</div>
-<div class="sig" aria-hidden="true">Meira</div>
+</div><div class="sig" aria-hidden="true">Meira</div></div>
+<div class="who">
 <h2 class="st" lang="en">Hi, I’m Meira.</h2>
-<p class="bio">史丽梅，AI 产品经理。新闻学出身，后来走进 <span style="white-space:nowrap">AI 产品——</span>这条路让我既会讲故事，也懂人、懂模型。</p>
-<dl class="facts"><div><dt>角色</dt><dd>AI 产品经理</dd></div><div><dt>领域</dt><dd>商用密码安全 · 政企产品</dd></div><div><dt>背景</dt><dd>新闻学本科</dd></div></dl>
-<div class="ct"><div class="ctr"><a class="mail" href="mailto:hi@shilimeiai.com">hi@shilimeiai.com</a><button class="cbtn" type="button" data-copy="hi@shilimeiai.com">复制邮箱</button></div></div>
+<p class="role">史丽梅，AI 产品经理</p>
+<p class="bio"><span>新闻学出身，后来走进 AI 产品。</span><span>这条路让我既会讲故事，也懂人、懂模型。</span></p>
+<dl class="facts"><div><dt>领域</dt><dd>商用密码安全 · 政企产品</dd></div><div><dt>背景</dt><dd>新闻学本科</dd></div><div><dt>邮箱</dt><dd class="ctr"><a class="mail" href="mailto:hi@shilimeiai.com">hi@shilimeiai.com</a><button class="cbtn" type="button" data-copy="hi@shilimeiai.com">复制邮箱</button></dd></div></dl>
+</div>
 </div>
 </div>
 <div class="mfin">
@@ -2317,13 +2326,13 @@ if(!RM){
  const groups=$$('[data-rv]');groups.forEach(g=>[...g.children].forEach(el=>el.style.opacity=0));
  const rIO=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;rIO.unobserve(en.target);[...en.target.children].forEach((el,i)=>rv(el,90*i));}),{threshold:.08});
  groups.forEach(g=>rIO.observe(g));
- const card=$('.card'),sig=$('.sig'),rows=[$('.st'),$('.bio'),$('.facts'),$('.ct')];
+ const card=$('.card'),sig=$('.sig'),rows=$$('.who>*');
  [card,sig,...rows].forEach(el=>el.style.opacity=0);
  const aIO=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;aIO.disconnect();
   const a1=card.animate([{opacity:0,clipPath:'inset(100% 0 0 0)',transform:'translateY(20px)'},{opacity:1,clipPath:'inset(0 0 0 0)',transform:'none'}],{duration:1100,easing:E,fill:'both'});
   a1.onfinish=()=>{card.style.opacity='1';card.style.clipPath='none';card.style.transform='none';a1.cancel();};
   const a2=sig.animate([{opacity:0,clipPath:'inset(-60% 100% -60% -20%)'},{opacity:.4,offset:.6},{opacity:1,clipPath:'inset(-60% -20% -60% -20%)'}],{duration:1300,delay:450,easing:'cubic-bezier(.55,.1,.3,1)',fill:'both'});
-  a2.onfinish=()=>{sig.style.opacity='1';sig.style.clipPath='none';a2.cancel();sig.animate([{opacity:1},{opacity:.82},{opacity:1},{opacity:.9},{opacity:1}],{duration:4200,iterations:Infinity});};
+  a2.onfinish=()=>{sig.style.opacity='1';sig.style.clipPath='none';a2.cancel();};
   rows.forEach((el,i)=>{const a=el.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:1000,delay:150+80*i,easing:E,fill:'both'});a.onfinish=()=>{el.style.opacity='';a.cancel();};});
  },{threshold:.4});
  aIO.observe($('.about'));

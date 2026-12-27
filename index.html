@@ -850,6 +850,118 @@ html.rd-lock{overflow:hidden}
 @media(max-width:820px){.kb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kb-q{flex:1 1 100%}.kb-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}.kb-tabs button{flex:none}}
 @media(max-width:520px){.kb-grid{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
 @media (prefers-reduced-motion:reduce){.tile{animation:none}}
+/* Skills reader only */
+.rd-in:has(.sk-case){--sk-pad:clamp(20px,6vw,64px)}
+.rd-in:has(.sk-case) .rd-h{padding:26px 0 18px;border:0;margin:0}
+.rd-in:has(.sk-case) .rd-m{margin-bottom:6px}
+.rd-in:has(.sk-case) .rd-s{margin-top:6px;color:#705c67}
+.rd-in:has(.sk-case) .rd-l{margin:0 0 28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.sk-case{--accent:#b50d51;--quiet:#705c67;overflow-wrap:anywhere}
+.sk-case .sk-label{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:16px;font-weight:650;line-height:1.4}
+.sk-case h3{font-size:clamp(23px,3.6vw,31px);line-height:1.38;letter-spacing:-.025em;margin:10px 0;border:none;padding:0;text-wrap:pretty}
+.sk-case p{font-size:16px;line-height:1.75;margin:0 0 18px;color:var(--quiet)}
+.sk-case .sk-example{margin:0}
+.sk-window{overflow:auto;overscroll-behavior:contain;border-radius:12px;background:var(--blush)}
+.sk-window img{display:block;width:100%;height:auto;cursor:zoom-in}
+.sk-large .sk-window{max-height:62vh;max-height:62dvh}
+.sk-large img{width:max(720px,150%);max-width:none;cursor:zoom-out}
+.sk-case figcaption,.sk-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--quiet);font-size:13px}
+.sk-zoom{min-height:44px;color:var(--accent);font-weight:550}
+.sk-zoom:before{content:'＋';margin-right:4px}
+.sk-large .sk-zoom:before{content:'−'}
+.sk-tools span{background:var(--blush);border-radius:16px;padding:6px 12px;color:#66334b;line-height:1.5}
+.sk-tools button{flex:none;min-height:44px;border-radius:24px;color:white;background:var(--ink);padding:0 17px;font-size:14px}
+.sk-tools button:hover{background:#742244}
+.sk-case .sk-benefit{background:var(--blush);padding:14px 18px;border-radius:10px;color:var(--ink)}
+.sk-benefit strong{display:block;font-size:14px;color:var(--accent);margin-bottom:2px}
+.sk-case ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:16px 0 24px}
+.sk-case li{border-top:2px solid var(--pink);padding:12px 0 0;font-size:15px;line-height:1.6}
+.sk-case .sk-note{font-size:13px;line-height:1.6}
+.sk-case details{border-block:1px solid var(--line)}
+.sk-case summary{display:flex;align-items:center;justify-content:space-between;min-height:58px;cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+.sk-case summary::-webkit-details-marker{display:none}
+.sk-case summary:after{content:'展开 ＋';font-size:14px;color:var(--accent)}
+.sk-case details[open] summary:after{content:'收起 −'}
+.sk-case .rd-pre{margin-bottom:18px}
+.rd-in:has(.sk-case) .rd-n{margin-top:24px;border:0;padding-top:0}
+@media(max-width:560px){
+ .sk-case ul{grid-template-columns:1fr;gap:10px}
+ .sk-case li{border:none;padding:0 0 0 16px;position:relative}
+ .sk-case li:before{content:'';position:absolute;width:6px;height:6px;border-radius:50%;background:var(--pink);left:0;top:.6em}
+ .sk-tools{gap:6px}
+ .sk-tools button{padding:0 12px}
+ .sk-case .sk-example{margin-inline:-10px}
+ .sk-case figcaption{padding-inline:10px}
+ .rd-in:has(.sk-case) .rl{padding:0 13px}
+ .sk-case p{font-size:15px}
+}
+.sk-case h3{text-wrap:balance}
+.sk-case .sk-large .sk-window{overscroll-behavior:auto}
+.sk-case .sk-example a,.clip-file a,.clip-file button{color:var(--accent);font-weight:600}
+.rd-in:has(.clip-case){width:min(1200px,100%);--sk-pad:clamp(16px,3.5vw,44px);padding-inline:var(--sk-pad)}
+.rd-in:has(.clip-case) .rd-bar{margin-inline:calc(-1 * var(--sk-pad));padding-inline:var(--sk-pad)}
+.rd-in:has(.clip-case) .rd-h{padding:18px 0 0}
+.rd-in:has(.clip-case) .rd-h h2{font-size:23px}
+.rd-in:has(.clip-case) :is(.rd-m,.rd-s){display:none}
+.rd-in:has(.clip-case) .rd-l{margin:-37px 0 24px;justify-content:flex-end;padding-bottom:16px}
+.clip-case h3{font-size:clamp(23px,3.2vw,39px);margin:0 0 6px}
+.clip-case h3 span{color:#e51b69;display:inline-block}
+.clip-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;position:relative;margin-top:24px}
+.clip-title,.clip-name,.clip-actions{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:650;margin-bottom:12px}
+.clip-title b{font:600 15px var(--mono);color:#ec246e}
+.clip-title small,.clip-name small{margin-left:auto;font-size:13px;color:var(--quiet);font-weight:400}
+.clip-arrow{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:var(--pink);border-radius:50%;width:34px;text-align:center;color:white;font:24px/34px Arial}
+.clip-sheet,.clip-case .sk-window{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px #7b123509}
+.clip-case .sk-large .sk-window{overflow:auto}
+.clip-shot{position:relative}
+.sk-large .clip-shot:has(.clip-zone){width:max(900px,170%)}
+.sk-large .clip-shot:has(.clip-zone) img{width:100%}
+.clip-zone{position:absolute;top:13.3%;height:62.3%;border-radius:5px}
+.clip-zone[aria-pressed=true],.clip-zone:hover{box-shadow:inset 0 0 0 2px var(--pink);background:#ff39870a}
+.clip-case .sk-example a,.clip-actions :is(a,button){color:var(--accent);font-size:13px;font-weight:550}
+.clip-file{display:flex;flex-direction:column}
+.clip-sheet{flex:auto;display:flex;flex-direction:column}
+.clip-name{margin:0;padding:11px 16px;color:#175441;background:#edf8f2;font-size:15px}
+.clip-file table{border-collapse:collapse;width:100%;flex:auto;font-size:15px;line-height:1.4;text-align:left}
+.clip-file td,.clip-file th{padding:8px 12px;border:1px solid #ece6e9;border-left:none}
+.clip-file :is(td,th):last-child{border-right:0}
+.clip-file th{background:#faf9fa;color:#65515c;font-size:14px}
+.clip-file tr[data-plan]{cursor:pointer}
+.clip-file tr:has([aria-pressed=true]){background:#ffe6ef;color:#ad114e;font-weight:bold}
+.clip-file button{font:inherit;color:inherit;text-align:left}
+.clip-note{font-size:13px;color:#756370;padding:11px 12px}
+.clip-actions{justify-content:flex-end;gap:18px;min-height:44px;margin:0}
+.clip-actions a:first-child{margin-right:auto}
+.clip-hint{text-align:center;font-size:13px;color:var(--quiet);margin:4px 0 20px}
+.clip-ask{display:flex;align-items:center;gap:20px;background:#ffe6f0;border-radius:15px;padding:20px}
+.clip-ask strong{background:#cc195b;border-radius:30px;color:white;font-size:15px;white-space:nowrap;padding:7px 14px}
+.clip-ask blockquote{font-size:19px;line-height:1.5;font-weight:600;margin:0}
+.clip-source{color:#795965;font-size:13px;word-break:break-all}
+.clip-ask .sk-tools{margin-left:auto}
+@media(max-width:980px){
+.clip-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+.clip-arrow{display:none}
+.rd-in:has(.clip-case){width:min(720px,100%)}
+.clip-ask{display:grid;grid-template-columns:auto auto;gap:12px;padding:14px}
+.clip-ask>div:not(.sk-tools){grid-row:2;grid-column:1/-1}
+.clip-ask strong{justify-self:start}
+.clip-ask blockquote{font-size:17px}
+.clip-case .sk-example{margin:0}
+.clip-case figcaption{padding:0}
+}
+@media(max-width:560px){
+.rd-in:has(.clip-case) .rd-l{margin:10px 0 18px;justify-content:flex-start;padding-bottom:12px}
+.clip-title{font-size:16px}
+.clip-case h3{font-size:clamp(23px,6.8vw,30px);text-wrap:wrap}
+.clip-file td,.clip-file th{padding:10px 4px;font-size:clamp(12px,3.55vw,15px)}
+.clip-actions{gap:9px}
+.clip-actions :is(a,button),.clip-note{font-size:12px}
+.clip-hint{text-align:left}
+.clip-grid{margin-top:12px;gap:12px}
+.clip-zone[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--pink)}
+}
+.clip-ask .clip-ready{color:var(--accent);font-size:14px;font-weight:550;line-height:1.5;margin-bottom:5px}
+
 </style>
 <style>
 </style></head>
@@ -2266,8 +2378,118 @@ function openWork(i){if(i<0||i>=VIBE.length)return;const w=VIBE[i];
 function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i],n=svPair[i]||0,p=stylePairAt(x,n);
  const fig=svSwitcher(i,x,n,"rdsw")+styleFigure(x,n);
  showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:(p.kw||x.kw).join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(stylePrompt(i,n))}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
+function showWebClipper(s){
+ const c={
+  "q": "竞品定价，不用逐项抄进 Excel",
+  "qd": "把官网链接发给 AI，把分散在五张卡片里的价格、人数和付费条件整理成一张表。",
+  "say": "帮我把飞书各版本的价格、人数上限和付费方式整理成一张 Excel 能打开的表，顺手标上链接和日期。",
+  "at": "网页链接",
+  "g": "可在 Excel 中编辑的表格",
+  "u": "",
+  "p": [
+    "去掉咨询弹窗和购买按钮",
+    "保留计费单位和付费条件",
+    "记录原始网址和剪藏日期"
+  ],
+  "alt1": "飞书官网定价页，五列版本卡片与付费说明。",
+  "alt2": "",
+  "h": [
+    900,
+    1256
+  ],
+  "clip": {
+    "source": "https://www.feishu.cn/service?tab=enterprise",
+    "title": "版本对比 | 飞书",
+    "note": "*所有版本需按年付费",
+    "rows": [
+      [
+        "免费版",
+        "¥0 人/月",
+        "支持 100 用户"
+      ],
+      [
+        "商业标准版",
+        "¥50 人/月",
+        "支持 500 用户"
+      ],
+      [
+        "商业专业版",
+        "¥80 人/月",
+        "支持 500 用户"
+      ],
+      [
+        "商业旗舰版",
+        "¥120 人/月",
+        "支持 500 用户"
+      ],
+      [
+        "企业旗舰版",
+        "为您定制最佳方案",
+        "无规模上限"
+      ]
+    ],
+    "date": "2026-12-27",
+    "head": [
+      "版本",
+      "报价",
+      "用户规模"
+    ],
+    "name": "2026-12-27-飞书版本对比",
+    "md": "---\ntitle: \"版本对比 | 飞书\"\nsource: \"https://www.feishu.cn/service?tab=enterprise\"\nsite: \"飞书\"\nclipped: 2026-12-27\ntags: [竞品分析, 定价, 团队协作]\n---\n\n> 摘要（AI 生成）：官网列出五个版本，其中企业旗舰版未列出具体价格。\n\n# 飞书版本对比\n\n\\*所有版本需按年付费\n\n| 版本 | 报价 | 用户规模 |\n| --- | --- | --- |\n| 免费版 | ¥0 人/月 | 支持 100 用户 |\n| 商业标准版 | ¥50 人/月 | 支持 500 用户 |\n| 商业专业版 | ¥80 人/月 | 支持 500 用户 |\n| 商业旗舰版 | ¥120 人/月 | 支持 500 用户 |\n| 企业旗舰版 | 为您定制最佳方案 | 无规模上限 |\n\n[查看飞书官网原页](https://www.feishu.cn/service?tab=enterprise) · 剪藏日期 2026-12-27\n",
+    "csv": "﻿版本,报价,用户规模,付费说明,来源,采集日期\r\n免费版,¥0 人/月,支持 100 用户,*所有版本需按年付费,https://www.feishu.cn/service?tab=enterprise,2026-12-27\r\n商业标准版,¥50 人/月,支持 500 用户,*所有版本需按年付费,https://www.feishu.cn/service?tab=enterprise,2026-12-27\r\n商业专业版,¥80 人/月,支持 500 用户,*所有版本需按年付费,https://www.feishu.cn/service?tab=enterprise,2026-12-27\r\n商业旗舰版,¥120 人/月,支持 500 用户,*所有版本需按年付费,https://www.feishu.cn/service?tab=enterprise,2026-12-27\r\n企业旗舰版,为您定制最佳方案,无规模上限,*所有版本需按年付费,https://www.feishu.cn/service?tab=enterprise,2026-12-27\r\n"
+  }
+}
+ const shot=`<figure class="sk-example"><div class="sk-window"><div class="clip-shot"><img src="media/feishu-pricing.png" width="1440" height="900" alt="${esc(c.alt1)}">${clipMarks(c.clip)}</div></div>
+ <figcaption><a href="${c.clip.source}" target="_blank" rel="noopener">查看飞书官网 ↗</a><button type="button" class="sk-zoom" aria-expanded="false">放大查看</button></figcaption></figure>`
+ return clipPanel(s,c,shot)
+}
+rd.addEventListener('click',e=>{
+ const fig=e.target.closest('.sk-example');
+ if(!fig||!e.target.closest('.sk-zoom,img'))return;
+ const win=fig.querySelector('.sk-window'),btn=fig.querySelector('.sk-zoom');
+ const big=fig.classList.toggle('sk-large');
+ btn.setAttribute('aria-expanded',String(big));
+ btn.textContent=big?'还原大小':'放大查看';
+ win.tabIndex=big?0:-1;
+ win.scrollTop=win.scrollLeft=0;
+ if(big){win.focus({preventScroll:true});win.scrollIntoView({block:'center',behavior:'instant'})}
+ else if(btn.getBoundingClientRect().bottom<60)fig.scrollIntoView({block:'center',behavior:'instant'});
+});
+function clipMarks({rows}){
+ return rows.map(([label],i)=>`<button class="clip-zone" aria-label="对照${esc(label)}" type="button" data-plan="${i}" aria-pressed="${i===1}" style="left:${[10.55,27.3,42.3,57.9,74][i]}%;width:${[15.55,15,15.6,15,15.5][i]}%"></button>`).join('')
+}
+function clipPanel(s,c,screen){
+ const {name,source,md,csv,head,rows,note,date}=c.clip
+ const dl=(ext,type,txt,label)=>`<a download="${esc(name)}.${ext}" href="data:text/${type};charset=utf-8,${encodeURIComponent(txt)}">${label}</a>`
+ return `<div class="sk-case clip-case">
+ <h3>竞品定价，<span>不用逐项抄进 Excel</span></h3>
+ <p>把定价页链接发给 AI，五张卡片里的报价、人数和付费条件就能整理成一张表。</p>
+ <div class="clip-grid">
+ <div><div class="clip-title"><b>01</b>飞书官网定价页<small>网页截图</small></div>${screen}</div>
+ <span class="clip-arrow" aria-hidden="true">→</span>
+ <div class="clip-file"><div class="clip-title"><b>02</b>${esc(c.g)}</div>
+ <div class="clip-sheet"><div class="clip-name"><span>▦　飞书版本对比.csv</span><small>5 个版本</small></div>
+ <table aria-label="从飞书定价页提取的数据"><thead><tr>${head.map(t=>'<th>'+t+'</th>').join('')}</tr></thead>
+ <tbody>${rows.map((row,i)=>`<tr data-plan="${i}"><td><button type="button" aria-pressed="${i===1}" data-plan="${i}">${esc(row[0])}</button></td><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('')}</tbody></table>
+ <div class="clip-note">${esc(note)}　·　采集于 ${date}</div></div>
+ <div class="clip-actions">${dl('csv','csv',csv,'下载 CSV ↓')}${dl('md','markdown',md,'下载笔记 ↓')}<button class="copy-md" data-copy="${esc(md)}">复制 Markdown</button></div>
+ </div></div>
+ <div class="clip-hint">点击截图或表格中的版本名，查看对应数据。</div>
+ <div class="clip-ask"><strong>对 AI 说</strong><div><div class="clip-ready">装好「网页剪藏」Skill 后，发个链接，再说一句</div><blockquote>${esc(c.say)}</blockquote><a href="${source}" target="_blank" rel="noopener" class="clip-source">${source}</a></div><div class="sk-tools"><button data-copy="${esc(c.say+' '+source)}">复制指令</button></div></div>
+ <ul>${c.p.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul>
+ <p class="sk-note">网页剪藏默认保存 Markdown。本例按指令将指定字段另存为 CSV，可用 Excel 打开。价格以官网为准。</p>
+ <details><summary>SKILL.md 全文</summary><pre class="rd-pre">${esc(s.body)}</pre></details></div>`
+}
+rd.addEventListener('click',e=>{
+ const item=e.target.closest('.clip-case [data-plan]')
+ if(!item)return
+ rd.querySelectorAll('button[data-plan]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.plan===item.dataset.plan)))
+ const win=rd.querySelector('.sk-large .sk-window')
+ if(win)win.scrollLeft=win.querySelector('[aria-pressed=true]').offsetLeft-win.clientWidth/3
+})
+
 function openSkill(i){if(i<0||i>=SKILLS.length)return;const s=SKILLS[i];
- showReader('skill',i,{bt:`AI SKILLS · ${no2(i)} / ${SKILLS.length}`,meta:s.id,title:s.t,sum:s.d,links:`<button class="rl pri" type="button" data-skcopy="${i}">复制 Skill</button><a class="rl" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub SKILL.md ↗</a>`,html:`<p class="lead">触发示例：“${esc(s.tr)}”</p><pre class="rd-pre">${esc(s.body)}</pre>`,unit:'个 Skill',prev:SKILLS[i-1]&&SKILLS[i-1].t,next:SKILLS[i+1]&&SKILLS[i+1].t,hash:'skill-'+s.id});}
+ showReader('skill',i,{bt:`AI SKILLS · ${no2(i)} / ${SKILLS.length}`,meta:s.id,title:s.t,sum:s.d,links:`<button class="rl pri" type="button" data-skcopy="${i}">复制 Skill</button><a class="rl" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub SKILL.md ↗</a>`,html:s.id==='web-clipper'?showWebClipper(s):`<p class="lead">触发示例：“${esc(s.tr)}”</p><pre class="rd-pre">${esc(s.body)}</pre>`,unit:'个 Skill',prev:SKILLS[i-1]&&SKILLS[i-1].t,next:SKILLS[i+1]&&SKILLS[i+1].t,hash:'skill-'+s.id});}
 function openPrompt(i){if(i<0||i>=PROMPTS.length)return;const p=PROMPTS[i];
  showReader('prompt',i,{bt:`PROMPT · ${no2(i)} / ${PROMPTS.length}`,meta:p.c,title:p.t,sum:p.d,links:`<button class="rl pri" type="button" data-pcopy="${i}">复制 Prompt</button>`,html:(p.b.includes('{{')?'<p class="lead">{{ }} 中的内容替换为你的信息。</p>':'')+`<pre class="rd-pre">${esc(p.b)}</pre>`,unit:'条',prev:PROMPTS[i-1]&&PROMPTS[i-1].t,next:PROMPTS[i+1]&&PROMPTS[i+1].t,hash:'prompt-'+i});}
 function closePost(){if(rdI<0)return;const last=rdI,kind=rdKind;rdI=-1;rd.classList.remove('open');root.classList.remove('rd-lock');if(lenis)lenis.start();

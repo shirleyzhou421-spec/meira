@@ -459,6 +459,14 @@ html.rd-lock{overflow:hidden}
 .gpic.pear:not(.result) img{width:109%;left:-4.5%}
 .gpic.night.result img{object-position:50% 92%}.gpic.pear.result img{object-position:50% 97%}.gpic.clay.result img{object-position:50% 74%}
 .gpic.clay:not(.result) img{width:140%;left:-20%}
+/* Each print has its own photo / ink boundary. */
+.gpic.roll{--photo:698;--print:752}
+.gpic.bold{--photo:630;--print:818}
+.gpic.disc{--photo:602;--print:850}
+.gpic:is(.roll,.bold,.disc){aspect-ratio:1086 / var(--photo)}
+.gpic:is(.roll,.bold,.disc).result{aspect-ratio:1086 / var(--print)}
+.rd-fig.street-print{display:block}
+.rd-fig.street-print img{display:block;width:min(100%,540px);height:auto;margin:auto}
 .gview{position:relative}
 .ghold{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px dashed #e3a9bf;border-radius:inherit;background:#fff5f9;font-size:13px;font-weight:400;line-height:1.5;text-align:center;color:var(--grey)}
 .ghold b{font-size:15px;font-weight:600;color:var(--ink)}
@@ -1507,7 +1515,8 @@ for(const poster of featuredPosters.slice().reverse()){
  const [old]=STYLES.splice(oldIndex,1);
  STYLES.unshift({...poster,name:old.name,pairs:[{full:poster.full}, {before:old.before,after:old.after,prompt:old.prompt,kw:old.kw}]});
 }
-const galleryOrder=["Manga Breakout", "Game Key Visual", "Travel Poster", "Prism Refraction", "Editorial Type", "Surreal Scale", "Action Type", "Cinematic Trails", "Photo & Play", "Ink Sketch Photo Poster", "Japanese Retro Minimalist Line Art", "Bold Marker Portrait", "Naive Crayon Avatar", "Retro Risograph", "Naive Geometric", "Crayon Kids", "Pop Art Comic", "Urban Collage", "Spectrum Dream", "Kinetic Blueprint", "Retro Geometric Illustration", "Crayon Doodles", "Brushcut Print"];
+STYLES.push({"name":"美式街头漫画分镜","en":"Street Comic","title":"On a Roll","kw":["美式复古","漫画分镜","丝网印刷"],"pairs":[{"full":"media/street-On-a-Roll.jpg","crop":"roll"},{"full":"media/street-Bold-Move.jpg","crop":"bold"},{"full":"media/street-Disc.jpg","crop":"disc"}],"prompt":"将每张上传照片单独制作成一张 3:4 竖版海报，沿水平中线等分，上半幅保留摄影，下半幅把这一瞬间拆成三个漫画镜头。两区无边框衔接。\n\n上半幅使用上传的原图，保留身份、表情、动作、服装、机位、人物之间的距离和自然光色。可等比缩放并向两侧延展环境，避免拉伸、改脸或裁掉动作的关键部位。照片上不加字。\n\n下半幅用暖白纸底，先找出画面里最有动势的一条线，让它决定分格的倾角。用一个占约六成面积的大格交代完整动作与环境，再用两个大小不同的斜切小格分别放大情绪和动作细节。例如轮滑时回头的笑脸、贴地转弯的轮子。没有人物时，选择主体最有辨识度的结构与它在周围留下的痕迹。特写必须来自原图，避免新增角色或重复同一景别。允许一个动作末端越过格线，指向下一个镜头。保留纸色间隙，留出安静的空白。\n\n使用 90 年代美式街头漫画的黑色毛笔线稿，轮廓有轻重变化，阴影以硬边色块和粗细变化的半调网点完成。从原图挑三种饱和度高的颜色，搭配墨黑与纸白。保留少量丝网印刷颗粒和套色错位，只在受力处画几笔速度线。避免油亮三维感、渐变和满版装饰。\n\n根据动作拟一句 2 至 4 词的通用英文短标题。用大号倾斜的黑色干刷手写体压过主格边缘，背后只刷一笔亮色。再用一个简短拟声词回应特写。轮滑示例可用“ON A ROLL”和“WHOA!”。不要出现人物姓名、作者账号、品牌、平台标记或其他多余文字。\n\n仅在下半幅右下角用清晰的小字署名“Prompt by @Meira”。"});
+const galleryOrder=["Street Comic", "Manga Breakout", "Game Key Visual", "Travel Poster", "Prism Refraction", "Editorial Type", "Surreal Scale", "Action Type", "Cinematic Trails", "Photo & Play", "Ink Sketch Photo Poster", "Japanese Retro Minimalist Line Art", "Bold Marker Portrait", "Naive Crayon Avatar", "Retro Risograph", "Naive Geometric", "Crayon Kids", "Pop Art Comic", "Urban Collage", "Spectrum Dream", "Kinetic Blueprint", "Retro Geometric Illustration", "Crayon Doodles", "Brushcut Print"];
 STYLES.sort((a,b)=>galleryOrder.indexOf(a.en)-galleryOrder.indexOf(b.en));
 const PROMPTS=[
  {t:'Agent 项目记忆与上下文恢复',c:'Agent',d:'装一次就够：换窗口、重开会话或压缩上下文后，Agent 都能从项目状态文档接着干。',b:`# 任务
@@ -1880,8 +1889,8 @@ function svCredit(x,n){const c=stylePairAt(x,n).credit;if(!c)return '';
 function svCard(x,i){const n=svPair[i]||0,shot=`<button class="svf" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x,n)}</button>`;
  const media=stylePairs(x).length>1?`<div class="svshot">${shot}${svSwitcher(i,x,n)}</div>`:shot;
  return `<article class="sv" data-svcard="${i}">${media}<div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`;}
-const svCrop=(x,p)=>p.full?({'Night Shift':'night','Clay Play':'clay','Pear Season':'pear'}[x.title]||''):'';
-function styleFigure(x,n){const p=stylePairAt(x,n);return `<figure class="rd-fig">${[0,1].map(j=>`<div><span class="gpic ${svCrop(x,p)} ${j?'result':''}">${p.empty?gHold(n,j):`<img src="${esc(p.full||(j?p.after:p.before))}" alt="${esc(x.name)} ${j?'风格图':'原图'}">`}</span><span class="svl ${j?'pk':''}">${j?'风格图':'原图'}</span></div>`).join('')}</figure>${svCredit(x,n)}`;}
+const svCrop=(x,p)=>p.crop||(p.full?({'Night Shift':'night','Clay Play':'clay','Pear Season':'pear'}[x.title]||''):'');
+function styleFigure(x,n){const p=stylePairAt(x,n);if(x.en==="Street Comic")return `<figure class="rd-fig street-print"><img src="${esc(p.full)}" alt="${esc(x.name)} 第 ${n+1} 组完整海报"></figure>`;return `<figure class="rd-fig">${[0,1].map(j=>`<div><span class="gpic ${svCrop(x,p)} ${j?'result':''}">${p.empty?gHold(n,j):`<img src="${esc(p.full||(j?p.after:p.before))}" alt="${esc(x.name)} ${j?'风格图':'原图'}">`}</span><span class="svl ${j?'pk':''}">${j?'风格图':'原图'}</span></div>`).join('')}</figure>${svCredit(x,n)}`;}
 function stylePrompt(i,n=svPair[i]||0){const x=STYLES[i];return stylePairAt(x,n).prompt||x.prompt;}
 function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs(x);n=Math.max(0,Math.min(pairs.length-1,n|0));svPair[i]=n;const p=pairs[n];$("#vcTurn").dispatchEvent(new CustomEvent("sync-poster",{detail:{i,n}}));
  const card=$(`[data-svcard="${i}"]`);if(card){const b=$('[data-sv-img="before"]',card),a=$('[data-sv-img="after"]',card);if(b)b.src=p.before;if(a)a.src=p.after;$$('[data-svpair]',card).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));}

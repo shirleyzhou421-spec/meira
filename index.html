@@ -410,7 +410,8 @@ html.rd-lock{overflow:hidden}
 .hl>span{padding-bottom:calc(3 * var(--n));margin-bottom:calc(-3 * var(--n))}
 .about .frame{padding:calc(60 * var(--n)) calc(18 * var(--n)) calc(30 * var(--n))}
 .card{width:auto;height:calc(500 * var(--n));margin:calc(30 * var(--n)) calc(-18 * var(--n)) 0}
-.sig{right:calc(34 * var(--n));bottom:calc(8 * var(--n));font-size:calc(64 * var(--n))}
+.card .meira-head{transform:translateY(26px)}
+.sig{right:calc(34 * var(--n));bottom:calc(24 * var(--n));font-size:calc(64 * var(--n))}
 .who{height:auto;display:block}
 .st{font-size:calc(46 * var(--n));line-height:1.05;margin:calc(36 * var(--n)) 0 0;white-space:normal}
 .role{font-size:calc(20 * var(--n));margin-top:calc(20 * var(--n))}
@@ -985,41 +986,55 @@ html.rd-lock{overflow:hidden}
 <section id="mine" aria-label="Mine">
 <div class="screen about">
 <div class="frame">
-<div class="card"><div role="img" aria-label="Meira 的插画肖像：中分黑色长直发，黑色高领毛衣" style="height:100%">
+<div class="card"><div role="img" aria-label="Meira 的插画肖像，偏分黑色长发，微笑着看向前方" style="height:100%">
 <svg viewBox="0 0 440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
-<linearGradient id="pbg" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#ffe6ef"/><stop offset="1" stop-color="#ffb3cf"/></linearGradient>
-<linearGradient id="pdisc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d8b"/><stop offset="1" stop-color="#ff8fb8"/></linearGradient>
-<linearGradient id="phair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d1730"/><stop offset=".55" stop-color="#1f0e17"/></linearGradient>
-<linearGradient id="pstr" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="540"><stop offset="0" stop-color="#ff8fb8" stop-opacity="0"/><stop offset=".3" stop-color="#ff8fb8" stop-opacity=".85"/><stop offset=".62" stop-color="#ff8fb8" stop-opacity=".25"/><stop offset="1" stop-color="#ff8fb8" stop-opacity=".7"/></linearGradient>
-<clipPath id="pface"><path d="M166 214C164 162 192 134 226 134C262 134 288 164 287 218C287 266 276 304 252 326C239 336 219 336 206 326C180 304 167 264 166 214Z"/></clipPath>
+ <linearGradient id="m-paper" x2=".65" y2="1"><stop stop-color="#fff1ec"/><stop offset="1" stop-color="#ffbad0"/></linearGradient>
+ <linearGradient id="m-hair" x2=".4" y2="1"><stop stop-color="#452b36"/><stop offset="1" stop-color="#211924"/></linearGradient>
+ <radialGradient id="m-blush"><stop stop-color="#f57f75" stop-opacity=".4"/><stop offset="1" stop-color="#ff9383" stop-opacity="0"/></radialGradient>
+ <g id="m-eye">
+  <path fill="#fffaf4" d="M-23 1Q-6-20 19-1Q3 14-23 1"/>
+  <ellipse cy="-1" rx="10" ry="10.6" fill="#47282b"/><circle cy="-2" r="7.2" fill="#241924"/>
+  <path d="M-6 5Q0 9 6 5" fill="none" stroke="#bc7252" stroke-width="1.7"/>
+  <circle cx="-3" cy="-5" r="3" fill="#fff"/><circle cx="4" cy="1" r="1.4" fill="white"/>
+  <path d="M-26-4Q-24-3-19-5Q2-21 20 0Q-1-14-20 3Q-26 1-26-4" fill="#311f28"/>
+  <path d="M-19 5Q-10 12 2 10M-21-10Q-5-21 11-12" fill="none" stroke="#cb7868" stroke-width="1.3" stroke-linecap="round"/>
+ </g>
+ <path id="m-star" d="M0-18Q1-1 13 0Q1 1 0 18Q-1 1-13 0Q-1-1 0-18" fill="#fffbee"/>
 </defs>
-<rect width="440" height="620" fill="url(#pbg)"/>
-<circle cx="272" cy="206" r="150" fill="url(#pdisc)"/>
-<path d="M238 82C180 80 138 120 131 190C125 260 130 340 122 420H336C322 350 330 270 321 194C314 124 286 84 238 82Z" fill="#1f0e17"/>
-<path d="M198 296H256V372H198Z" fill="#f59bbb"/>
-<path d="M-10 620C-4 506 34 446 108 422C150 408 178 402 188 384H268C280 402 322 408 354 420C414 442 444 506 450 620Z" fill="#2c1021"/>
-<path d="M354 420C414 442 444 506 450 620H372C374 540 372 470 354 420Z" fill="#451a34"/>
-<path d="M186 346C208 362 250 362 270 344C271 368 276 392 288 410C258 434 200 434 170 410C181 392 186 370 186 346Z" fill="#451a34"/>
-<path d="M184 372C210 388 250 388 273 370M178 392C208 410 252 410 280 390" fill="none" stroke="#ff8fb8" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
-<ellipse cx="289" cy="232" rx="9" ry="17" fill="#f59bbb"/>
-<g clip-path="url(#pface)">
-<rect x="150" y="120" width="150" height="230" fill="#ffeaf1"/>
-<path d="M236 120C240 170 236 196 240 226C244 244 250 250 240 258C234 264 240 284 236 296C234 310 230 330 226 350H310V120Z" fill="#ffc3d7"/>
-<circle cx="186" cy="262" r="17" fill="#ff8fb8" opacity=".35"/>
+<path fill="url(#m-paper)" d="M0 0H440V620H0Z"/>
+<g class="meira-head">
+<circle cx="245" cy="245" r="181" fill="#ff83a6"/>
+<use href="#m-star" x="59" y="140"/><use href="#m-star" transform="translate(385 307) scale(.72)"/>
+<path fill="#2c1e29" d="M74 416C105 333 65 192 125 118C166 67 245 65 272 86C355 78 364 204 353 285Q349 363 389 423L343 484L99 497Z"/>
+<path fill="#ffbf9e" d="M182 277L276 284L280 378L174 390Z"/>
+<path fill="#ed907d" d="M181 313Q208 355 278 328L276 302Z"/>
+<path fill="#27202f" d="M-20 640Q-2 476 58 438C94 415 149 412 165 380L173 340Q223 363 285 336L296 385C340 405 414 385 442 473Q460 543 472 640Z"/>
+<path fill="#403044" d="M285 337L296 385Q321 401 363 405C320 401 312 431 231 420Q277 407 281 391Q252 404 203 392Q257 395 282 374Z"/>
+<path d="M176 362Q216 383 278 361M169 381Q208 410 271 390M374 614Q370 479 409 443" fill="none" stroke="#64465e" stroke-width="2"/>
+<g transform="rotate(-6 226 222)">
+<path fill="url(#m-hair)" d="M86 340C81 180 92 66 233 68C343 59 369 160 353 271L330 343L279 313L142 332Z"/>
+<path fill="#ffb291" d="M306 226C334 193 347 228 325 253Q313 266 301 255Z"/>
+<path d="M315 235Q330 214 327 235L318 247" fill="none" stroke="#cc7163" stroke-width="2.3" stroke-linecap="round"/>
+<path fill="#ffd0ae" d="M129 211C126 141 179 108 247 111C292 113 317 163 313 221C308 282 265 329 229 331C200 332 154 299 142 263Z"/>
+<path fill="#faad91" d="M137 239Q134 148 250 123Q285 133 311 196Q298 105 229 104C151 105 117 165 137 239"/>
+<ellipse fill="url(#m-blush)" cx="172" cy="250" rx="34" ry="21"/><ellipse fill="url(#m-blush)" cx="282" cy="249" rx="31" ry="21"/>
+<path fill="#58332e" d="M154 199Q173 181 204 195Q207 201 200 200Q173 192 154 199M247 195Q275 180 297 199Q278 192 251 200Q245 201 247 195"/>
+<use href="#m-eye" transform="translate(183 221)"/><use href="#m-eye" transform="translate(269 221) scale(-1 1)"/>
+<path d="M225 230L220 251Q219 254 226 255" stroke="#de8a73" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M222 258Q229 260 234 256" stroke="#bf6154" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+<path fill="#d94a51" d="M200 276Q206 280 220 278L227 280L234 278Q248 279 254 275Q246 294 226 294Q207 294 200 276"/>
+<path fill="#fffaf4" d="M201 277Q225 284 253 276Q228 292 201 277"/>
+<path d="M218 291Q225 293 233 291" fill="none" stroke="#ff9991" stroke-width="2" stroke-linecap="round"/>
+<path fill="url(#m-hair)" d="M257 111C213 157 142 137 145 247C145 325 183 373 172 470Q168 516 129 552Q141 527 136 492Q125 528 89 540C115 490 59 431 78 311C90 231 106 66 232 81Z"/>
+<path fill="#392432" d="M250 110Q277 131 314 212Q347 152 291 106Z"/>
+<path d="M253 114Q208 143 178 150C127 165 117 223 131 301M249 108Q275 103 292 134M111 277C100 155 142 119 207 98M279 94Q337 120 328 194" fill="none" stroke="#744553" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M244 93C192 117 147 112 129 181C163 126 210 147 244 93M112 250C92 341 151 423 121 495C166 436 114 349 112 250M275 103Q314 130 317 182Q328 124 275 103" fill="#543442"/>
+<path d="M201 144C136 162 162 229 137 244M129 139C57 228 119 349 53 396M147 297C154 366 205 446 152 519M337 155Q369 274 344 317" stroke="#3a2432" fill="none" stroke-linecap="round" stroke-width="2"/>
+<circle cx="318" cy="257" r="8" fill="#ffca64"/><circle cx="316" cy="255" r="5" fill="#fff9de"/>
 </g>
-<g fill="none" stroke="#1f0e17" stroke-linecap="round" stroke-linejoin="round">
-<path d="M181 203C190 196 202 196 212 201M242 200C252 194 265 195 273 203" stroke-width="3.4"/>
-<path d="M184 224C192 233 206 233 213 224M243 223C250 232 264 232 271 223" stroke-width="2.6"/>
-<path d="M227 228C223 244 220 254 224 258C228 262 234 262 238 259" stroke-width="1.8" stroke="#c4487a"/>
+<use href="#m-star" transform="translate(350 170) scale(.7)"/>
 </g>
-<path d="M205 282C214 280 221 280 227 283C233 280 241 280 250 282C240 288 215 288 205 282Z" fill="#e0306f"/>
-<path d="M205 282C215 288 240 288 250 282C243 298 213 298 205 282Z" fill="#ff5f9d"/>
-<path d="M240 82C262 102 284 146 288 212C278 176 262 142 236 112Z" fill="#1f0e17"/>
-<path d="M240 82C218 116 186 148 178 206C172 250 184 292 196 340C210 396 212 452 198 502C192 526 182 540 172 548C174 538 175 530 174 522C168 540 158 554 144 564C147 552 148 542 146 532C138 536 124 526 114 508C100 440 124 340 125 256C126 170 156 84 240 82Z" fill="url(#phair)"/>
-<path d="M226 96C186 122 158 164 156 238C154 320 172 420 160 530M206 106C166 134 144 180 142 252C140 340 146 430 136 512M230 104C198 136 172 172 168 232C166 300 194 380 188 470" fill="none" stroke="url(#pstr)" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M252 94C286 118 306 160 308 220C310 290 306 340 316 400" fill="none" stroke="url(#pstr)" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M240 83C238 94 236 104 236 113" fill="none" stroke="#ff8fb8" stroke-width="2" stroke-linecap="round"/>
 </svg>
 </div><div class="sig" aria-hidden="true">Meira</div></div>
 <div class="who">

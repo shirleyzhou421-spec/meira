@@ -462,9 +462,10 @@ html.rd-lock{overflow:hidden}
 /* Each print has its own photo / ink boundary. */
 .gpic.roll{--photo:698;--print:752}
 .gpic.bold{--photo:630;--print:818}
-.gpic.disc{--photo:602;--print:850}
-.gpic:is(.roll,.bold,.disc){aspect-ratio:1086 / var(--photo)}
-.gpic:is(.roll,.bold,.disc).result{aspect-ratio:1086 / var(--print)}
+.gpic.disc{--print:812}
+.gpic:is(.roll,.bold):not(.result) img{width:calc(72400% / var(--photo));left:50%;transform:translateX(-50%)}
+.gpic:is(.roll,.bold,.disc).result{background:#f9ecd5}
+.gpic:is(.roll,.bold,.disc).result img{width:calc(72400% / var(--print));height:auto;left:50%;transform:translateX(-50%)}
 .rd-fig.street-print{display:block}
 .rd-fig.street-print img{display:block;width:min(100%,540px);height:auto;margin:auto}
 .gview{position:relative}
@@ -1122,7 +1123,7 @@ const STYLES=[
 
 【避免】
 写实、厚重阴影、水彩或纸张肌理、复杂笔触、渐变、拥挤背景、地标堆积、乱码文字。`},
-  {name:'日系游戏立绘',en:'Game Key Visual',art:'cine',title:'Scarlet Noir',kw:['二次元立绘','赛璐璐','游戏开屏','斜切色块'],before:'media/sv-anime-a.jpg',after:'media/sv-anime-b.jpg',prompt:`【任务】
+  {name:'日系游戏立绘',en:'Game Key Visual',art:'cine',title:'Volt Shift',kw:['二次元立绘','赛璐璐','游戏开屏','斜切色块'],before:'media/sv-volt-a.jpg',after:'media/sv-volt-b.jpg',prompt:`【任务】
 请把我上传的照片重绘为一张「日系游戏立绘」风格的角色宣传图，像二次元游戏的开屏画面。只输出一张完整的成品图，不出现原照片，不做上下或左右对照、拼图、分割线或相框。
 
 【可调项】
@@ -1170,7 +1171,7 @@ const STYLES=[
 
 【避免】
 主体面部破碎、廉价塑料感、插画化、杂乱装饰、乱码文字。`},
-  {name:'巨型字体杂志',en:'Editorial Type',art:'cine',title:'Horizon',kw:['巨型衬线字','前后穿插','杂志排版','通用'],before:'media/sv-type-a.jpg',after:'media/sv-type-b.jpg',prompt:`【任务】
+  {name:'巨型字体杂志',en:'Editorial Type',art:'cine',title:'Plume',kw:['巨型衬线字','前后穿插','杂志排版','通用'],before:'media/sv-plume-a.jpg',after:'media/sv-plume-b.jpg',prompt:`【任务】
 请把我上传的照片处理成一张「巨型字体杂志」风格的封面级海报。人物、宠物、风景、建筑照片都适用。只输出一张完整的成品图，不出现原照片，不做上下或左右对照、拼图、分割线或相框。
 
 【可调项】
@@ -1515,7 +1516,7 @@ for(const poster of featuredPosters.slice().reverse()){
  const [old]=STYLES.splice(oldIndex,1);
  STYLES.unshift({...poster,name:old.name,pairs:[{full:poster.full}, {before:old.before,after:old.after,prompt:old.prompt,kw:old.kw}]});
 }
-STYLES.push({"name":"美式街头漫画分镜","en":"Street Comic","title":"On a Roll","kw":["美式复古","漫画分镜","丝网印刷"],"pairs":[{"full":"media/street-On-a-Roll.jpg","crop":"roll"},{"full":"media/street-Bold-Move.jpg","crop":"bold"},{"full":"media/street-Disc.jpg","crop":"disc"}],"prompt":"将每张上传照片单独制作成一张 3:4 竖版海报，沿水平中线等分，上半幅保留摄影，下半幅把这一瞬间拆成三个漫画镜头。两区无边框衔接。\n\n上半幅使用上传的原图，保留身份、表情、动作、服装、机位、人物之间的距离和自然光色。可等比缩放并向两侧延展环境，避免拉伸、改脸或裁掉动作的关键部位。照片上不加字。\n\n下半幅用暖白纸底，先找出画面里最有动势的一条线，让它决定分格的倾角。用一个占约六成面积的大格交代完整动作与环境，再用两个大小不同的斜切小格分别放大情绪和动作细节。例如轮滑时回头的笑脸、贴地转弯的轮子。没有人物时，选择主体最有辨识度的结构与它在周围留下的痕迹。特写必须来自原图，避免新增角色或重复同一景别。允许一个动作末端越过格线，指向下一个镜头。保留纸色间隙，留出安静的空白。\n\n使用 90 年代美式街头漫画的黑色毛笔线稿，轮廓有轻重变化，阴影以硬边色块和粗细变化的半调网点完成。从原图挑三种饱和度高的颜色，搭配墨黑与纸白。保留少量丝网印刷颗粒和套色错位，只在受力处画几笔速度线。避免油亮三维感、渐变和满版装饰。\n\n根据动作拟一句 2 至 4 词的通用英文短标题。用大号倾斜的黑色干刷手写体压过主格边缘，背后只刷一笔亮色。再用一个简短拟声词回应特写。轮滑示例可用“ON A ROLL”和“WHOA!”。不要出现人物姓名、作者账号、品牌、平台标记或其他多余文字。\n\n仅在下半幅右下角用清晰的小字署名“Prompt by @Meira”。"});
+STYLES.push({"name":"美式街头漫画分镜","en":"Street Comic","title":"On a Roll","kw":["美式复古","漫画分镜","丝网印刷"],"pairs":[{"full":"media/street-On-a-Roll.jpg","crop":"roll"},{"full":"media/street-Bold-Move.jpg","crop":"bold"},{"full":"media/street-Disc.jpg","crop":"disc","before":"media/sv-disc-source.jpg"}],"prompt":"将每张上传照片单独制作成一张 3:4 竖版海报，沿水平中线等分，上半幅保留摄影，下半幅把这一瞬间拆成三个漫画镜头。两区无边框衔接。\n\n上半幅使用上传的原图，保留身份、表情、动作、服装、机位、人物之间的距离和自然光色。可等比缩放并向两侧延展环境，避免拉伸、改脸或裁掉动作的关键部位。照片上不加字。\n\n下半幅用暖白纸底，先找出画面里最有动势的一条线，让它决定分格的倾角。用一个占约六成面积的大格交代完整动作与环境，再用两个大小不同的斜切小格分别放大情绪和动作细节。例如轮滑时回头的笑脸、贴地转弯的轮子。没有人物时，选择主体最有辨识度的结构与它在周围留下的痕迹。特写必须来自原图，避免新增角色或重复同一景别。允许一个动作末端越过格线，指向下一个镜头。保留纸色间隙，留出安静的空白。\n\n使用 90 年代美式街头漫画的黑色毛笔线稿，轮廓有轻重变化，阴影以硬边色块和粗细变化的半调网点完成。从原图挑三种饱和度高的颜色，搭配墨黑与纸白。保留少量丝网印刷颗粒和套色错位，只在受力处画几笔速度线。避免油亮三维感、渐变和满版装饰。\n\n根据动作拟一句 2 至 4 词的通用英文短标题。用大号倾斜的黑色干刷手写体压过主格边缘，背后只刷一笔亮色。再用一个简短拟声词回应特写。轮滑示例可用“ON A ROLL”和“WHOA!”。不要出现人物姓名、作者账号、品牌、平台标记或其他多余文字。\n\n仅在下半幅右下角用清晰的小字署名“Prompt by @Meira”。"});
 const galleryOrder=["Street Comic", "Manga Breakout", "Game Key Visual", "Travel Poster", "Prism Refraction", "Editorial Type", "Surreal Scale", "Action Type", "Cinematic Trails", "Photo & Play", "Ink Sketch Photo Poster", "Japanese Retro Minimalist Line Art", "Bold Marker Portrait", "Naive Crayon Avatar", "Retro Risograph", "Naive Geometric", "Crayon Kids", "Pop Art Comic", "Urban Collage", "Spectrum Dream", "Kinetic Blueprint", "Retro Geometric Illustration", "Crayon Doodles", "Brushcut Print"];
 STYLES.sort((a,b)=>galleryOrder.indexOf(a.en)-galleryOrder.indexOf(b.en));
 const PROMPTS=[
@@ -1907,7 +1908,7 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
  const num=i=>String(i+1).padStart(2,'0');
  const view=$('.gview',stage),grp=$('.ggrp',stage);let turnId=0;
  grp.innerHTML=Array.from({length:GROUPS},(_,k)=>`<button type="button" data-gp="${k}">第 ${k+1} 组</button>`).join('');
- function srcOf(i,n,j){const p=stylePairAt(STYLES[i],n);return p.full||(j?p.after:p.before);}
+ function srcOf(i,n,j){const p=stylePairAt(STYLES[i],n);return j?(p.full||p.after):(p.before||p.full);}
  function pic(i,n,j,mini){
   const x=STYLES[i];
   if(stylePairAt(x,n).empty)return `<span class="gpic">${gHold(n,j)}</span>`;

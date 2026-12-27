@@ -61,8 +61,12 @@ const ROWS=[['免费版','¥0 人/月','100 用户'],['商业标准版','¥50 �
 const X=[10.55,27.3,42.3,57.9,74],W=[15.55,15,15.6,15,15.5]
 const ai=h=>`<div class="sd-ai"><i>AI</i><div>${h}</div></div>`,me=h=>`<div class="sd-me">${h}</div>`,opt=a=>`<div class="sd-opt">${a.map(t=>`<span>${t}</span>`).join('')}</div>`
 const pick=(p,i)=>{$$('[data-k]',p.st).forEach(e=>e.classList.toggle('on',+e.dataset.k===i))}
+// PRD：散落的材料 [类型, 谁说的, 内容, 全屏时 x,y,w%, 并排时 y%]
+const NOTE=[['boss','老板 · 群里说','加个 AI 陪练口语，要像真人一样',3,6,45,3],['user','用户反馈 ★★☆☆☆','单词背了一堆，还是不敢开口',51,10,44,22.5],['chat','运营 · 群里说','别老打断人家说话啊',6,39,38,42],['chat','研发 · 会上问','听不清用户说什么，怎么办？',50,44,44,61.5],['memo','我的便签','两周后上线？',27,71,32,81]]
+// PRD 的每一栏 [栏目, 内容, 来自第几条材料；5 = 你定的]
+const PRD=[['为什么做','单词背了不少，却不敢开口说',1],['怎么算做成','每周开口次数变多；现在几次，待问数据同事',5],['做什么','选个场景开口聊，AI 2 秒内接话',0],['特殊情况','没听清，就请用户再说一遍，不乱猜',3],['怎么验收','用户连说 3 句，AI 一次都不插话',2],['还没定的','上线日期，周三前问研发负责人',4]]
 const DEMO={
- 'web-clipper':{cls:'sd-clip',h:'竞品定价页，<span>一句话变成 Excel 表格</span>',p:'场景：产品经理做竞品分析，要把飞书 5 个版本的报价整理成表。',side:'从网页到表格，4 步',
+ 'web-clipper':{cls:'sd-clip',h:'竞品定价页，<span>一句话变成 Excel 表格</span>',p:'场景：AI 产品经理做竞品分析，要把飞书 5 个版本的报价整理成表。',side:'从网页到表格，4 步',
   say:'帮我把飞书各版本的价格和人数上限，整理成一张 Excel 能打开的表。',link:'https://www.feishu.cn/service?tab=enterprise',chip:'已附上网页链接',
   steps:[['看到竞品定价页','信息散在 5 张卡片里',3600],['对 AI 说一句话','发个链接，说要什么',5200],['AI 逐项提取','价格、人数，一项不漏',5600],['得到 Excel 表格','能直接打开、编辑',5000]],
   from:`<div class="sd-top">${dots}飞书官网 · 定价</div><div class="sd-body"><div class="sd-shot"><img src="media/feishu-pricing.png" width="1440" height="900" alt="飞书官网定价页，五个版本的价格卡片">${ROWS.map((r,i)=>`<span class="sd-zone" data-k="${i}" style="left:${X[i]}%;width:${W[i]}%"></span>`).join('')}</div></div>`,
@@ -72,7 +76,18 @@ const DEMO={
    if(s===0)return[[500,()=>p.point('.sd-zone[data-k="0"]')],[1300,()=>p.point('.sd-zone[data-k="2"]')],[2200,()=>p.point('.sd-zone[data-k="4"]')]]
    if(s===2)return ROWS.map((r,i)=>[800+i*850,()=>{pick(p,i);$(`.sd-tab tr[data-k="${i}"]`,p.st).classList.add('in')}])
    return[]}},
- 'brainstorm':{cls:'sd-storm',h:'一堆乱想法，<span>聊几句变成功能方案</span>',p:'场景：产品经理想给外卖 App 加个 AI 功能，但不知道加什么。',side:'从乱想法到方案，4 步',
+ 'prd-writer':{cls:'sd-prd',h:'零散的需求，<span>一句话整理成 PRD</span>',p:'场景：AI 产品经理要给英语学习 App 做「AI 陪练口语」，但需求散在各处。',side:'从零散需求到 PRD，4 步',
+  say:'帮我把这些需求写成 PRD，要研发看完就能开工。',chip:'已附上 5 条材料',
+  steps:[['需求散在各处','一人一句，谁也没说全',4600],['对 AI 说一句话','把材料丢给它',4900],['AI 归类，缺的问你','没写清的不瞎编，来问你',9600],['得到一份 PRD','每条都知道从哪来的',5000]],
+  from:`<div class="sd-top">${dots}收到的需求</div><div class="sd-body sd-desk">${NOTE.map(([c,w,x,l,y,wd,y2],i)=>`<div class="sd-note ${c}" data-k="${i}" style="--x:${l}%;--y:${y}%;--w:${wd}%;--y2:${y2}%"><small>${w}</small>${x}</div>`).join('')}</div>`,
+  to:`<div class="sd-top">${dots}PRD 文档<b></b></div><div class="sd-body"><div class="sd-doc"><h4>「AI 陪练口语」PRD</h4>${PRD.map(([a,b,k])=>`<div class="sd-row" data-k="${k}"><small>${a}</small><span>${b}</span></div>`).join('')}</div><div class="sd-q">${ai('材料里没写：<b>怎么算做成了？</b>'+opt(['开口次数变多','用的时间变长']))}</div></div>`,
+  set(p,s){$$('.sd-note',p.st).forEach(n=>n.classList.toggle('in',s>0));$$('.sd-row',p.st).forEach(n=>n.classList.toggle('in',s===3));$('.sd-q',p.st).classList.remove('in');$$('.sd-opt span',p.st).forEach(o=>o.classList.remove('on'));$('.sd-to .sd-top b',p.st).textContent=s===3?'✓ 已整理好':'';pick(p,s===3?0:-1)},
+  play(p,s){
+   if(s===0)return NOTE.map((n,i)=>[300+i*650,()=>$$('.sd-note',p.st)[i].classList.add('in')])
+   if(s!==2)return[]
+   const row=k=>()=>{pick(p,k);$(`.sd-row[data-k="${k}"]`,p.st).classList.add('in')},q=$('.sd-q',p.st)
+   return[[900,row(1)],[1900,row(0)],[2900,row(2)],[3900,row(3)],[4900,row(4)],[5900,()=>{pick(p,-1);q.classList.add('in')}],[6900,()=>p.point('.sd-opt span',q)],[7700,()=>{p.tap();$('.sd-opt span',q).classList.add('on')}],[8500,()=>{q.classList.remove('in');row(5)()}]]}},
+ 'brainstorm':{cls:'sd-storm',h:'一堆乱想法，<span>聊几句变成功能方案</span>',p:'场景：AI 产品经理想给外卖 App 加个 AI 功能，但不知道加什么。',side:'从乱想法到方案，4 步',
   say:'帮我头脑风暴一下：想给外卖 App 加个 AI 功能，但想不出加什么。',chip:'头脑风暴',
   steps:[['自己想，越想越乱','想法很多，没有结论',5000],['对 AI 说一句话','把模糊的想法说出来',5000],['一问一答，你来定','它提问、出主意，你选',10800],['得到功能方案','做什么、先做哪步都清楚',5000]],
   from:`<div class="sd-top">${dots}我的草稿</div><div class="sd-body"><div class="sd-map">MAP</div></div>`,

@@ -964,7 +964,10 @@ html.rd-lock{overflow:hidden}
 
 </style>
 <style>
-</style></head>
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&display=swap">
+<link rel="stylesheet" href="skill-cases.css">
+</head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -1128,6 +1131,7 @@ html.rd-lock{overflow:hidden}
 </article>
 </div>
 
+<script src="skill-brainstorm.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
@@ -2450,17 +2454,16 @@ function clipPanel(s,c,screen){
  return `<div class="sk-case clip-case">
  <h3>竞品定价，<span>不用逐项抄进 Excel</span></h3>
  <p>把定价页链接发给 AI，五张卡片里的报价、人数和付费条件就能整理成一张表。</p>
- <div class="clip-grid">
- <div><div class="clip-title"><b>01</b>飞书官网定价页<small>网页截图</small></div>${screen}</div>
- <span class="clip-arrow" aria-hidden="true">→</span>
- <div class="clip-file"><div class="clip-title"><b>02</b>${esc(c.g)}</div>
+ <div class="bs-flow">
+ <div class="bs-side"><div class="bs-tag">用之前<small>信息散在网页里，要一项项抄</small></div>${screen}</div>
+ <div class="bs-side"><div class="clip-ask"><strong>对 AI 说</strong><div><div class="clip-ready">装好「网页剪藏」Skill 后，发个链接，再说一句</div><blockquote>${esc(c.say)}</blockquote><a href="${source}" target="_blank" rel="noopener" class="clip-source">${source}</a></div><div class="sk-tools"><button data-copy="${esc(c.say+' '+source)}">复制指令</button></div></div></div>
+ <div class="bs-side clip-file"><div class="bs-tag">用之后<small>整理成一张能在 Excel 里打开的表</small></div>
  <div class="clip-sheet"><div class="clip-name"><span>▦　飞书版本对比.csv</span><small>5 个版本</small></div>
  <table aria-label="从飞书定价页提取的数据"><thead><tr>${head.map(t=>'<th>'+t+'</th>').join('')}</tr></thead>
  <tbody>${rows.map((row,i)=>`<tr data-plan="${i}"><td><button type="button" aria-pressed="${i===1}" data-plan="${i}">${esc(row[0])}</button></td><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('')}</tbody></table>
  <div class="clip-note">${esc(note)}　·　采集于 ${date}</div></div>
  </div></div>
  <div class="clip-hint">点击截图或表格中的版本名，查看对应数据。</div>
- <div class="clip-ask"><strong>对 AI 说</strong><div><div class="clip-ready">装好「网页剪藏」Skill 后，发个链接，再说一句</div><blockquote>${esc(c.say)}</blockquote><a href="${source}" target="_blank" rel="noopener" class="clip-source">${source}</a></div><div class="sk-tools"><button data-copy="${esc(c.say+' '+source)}">复制指令</button></div></div>
  <ul>${c.p.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul>
  <p class="sk-note">网页剪藏默认保存 Markdown。本例按指令将指定字段另存为 CSV，可用 Excel 打开。价格以官网为准。</p>
  <details><summary>SKILL.md 全文</summary><pre class="rd-pre">${esc(s.body)}</pre></details></div>`
@@ -2474,7 +2477,7 @@ rd.addEventListener('click',e=>{
 })
 
 function openSkill(i){if(i<0||i>=SKILLS.length)return;const s=SKILLS[i];
- showReader('skill',i,{bt:`AI SKILLS · ${no2(i)} / ${SKILLS.length}`,meta:s.id,title:s.t,sum:s.d,links:`<button class="rl pri" type="button" data-skcopy="${i}">复制 Skill</button><a class="rl" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub SKILL.md ↗</a>`,html:s.id==='web-clipper'?showWebClipper(s):`<p class="lead">触发示例：“${esc(s.tr)}”</p><pre class="rd-pre">${esc(s.body)}</pre>`,unit:'个 Skill',prev:SKILLS[i-1]&&SKILLS[i-1].t,next:SKILLS[i+1]&&SKILLS[i+1].t,hash:'skill-'+s.id});}
+ showReader('skill',i,{bt:`AI SKILLS · ${no2(i)} / ${SKILLS.length}`,meta:s.id,title:s.t,sum:s.d,links:`<button class="rl pri" type="button" data-skcopy="${i}">复制 Skill</button><a class="rl" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub SKILL.md ↗</a>`,html:s.id==='web-clipper'?showWebClipper(s):s.id==='brainstorm'&&window.showBrainstorm?showBrainstorm(s):`<p class="lead">触发示例：“${esc(s.tr)}”</p><pre class="rd-pre">${esc(s.body)}</pre>`,unit:'个 Skill',prev:SKILLS[i-1]&&SKILLS[i-1].t,next:SKILLS[i+1]&&SKILLS[i+1].t,hash:'skill-'+s.id});}
 function openPrompt(i){if(i<0||i>=PROMPTS.length)return;const p=PROMPTS[i];
  showReader('prompt',i,{bt:`PROMPT · ${no2(i)} / ${PROMPTS.length}`,meta:p.c,title:p.t,sum:p.d,links:`<button class="rl pri" type="button" data-pcopy="${i}">复制 Prompt</button>`,html:(p.b.includes('{{')?'<p class="lead">{{ }} 中的内容替换为你的信息。</p>':'')+`<pre class="rd-pre">${esc(p.b)}</pre>`,unit:'条',prev:PROMPTS[i-1]&&PROMPTS[i-1].t,next:PROMPTS[i+1]&&PROMPTS[i+1].t,hash:'prompt-'+i});}
 function closePost(){if(rdI<0)return;const last=rdI,kind=rdKind;rdI=-1;rd.classList.remove('open');root.classList.remove('rd-lock');if(lenis)lenis.start();

@@ -1,0 +1,55 @@
+/* Skill 详情页案例：头脑风暴 + 网页剪藏共用「从上到下」的版式。颜色变量来自 index.html */
+/* Brainstorm dialog：手写脑图 → 对 AI 说 → 聊天窗口 → 方案，从上到下 */
+.bs-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:58px;margin:24px 0 24px}
+.bs-side{position:relative}
+.bs-tag{font-size:19px;font-weight:650;margin-bottom:12px;line-height:1.4}
+.bs-tag small{font-size:15px;font-weight:400;color:var(--quiet);margin-left:10px}
+.bs-side+.bs-side:before{content:'↓';position:absolute;left:50%;top:-46px;margin-left:-17px;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;text-align:center;font:22px/34px Arial}
+/* 脑图 */
+.bs-map{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fffdf8;padding:14px}
+.bs-map svg{display:block;width:100%;height:auto;font-family:"Long Cang","Kaiti SC","STKaiti","KaiTi",cursive}
+.bs-map .bs-tall{display:none}
+.bs-map text{text-anchor:middle;dominant-baseline:central}
+/* 聊天窗口：通用 AI 对话样式 */
+.bs-win{flex:auto;display:flex;flex-direction:column;border:1px solid #dcdcdf;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 14px 34px -14px #1f0e1733;color:#202124;font-size:15px;line-height:1.6}
+.bs-bar0{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid #ececee;background:#f8f8f9;font-size:14px;color:#5d5d63}
+.bs-bar0 i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bs-bar0 i+i{background:#febc2e}.bs-bar0 i+i+i{background:#28c840}
+.bs-bar0 span{margin:auto;padding-right:47px}
+.bs-log{flex:auto;padding:18px 18px 8px;display:flex;flex-direction:column;gap:15px}
+.bs-u{align-self:flex-end;max-width:84%;background:#ededf0;border-radius:18px 18px 5px 18px;padding:8px 15px}
+.bs-a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px}
+.bs-a>i{width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#ff7fb1,#d81b60);color:#fff;font:700 12px/30px Arial;text-align:center}
+.bs-a ol{list-style:none;padding:0;margin:7px 0 6px;display:grid;gap:5px}
+.sk-case .bs-a ol li{border:0;padding:0;font-size:15px;line-height:1.55}
+.sk-case .bs-a ol li:before{display:none}
+.bs-a ol b{font-weight:650}
+.bs-opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.bs-opt>*{border:1px solid #d5d5da;border-radius:11px;padding:6px 13px;font-size:14px;line-height:1.5;background:#fff;color:#3a3a40}
+.bs-opt button{min-height:40px}.bs-opt button:hover{border-color:#d81b60}
+.bs-opt .on,.bs-opt [aria-pressed=true]{border-color:#d81b60;background:#fff0f5;color:#ad114e;font-weight:600}
+.bs-opt [aria-pressed=true]:before,.bs-opt .on:before{content:'✓ '}
+.bs-in{margin:8px 16px 16px;border:1px solid #d5d5da;border-radius:22px;padding:9px 9px 9px 18px;display:flex;align-items:center;justify-content:space-between;color:#75757c;font-size:14px}
+.bs-in i{width:30px;height:30px;border-radius:50%;background:#202124;color:#fff;font:17px/30px Arial;text-align:center}
+/* 用之后：方案 + 功能示意 */
+.bs-out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;background:var(--blush);border-radius:16px;padding:30px 36px 34px;align-items:center}
+.bs-lb{font-size:15px;color:var(--quiet);margin-bottom:12px}
+.bs-plan h4{font-size:30px;line-height:1.3;color:var(--accent);margin-bottom:20px}
+.bs-plan dl{display:grid;gap:15px}
+.bs-plan dt{font-size:14px;color:var(--quiet);line-height:1.4}
+.bs-plan dd{font-size:17px;line-height:1.55;font-weight:550;margin:2px 0 0}
+.bs-plan dt:not(:first-child){border-top:1px solid #f1cfdc;padding-top:14px}
+.bs-plan dl{gap:0}.bs-plan dd{padding-bottom:14px}
+.bs-card2{background:#fff;border-radius:18px;padding:24px 26px 12px;box-shadow:0 16px 34px -18px #b50d5155}
+.bs-card2>strong{display:block;font-size:19px;margin-bottom:8px}
+.bs-f{display:grid;grid-template-columns:46px minmax(0,1fr);gap:15px;align-items:center;padding:14px 0;border-top:1px solid #f3e4ea;font-size:17px;font-weight:650;line-height:1.4}
+.bs-f i{width:46px;height:46px;border-radius:13px;background:var(--blush);font-style:normal;font-size:23px;line-height:46px;text-align:center}
+.bs-f small{display:block;font-size:14px;font-weight:400;color:var(--quiet);margin-top:2px}
+.bs-log,.bs-in{width:100%;max-width:860px;margin-inline:auto}
+.bs-in{width:calc(100% - 36px);max-width:824px}
+@media(max-width:560px){.bs-map{padding:8px 0}.bs-map .bs-wide{display:none}.bs-map .bs-tall{display:block}.bs-tag small{display:block;margin:2px 0 0}.bs-log{padding:16px 13px 6px}.bs-out{grid-template-columns:minmax(0,1fr);padding:22px 16px 26px;gap:30px}.bs-plan h4{font-size:26px}}
+/* 网页剪藏：截图放宽，裁掉底部空白；点图放大时恢复完整截图 */
+.clip-case .bs-flow .sk-example{margin:0}
+.clip-case .sk-example:not(.sk-large) .sk-window{aspect-ratio:1440/690}
+.bs-flow .clip-file :is(td,th){padding:12px 18px;font-size:16px}
+.bs-flow .clip-note{padding:13px 18px;font-size:14px}
+@media(max-width:560px){.bs-flow .clip-file :is(td,th){padding:10px 6px;font-size:clamp(12px,3.55vw,15px)}.bs-flow .clip-note{padding:11px 10px;font-size:12px}}

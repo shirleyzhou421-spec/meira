@@ -446,11 +446,11 @@ html.rd-lock{overflow:hidden}
 #gallery button{cursor:pointer;color:inherit;border:0;background:none;padding:0}
 #vcTurn,.gbar{width:min(80%,110vh,1140px);margin:auto;position:relative}
 #vcTurn{touch-action:pan-y}
-.glabel,.gbar,.gstep{display:flex;align-items:center;gap:10px}
+.glabel,.gbar{display:flex;align-items:center;gap:10px}
 .mlab,.gpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.mlab{margin-bottom:10px;align-items:center}
+.mlab{margin-bottom:10px}
 .glabel{font-size:14px;font-weight:600}
-.glabel small,.gbar small,.gstep{font:12px var(--sans);font-variant-numeric:tabular-nums;color:var(--grey)}
+.glabel small,.gbar small{font:12px var(--sans);font-variant-numeric:tabular-nums;color:var(--grey)}
 .glabel b{color:var(--pink);font-weight:600}
 .gpic{display:block;position:relative;overflow:hidden;aspect-ratio:1.5;border-radius:4px}
 .gpic img{display:block;position:absolute;left:0;width:100%;height:100%;object-fit:cover;object-position:top;top:0}
@@ -477,9 +477,8 @@ html.rd-lock{overflow:hidden}
 .gpair .gpic{border-radius:6px;background:#f5edf1}
 #gallery .gpair button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .mcap{display:none}
-.gtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ggrp{display:flex;gap:6px}
-#gallery .ggrp button{font-size:12px;font-weight:500;line-height:1;padding:8px 12px;border:1px solid #42142a33;border-radius:99px;background:#fff;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.ggrp{display:flex;gap:8px}
+#gallery .ggrp button{min-height:42px;font-size:14px;font-weight:500;line-height:1;white-space:nowrap;padding:0 20px;border:1px solid #42142a33;border-radius:99px;background:#fff;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
 #gallery .ggrp button:hover{border-color:var(--pink);color:var(--pink)}
 #gallery .ggrp button[data-empty]{border-style:dashed;color:var(--grey)}
 #gallery .ggrp button[aria-pressed=true]{border-style:solid;background:var(--pink);border-color:var(--pink);color:#fff}
@@ -489,9 +488,8 @@ html.rd-lock{overflow:hidden}
 #gallery .gnav:hover{background:var(--ink);color:#fff}
 .gbar{display:grid;grid-template-columns:1fr auto 1fr;margin-top:18px;padding:16px 0}
 .gbar h3{font-size:clamp(18px,1.7vw,26px);line-height:1.3;margin:0}
-#gallery .gstep button{width:42px;height:42px;border:1px solid #42142a40;border-radius:50%;font-size:20px;color:var(--ink)}
 #gallery #gcopy{justify-self:end;min-width:132px;min-height:46px;border-radius:40px;padding:0 22px;transition:background .25s;background:var(--ink);color:white;font-size:14px;font-weight:600}
-#gallery #gcopy:hover,#gallery #gcopy.ok,#gallery .gstep button:hover{background:var(--pink);color:white}
+#gallery #gcopy:hover,#gallery #gcopy.ok{background:var(--pink);color:white}
 .gstrip{display:flex;position:relative;gap:12px;overflow-x:auto;padding:8px 5px;scrollbar-width:thin;scrollbar-color:#e4bdcc transparent}
 .gstrip button{flex:0 0 calc((100% - 84px)/8);min-width:0;text-align:left;border-radius:3px}
 .gstrip button .gpic{outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s}
@@ -504,14 +502,17 @@ html.rd-lock{overflow:hidden}
 @media(max-width:800px){
 #vcTurn,.gbar{width:100%}
 #vcTurn{max-width:480px}
-.mlab .glabel,.gbar small,#gallery .gnav{display:none}
-.mlab{display:block;margin-bottom:12px}
-.ggrp{width:100%}
-#gallery .ggrp button{flex:1;white-space:nowrap;padding:12px 0;font-size:13px}
+.mlab,.gbar small{display:none}
+#gallery .gnav{top:0;margin:0;width:40px;height:40px;font-size:19px}
+#gallery .gnav.gp{left:auto;right:48px}
+#gallery .gnav.gn{right:0}
+.gpair button:first-child .mcap{line-height:40px}
+.ggrp{order:-1;grid-column:1/-1;width:100%}
+#gallery .ggrp button{flex:1;padding:0}
 .gpair{grid-template-columns:1fr;gap:12px}
 .mcap{display:block;margin-bottom:6px;font-size:13px;font-weight:600;text-align:left}
 .gbar{grid-template-columns:1fr auto;margin-top:10px;padding:10px 0}
-#gallery #gcopy{grid-column:1/-1;width:100%}
+#gallery #gcopy{min-width:120px}
 .gstrip button{flex-basis:29%}
 }
 /* ===== Vibe Coding · 程序坞 ===== */
@@ -942,10 +943,10 @@ html.rd-lock{overflow:hidden}
 </div>
 <div class="tpanel" id="tp-style" role="tabpanel" aria-labelledby="tab-style" hidden>
 <div id="gallery">
-<div id="vcTurn"><div class="mlab"><span class="glabel"><b>01</b>原始照片<small>Before</small></span><div class="gtop"><span class="glabel"><b>02</b>风格转写<small>After</small></span><span class="ggrp" role="group" aria-label="示例分组"></span></div></div><div class="gview"></div><button class="gnav gp" type="button" aria-label="上一种风格">←</button><button class="gnav gn" type="button" aria-label="下一种风格">→</button></div>
+<div id="vcTurn"><div class="mlab"><span class="glabel"><b>01</b>原始照片<small>Before</small></span><span class="glabel"><b>02</b>风格转写<small>After</small></span></div><div class="gview"></div><button class="gnav gp" type="button" aria-label="上一种风格">←</button><button class="gnav gn" type="button" aria-label="下一种风格">→</button></div>
 <div class="gbar">
 <div aria-live="polite" id="gname"></div>
-<div class="gstep"><button id="gprev" aria-label="上一种风格">←</button><span id="gcount"></span><button id="gnext" aria-label="下一种风格">→</button></div>
+<div class="ggrp" role="group" aria-label="示例分组"></div>
 <button id="gcopy" type="button">复制提示词</button>
 </div>
 <div id="gcredit"></div>
@@ -1906,7 +1907,7 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
  const stage=$('#vcTurn'),strip=$('.gstrip'),total=STYLES.length;
  let current=0,start=null,dragged=false;
  const num=i=>String(i+1).padStart(2,'0');
- const view=$('.gview',stage),grp=$('.ggrp',stage);let turnId=0;
+ const view=$('.gview',stage),grp=$('#gallery .ggrp');let turnId=0;
  grp.innerHTML=Array.from({length:GROUPS},(_,k)=>`<button type="button" data-gp="${k}">第 ${k+1} 组</button>`).join('');
  function srcOf(i,n,j){const p=stylePairAt(STYLES[i],n);return j?(p.full||p.after):(p.before||p.full);}
  function pic(i,n,j,mini){
@@ -1942,16 +1943,13 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   $('#gname').innerHTML=`<h3>${esc(x.name)}</h3><small>${esc(x.en)}</small>`;
   $$('button',grp).forEach((b,k)=>{b.setAttribute('aria-pressed',String(k===n));b.toggleAttribute('data-empty',!!stylePairAt(x,k).empty);});
   $('#gcredit').innerHTML=svCredit(x,n);
-  $('#gcount').textContent=num(current)+' / '+total;
   $('#gallery').style.setProperty('--glow',['#ffddc6','#d6eaff','#ffedc8','#ffe0e9'][current%4]);
   Array.from(strip.children).forEach((b,k)=>b.setAttribute('aria-current',String(k===current)));
   const tile=strip.children[current];
   strip.scrollTo({left:tile.offsetLeft+(tile.offsetWidth-strip.clientWidth)/2,behavior:RM?'instant':'smooth'});
  }
  strip.onclick=e=>{const b=e.target.closest('[data-index]');if(b)select(+b.dataset.index)};
- $('#gprev').onclick=()=>select(current-1);
  grp.onclick=e=>{const b=e.target.closest('[data-gp]');if(b)setStylePair(current,+b.dataset.gp);};
- $('#gnext').onclick=()=>select(current+1);
  $('#gcopy').onclick=e=>copy(stylePrompt(current,svPair[current]||0),e.currentTarget);
  stage.onclick=e=>{if(dragged&&e.detail)return;const g=e.target.closest('.gnav');if(g){const d=g.classList.contains('gn')?1:-1;select(current+d);}else if(e.target.closest('[data-view]'))openStyle(current)};
  stage.addEventListener('sync-poster',e=>{if(current===e.detail.i)select(current,e.detail.n)});

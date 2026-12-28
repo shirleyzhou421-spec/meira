@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<title>Meira</title>
+<rect width="64" height="64" rx="17" fill="#ff3484"/>
+<path d="M15 23 9 47C13 31 21 22 27 22Q33 22 30 32L26 47C31 31 39 24 44 24Q51 24 47 35L45 42Q42 52 55 43" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="white" d="M46 2Q47 9 54 10Q47 11 46 18Q45 11 38 10Q45 9 46 2"/>
+</svg>

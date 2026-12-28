@@ -1004,6 +1004,67 @@ html.rd-lock{overflow:hidden}
 .hero .hl{font-size:clamp(25px,8vw,48px);padding-bottom:6vh}
 .hero .spacer{flex:1 0 150px}
 }
+#intro{padding-block:clamp(48px,8vh,100px);isolation:isolate}
+#intro .cols{opacity:.33;z-index:-1}
+.belief{max-width:1200px;margin:auto;position:relative;color:var(--ink);font-family:var(--sans)}
+.bh,.bh>div{display:flex;align-items:center}
+.bh{justify-content:space-between;border-bottom:1px solid var(--line);font-weight:650;font-size:19px;letter-spacing:-.035em}
+.bh span{font-size:26px;color:var(--pink);margin-right:10px}
+.switches{gap:26px}
+.switches button{position:relative;font-size:16px;color:#7c6872;font-weight:500;height:56px;min-width:50px}
+.switches button::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--pink);transform:scaleX(0);transition:transform .2s}
+.switches button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.switches button[aria-pressed=true]::after{transform:scaleX(1)}
+.switches button:hover{color:#bf195b}
+.pair{display:grid;grid-template-columns:49% 51%;align-items:center;padding:clamp(22px,4vh,48px) 0}
+.visual{height:clamp(310px,30vw,420px);background:radial-gradient(closest-side,#ffe0ed7a,transparent)}
+.visual canvas{display:block;width:100%;height:100%}
+.statements>div{padding-left:7%}
+.statements h2{font-size:clamp(38px,4.6vw,66px);line-height:1.27;letter-spacing:-.05em;margin:0 0 23px}
+.statements em{color:#ea2674;font-style:normal;margin-right:.06em;position:relative;white-space:nowrap}
+.statements em svg{position:absolute;bottom:-.1em;left:-.03em;width:105%;height:.18em;overflow:visible}
+.statements p{color:#59434f;font-size:clamp(16px,1.36vw,19px);line-height:1.82;text-wrap:pretty;max-width:27em}
+.statements p+p{margin-top:10px}
+.expertise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:26px}
+.expertise article{padding:0 8%;border-left:1px solid var(--line)}
+.expertise article:first-child{border:0;padding-left:0}
+.expertise article:last-child{padding-right:0}
+.expertise h3{font-size:clamp(19px,1.9vw,26px);letter-spacing:-.035em}
+.expertise small{color:#af205a;font-size:13px;display:block;margin:5px 0 12px}
+.expertise p{font-size:15px;line-height:1.75;color:#6e5965;max-width:23em;text-wrap:pretty}
+@media(max-width:820px){
+#intro{padding:32px 5vw}
+.belief{max-width:540px}
+.bh{font-size:15px}.bh span{font-size:19px;margin-right:5px}
+.switches{gap:5px}.switches button{min-width:42px;font-size:14px;height:48px}
+.pair{display:block;padding:8px 0 26px}
+.visual{height:clamp(172px,56vw,260px)}
+.statements>div{padding:10px 0 0}
+.statements h2{font-size:clamp(32px,9vw,46px);margin-bottom:14px}
+.statements p{font-size:15px;line-height:1.76;max-width:none}
+.expertise{display:block;padding-top:2px}
+.expertise article,.expertise article:first-child{border:none;padding:16px 0}
+.expertise article+article{border-top:1px solid var(--line)}
+.expertise h3,.expertise small{display:inline-block}
+.expertise h3{font-size:18px;margin-right:12px}
+.expertise small{font-size:12px;margin:0}
+.expertise p{font-size:14px;margin-top:6px;max-width:none}
+}
+#intro .statements{display:grid}
+#intro .statements>div{grid-area:1/1}
+#intro .measure{visibility:hidden;pointer-events:none;user-select:none}
+#intro .switches .cycle{min-width:34px;display:grid;place-items:center}
+.cycle:not(.paused) path:last-child,.cycle.paused path:first-child{display:none}
+
+#intro .visual{position:relative;padding-bottom:18px;box-sizing:border-box}
+#intro .markers{display:flex;gap:6px;justify-content:center;position:absolute;bottom:5px;left:0;right:0}
+#intro .markers span{width:15px;height:4px;border-radius:4px;overflow:hidden;background:#ffdaea}
+#intro .markers .current{width:30px;background:#ff78af}
+#intro .markers .elapsed{display:block;height:100%;background:#ee176c;transform-origin:left}
+#intro:has(.cycle.paused) .markers .current{background:#ee176c}
+@media(prefers-reduced-motion:no-preference){#intro .markers span{transition:width .28s,background .28s}}
+@media(max-width:365px){.bh{font-size:13px}.switches{gap:0}.switches button{min-width:38px}}
+@media(prefers-reduced-motion:reduce){.switches button::after{transition:none}}
 </style>
 <style>
 </style>
@@ -1055,18 +1116,22 @@ html.rd-lock{overflow:hidden}
 </section>
 
 <section class="sec" id="intro" data-nav="home" aria-label="理念与能力">
-<div class="quotes" data-rv>
-<span class="qlab" lang="en">What I believe</span>
-<p class="q">好的 AI 产品，不在于模型更聪明，而在于<mark>边界</mark>更清晰。</p>
-<p class="q">把一线经验沉淀为可复用的<mark>方法</mark>，再迁移到新的场景。</p>
-<p class="q">设计出身，让我始终从<mark>人</mark>出发，去重塑传统的业务流程。</p>
-</div>
-<div class="feats" data-rv>
-<article class="feat"><h3 lang="en">Agent &amp; Workflow</h3><small>智能体与工作流</small><p>确定的交给规则，理解交给模型，高风险交给人。</p></article>
-<article class="feat"><h3 lang="en">Model craft</h3><small>微调 · 评测 · 部署</small><p>微调、评测、部署，用数据驱动每一次迭代。</p></article>
-<article class="feat"><h3 lang="en">Full cycle</h3><small>产品全流程</small><p>从调研、PRD 到上线迭代，和团队一起落地。</p></article>
-</div>
-</section>
+<div class="belief">
+<header class="bh"><div><span>✦</span> What I believe</div>
+<div class="switches" role="group" aria-label="选择理念"><button data-idea="0" aria-pressed="true">边界</button><button data-idea="1" aria-pressed="false">方法</button><button data-idea="2" aria-pressed="false">人</button><button class="cycle" aria-label="暂停自动切换"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path d="M4 2L14 8 4 14Z"/></svg></button></div></header>
+<div class="pair">
+<div class="visual" aria-hidden="true"><canvas></canvas><div class="markers"><span></span><span></span><span></span></div></div>
+<div class="message" aria-live="off" aria-atomic="true">
+<h2>好的 AI 产品，<br><em>边界</em>要清晰。</h2>
+<p>做 AI 产品时，我会先问，哪些事可以自动完成，哪些决定必须留给人？</p>
+<p>拿退款来说，规则核对订单，AI 读懂诉求。遇到大额退款，最终确认的人是审核员。</p>
+</div></div>
+<div class="expertise">
+<article><h3>Agent &amp; Workflow</h3><small>智能体与工作流</small><p>拆解任务，明确每一步由谁处理，什么时候需要人工接手。</p></article>
+<article><h3>Model craft</h3><small>微调 · 评测 · 部署</small><p>用真实业务中的错例做评测，验证模型更新后，老问题有没有解决。</p></article>
+<article><h3>Full cycle</h3><small>产品全流程</small><p>从用户访谈、写需求到上线复盘，和团队一起把产品做出来。</p></article>
+</div></div></section>
+
 
 <section class="sec" id="vibecoding" aria-labelledby="h-vc">
 <div class="sh" data-rv>
@@ -2898,5 +2963,115 @@ window.__meira=GLX;
 if(location.hash.length>1)setTimeout(hashPost,700);
 }
 </script>
-</body>
+<script>;(()=>{
+const el=document.querySelector('#intro'),q=s=>el.querySelector(s),all=s=>[...el.querySelectorAll(s)]
+const chapters=[
+['好的 AI 产品，','边界','要清晰。','做 AI 产品时，我会先问，哪些事可以自动完成，哪些决定必须留给人？','拿退款来说，规则核对订单，AI 读懂诉求。遇到大额退款，最后一步由审核员确认。'],
+['换个场景，','方法','还能用。','我习惯把一线经验写成一个能反复追问的问题。比如，用户看完这条回复，能决定下一步怎么做吗？','问包裹明天能不能到，或是退款周五能不能到账，用户需要的都是时间。只说“处理中”还不够。'],
+['设计产品，','从人','出发。','设计出身的我，习惯先看人怎么工作，再决定 AI 该出现在哪一步。','比如客服交班，接手的人最想知道上一班答应了什么。与其再读一遍长摘要，不如直接列出承诺和期限。']]
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let idx=0,weights=[1,0,0],frame,w,h
+function render(i){
+ idx=i
+ const [a,b,c,d,e]=chapters[i]
+ all('[data-idea]').forEach((btn,n)=>btn.setAttribute('aria-pressed',String(n===i)))
+ q('.message h2').innerHTML=a+'<br><em>'+b+'<svg aria-hidden="true" viewBox="0 0 120 14" preserveAspectRatio="none"><path d="M2 10Q49 0 117 5Q81 5 43 12" fill="none" stroke="#ff76aa" stroke-width="3.2" stroke-linecap="round"/></svg></em>'+c
+ all('.message p').forEach((p,n)=>p.textContent=n?e:d)
+}
+render(0)
+const canvas=q('canvas'),ctx=canvas.getContext('2d'),TAU=Math.PI*2,x=0,y=0,phase=.25
+function resize(){w=canvas.clientWidth;h=canvas.clientHeight;let d=Math.min(devicePixelRatio||1,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);paint()}
+function paint(){
+ ctx.clearRect(0,0,w,h)
+ const s=Math.min(w/2.75,h/2.32),[a,b,c]=weights
+ const angle=-.22*a+.1*b+.13*x+.03*Math.sin(phase);ctx.save();ctx.translate(w/2,h*.49);ctx.scale(s,s)
+ for(let j=0;j<78;j++){
+  const v=j/77,t=v*TAU,co=Math.cos(t+phase),si=Math.sin(t+phase)
+  ctx.beginPath()
+  for(let n=0;n<=160;n++){
+   const u=n/160*TAU,cu=Math.cos(u),su=Math.sin(u)
+   const r=.685+.26*Math.cos(2*u+t+phase)+.11*Math.sin(3*u-phase)
+   const rx=(1+.27*co)*cu,ry=.47*Math.sin(2*u)+.265*si+.13*su*co
+   // Smooth heart with a rounded valley and a continuous tangent at the base.
+   const dip=Math.exp(8*(-su-1))
+   const hx=cu*(.94-.27*su)*(.94+.17*co)
+   const hy=(.94*su+.59*dip-.105)*(.94+.15*co)+.115*si
+   const xx=a*rx+b*r*cu+c*hx,yy=a*ry+b*r*su+c*hy
+   const X=xx*Math.cos(angle)-yy*Math.sin(angle)+x*.06*si,Y=xx*Math.sin(angle)+yy*Math.cos(angle)+y*.06*co
+   if(n===0)ctx.moveTo(X,Y);else ctx.lineTo(X,Y)
+  }
+  ctx.strokeStyle='hsla('+(328+17*Math.sin(t+phase))+',98%,'+(51+22*(.5+.5*co))+'%,.65)'
+  ctx.lineWidth=Math.max(.63,s*.005)/s;ctx.stroke()
+ }
+ ctx.restore()
+}
+function select(i){
+ if(i===idx)return
+ render(i)
+ cancelAnimationFrame(frame)
+ const initial=weights.slice(),start=performance.now()
+ if(!reduce.matches)q('.message').animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:260})
+ function step(now){
+ const t=reduce.matches?1:Math.min(1,Math.max(0,(now-start)/560)),p=t*t*(3-2*t)
+ weights=initial.map((v,n)=>v+(Number(n===idx)-v)*p)
+ paint()
+ if(t<1)frame=requestAnimationFrame(step)
+ }
+ step(start)
+}
+const message=q('.message'),tabs=all('[data-idea]'),control=q('.cycle')
+const stack=document.createElement('div')
+stack.className='statements'
+message.replaceWith(stack)
+stack.append(message)
+for(const [first,word,last,lead,example] of chapters){
+ const copy=document.createElement('div')
+ copy.className='measure'
+ copy.setAttribute('aria-hidden','true')
+ copy.innerHTML='<h2>'+first+'<br><em>'+word+'</em>'+last+'</h2><p>'+lead+'</p><p>'+example+'</p>'
+ stack.append(copy)
+}
+let paused=reduce.matches,visible=false,reading=false,timer
+const bar=document.createElement('i')
+bar.className='elapsed'
+function sync(){
+ control.classList.toggle('paused',paused)
+ control.title=paused?'继续自动切换':'暂停自动切换'
+ control.setAttribute('aria-label',control.title)
+ message.setAttribute('aria-live',paused?'polite':'off')
+ if(paused||reading||!visible||document.hidden)timer.pause()
+ else timer.play()
+}
+function reset(){
+ if(timer)timer.cancel()
+ const markers=all('.markers span')
+ markers.forEach((mark,i)=>mark.classList.toggle('current',i===idx))
+ markers[idx].append(bar)
+ timer=bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:4000,fill:'both'})
+ timer.onfinish=()=>{
+  if(paused||reading||!visible||document.hidden)return
+  select((idx+1)%chapters.length)
+  reset()
+ }
+ sync()
+}
+tabs.forEach((button,i)=>button.addEventListener('click',()=>{
+ paused=true
+ message.setAttribute('aria-live','polite')
+ select(i)
+ reset()
+}))
+control.addEventListener('click',()=>{paused=!paused;sync()})
+stack.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!reading){reading=true;sync()}})
+stack.addEventListener('pointerleave',()=>{reading=false;sync()})
+reduce.addEventListener("change",event=>{paused=event.matches;sync()})
+document.addEventListener('visibilitychange',sync)
+reset()
+new IntersectionObserver(([entry])=>{
+ visible=entry.intersectionRatio>=.45
+ sync()
+},{threshold:[0,.45]}).observe(q('.pair'))
+new ResizeObserver(resize).observe(canvas)
+})()
+</script></body>
 </html>

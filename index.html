@@ -992,6 +992,18 @@ html.rd-lock{overflow:hidden}
 }
 .clip-ask .clip-ready{color:var(--accent);font-size:14px;font-weight:550;line-height:1.5;margin-bottom:5px}
 
+
+.nav .wm{display:flex;align-items:center;width:clamp(92px,8.7vw,124px);height:100%;color:#23101a}
+.wm svg{width:100%;height:auto;display:block}
+@media(min-width:821px){:root{--navh:clamp(50px,6.5vh,60px)}.hero .lede{top:max(60px,calc(76 * var(--u)))}}
+@media(max-width:820px){
+:root{--n:calc(100vw / 430);--navh:56px}
+.nav{padding-inline:5vw}.nav .wm{width:92px}
+.hero .frame{padding:78px 5vw 0;min-height:100svh}
+.hero .lede{font-size:clamp(19px,5vw,28px)}
+.hero .hl{font-size:clamp(25px,8vw,48px);padding-bottom:6vh}
+.hero .spacer{flex:1 0 150px}
+}
 </style>
 <style>
 </style>
@@ -1002,7 +1014,13 @@ html.rd-lock{overflow:hidden}
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <header class="nav ent">
-<a class="wm" href="#home">MEIRA</a>
+<a class="wm" href="#home" aria-label="Meira · 返回首页"><svg aria-hidden="true" viewBox="0 0 126 40" fill="currentColor"><g transform="translate(5 0) skewX(-7)">
+<path d="M0 36V7h10l7 17 7-17h10v29h-8V19l-6.9 17h-5L7.5 19v17Z"/>
+<path fill-rule="evenodd" d="M60 27H44q.7 4.4 5.2 4.4 3.3 0 5.4-2.6l5 3q-3.2 5-11 5c-16 0-16.6-24 .1-24Q61 12.8 60 27ZM44 22.6h9q-.3-4.3-4.4-4.3-4 0-4.6 4.3Z"/>
+<path d="M63 14h7.7v22H63zM74 36V14h7.5v4.3q2.4-5.7 9-5v7.6q-8.7-1.2-8.7 7V36Z"/>
+<path fill-rule="evenodd" d="M108 14h7.6v22H108v-2.7q-2.4 3.5-7.2 3.5c-13.2 0-13.2-24 0-24q5 0 7.2 3.6Zm-5 5.5c-6.4 0-6.4 10.8 0 10.8 6.9 0 6.9-10.8 0-10.8Z"/>
+<path fill="#ff3484" d="M67 0Q68 6 74 7Q68 8 67 14Q66 8 60 7Q66 6 67 0"/>
+</g></svg></a>
 <nav class="links" aria-label="主导航">
 <a class="ul" href="#home">Home</a>
 <a class="ul" href="#vibecoding">Vibe Coding</a>
@@ -2717,10 +2735,10 @@ c+=pow(fac,3.)*.72*smoothstep(-.5,.5,dot(n,normalize(vec3(-1.,1.,-1.))));o=vec4(
   const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(g.i),gl.STATIC_DRAW);gl.bindVertexArray(null);
   const b=bounds(g);return{vao,count:g.i.length,yr:[b.mn[1],b.mx[1]]};}
  const OB=[
-  {m:upload(word()),ta:'#fff2f7',tb:'#ff5c9a',pos:[-.1,.7,2],mpos:[0,.4,2],s:1,ms:19/22,be:[0,240,0],re:[0,4,0],af:[0,90,0]},
-  {m:upload(star()),ta:'#ffffff',tb:'#ffd0e1',pos:[-6.9,3.9,1],mpos:[-4.6,3.9,1],s:.82,ms:.62,be:[0,-200,8],re:[0,-14,8],af:[0,360,0]},
-  {m:upload(pill()),ta:'#ffd6e6',tb:'#ff4f8f',pos:[6.3,3.35,0],mpos:[4.7,3.7,0],s:1,ms:.75,be:[0,0,-140],re:[0,0,0],af:[0,0,180]},
-  {m:upload(sphere(.76,64,40)),ta:'#fff7fa',tb:'#ffcfe1',pos:[9.7,-.1,.5],mpos:[5.2,-2.8,.5],s:1,ms:.75,be:[0,0,0],re:[0,0,0],af:[0,0,0]},
+  {m:upload(word()),ta:'#fff2f7',tb:'#ff247f',pos:[-.1,1.65,2],mpos:[0,.4,2],s:1.14,ms:.90,be:[0,240,0],re:[0,4,3],af:[0,90,0]},
+  {m:upload(star()),ta:'#ffffff',tb:'#ffd0e1',pos:[-8.8,4.4,1],mpos:[-4.6,3.9,1],s:.82,ms:.62,be:[0,-200,8],re:[0,-14,8],af:[0,360,0]},
+  {m:upload(pill()),ta:'#ffd6e6',tb:'#ff4f8f',pos:[7.3,4.6,0],mpos:[4.7,3.7,0],s:1,ms:.75,be:[0,0,-140],re:[0,0,0],af:[0,0,180]},
+  {m:upload(sphere(.76,64,40)),ta:'#fff7fa',tb:'#ffcfe1',pos:[10.2,-.4,.5],mpos:[5.2,-2.8,.5],s:1,ms:.75,be:[0,0,0],re:[0,0,0],af:[0,0,0]},
   {m:upload(arrow()),ta:'#ffe8f0',tb:'#ff86b3',pos:[8.9,-2.95,-1],mpos:[3.6,-5.2,-1],s:.58,ms:.46,be:[0,-170,8],re:[0,10,8],af:[0,720,0],tilt:45}
  ];
  OB.forEach(o=>{o.rot=o.be.slice();o.TA=hex(o.ta);o.TB=hex(o.tb);});

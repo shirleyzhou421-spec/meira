@@ -1053,15 +1053,12 @@ html.rd-lock{overflow:hidden}
 #intro .statements{display:grid}
 #intro .statements>div{grid-area:1/1}
 #intro .measure{visibility:hidden;pointer-events:none;user-select:none}
-#intro .switches .cycle{min-width:34px;display:grid;place-items:center}
-.cycle:not(.paused) path:last-child,.cycle.paused path:first-child{display:none}
 
 #intro .visual{position:relative;padding-bottom:18px;box-sizing:border-box}
 #intro .markers{display:flex;gap:6px;justify-content:center;position:absolute;bottom:5px;left:0;right:0}
 #intro .markers span{width:15px;height:4px;border-radius:4px;overflow:hidden;background:#ffdaea}
 #intro .markers .current{width:30px;background:#ff78af}
 #intro .markers .elapsed{display:block;height:100%;background:#ee176c;transform-origin:left}
-#intro:has(.cycle.paused) .markers .current{background:#ee176c}
 @media(prefers-reduced-motion:no-preference){#intro .markers span{transition:width .28s,background .28s}}
 @media(max-width:365px){.bh{font-size:13px}.switches{gap:0}.switches button{min-width:38px}}
 @media(prefers-reduced-motion:reduce){.switches button::after{transition:none}}
@@ -1118,7 +1115,7 @@ html.rd-lock{overflow:hidden}
 <section class="sec" id="intro" data-nav="home" aria-label="理念与能力">
 <div class="belief">
 <header class="bh"><div><span>✦</span> What I believe</div>
-<div class="switches" role="group" aria-label="选择理念"><button data-idea="0" aria-pressed="true">边界</button><button data-idea="1" aria-pressed="false">方法</button><button data-idea="2" aria-pressed="false">人</button><button class="cycle" aria-label="暂停自动切换"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path d="M4 2L14 8 4 14Z"/></svg></button></div></header>
+<div class="switches" role="group" aria-label="选择理念"><button data-idea="0" aria-pressed="true">边界</button><button data-idea="1" aria-pressed="false">方法</button><button data-idea="2" aria-pressed="false">人</button></div></header>
 <div class="pair">
 <div class="visual" aria-hidden="true"><canvas></canvas><div class="markers"><span></span><span></span><span></span></div></div>
 <div class="message" aria-live="off" aria-atomic="true">
@@ -3019,7 +3016,7 @@ function select(i){
  }
  step(start)
 }
-const message=q('.message'),tabs=all('[data-idea]'),control=q('.cycle')
+const message=q('.message'),tabs=all('[data-idea]')
 const stack=document.createElement('div')
 stack.className='statements'
 message.replaceWith(stack)
@@ -3035,9 +3032,6 @@ let paused=reduce.matches,visible=false,reading=false,timer
 const bar=document.createElement('i')
 bar.className='elapsed'
 function sync(){
- control.classList.toggle('paused',paused)
- control.title=paused?'继续自动切换':'暂停自动切换'
- control.setAttribute('aria-label',control.title)
  message.setAttribute('aria-live',paused?'polite':'off')
  if(paused||reading||!visible||document.hidden)timer.pause()
  else timer.play()
@@ -3056,12 +3050,10 @@ function reset(){
  sync()
 }
 tabs.forEach((button,i)=>button.addEventListener('click',()=>{
- paused=true
  message.setAttribute('aria-live','polite')
  select(i)
  reset()
 }))
-control.addEventListener('click',()=>{paused=!paused;sync()})
 stack.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!reading){reading=true;sync()}})
 stack.addEventListener('pointerleave',()=>{reading=false;sync()})
 reduce.addEventListener("change",event=>{paused=event.matches;sync()})

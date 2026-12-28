@@ -104,11 +104,13 @@ const ART=[
  pic(120,'<g class="xo"><path d="M20 10h104v72H76l-24 26V82H20Z" fill="#ffd21f"/><path d="M122 56h68v44h-14v16l-18-16h-36Z" fill="#fff"/></g><text x="72" y="70" text-anchor="middle" fill="#111" font-size="66" font-weight="900" font-family="Archivo,Arial Black,sans-serif">?</text><path d="M134 72h44M134 86h26" stroke="#111" stroke-width="6"/>')]
 const vs=(h,a,b)=>[cut(h),scrap(`<s>${a}</s>`,'no',3),scrap(b,'yes',8)]
 const CARD=[[cut('3个习惯'),scrap('AI 更听话','big',5),scrap('会不会用，差在怎么说','tg',2)],vs('说清给谁看','写一份说明','写给爸妈看的说明'),vs('给它个例子','写得活泼一点','照这段话的语气写'),vs('一次一件事','文案、配图、翻译','先把文案写好'),[cut('还有啥'),scrap('好办法？','big',6),scrap('评论区聊聊','tg',4)]]
+const XSTY=[['a','杂志拼贴','linear-gradient(135deg,#ffd21f 50%,#ff4a2e 50%)'],['b','奶油手账','#f6e3c0'],['c','极简黑白','#111'],['d','渐变清新','linear-gradient(135deg,#ffc9de,#bcd3ff)'],['e','信息卡片','#dfe5ee']]
 const card=(h,i,c)=>`<div class="${c} xc${i}" data-k="${i}"><div class="xc">${h[0]}<i class="xp a"></i><i class="xp b"></i>${ART[i]}${h[1]}${h[2]}</div></div>`
 // 信息图
 const INFO=[['上个月有 1000 人打开了我们的 AI 修图 App，600 人传了照片，300 人修完了图，可最后只有 90 人保存下来。',0],['我们去问没保存的人，他们大多说“修得太假，不像我了”。',1],['大家讨论了很久，也提了不少想法。'],['下个版本先做「自然」模式，再把等待时间缩短。',2]]
-const IL=['每一步还剩多少人','为什么不保存','下一步：自然模式、缩短等待']
-const BAR=[['打开 App',1000],['传了照片',600],['修完了图',300],['保存下来',90]]
+const IL=['修完图，多少人保存','为什么不保存','下一步：自然模式、缩短等待']
+const FACE=i=>{const[h,c,b]=[['#3b2417','#ffd9bd','#ffd34d'],['#1d1147','#f3b98f','#7fd8c4'],['#8a4a1f','#ffe0c9','#ff9fc0'],['#2a1d4d','#e9d9f7'],['#3a2d62','#efe2f8'],['#2a1d4d','#e4d3f4'],['#46397a','#efe2f8'],['#2a1d4d','#e9d9f7'],['#3a2d62','#e4d3f4'],['#46397a','#efe2f8']][i],y=i<3,L=i%2
+ return`<div class="${y?'y':''}"><svg viewBox="0 0 80 68" aria-hidden="true"><rect width="80" height="68" rx="9" fill="${b||'#d9cff8'}"/>${L?`<path d="M20 58V32a20 20 0 0 1 40 0v26Z" fill="${h}"/>`:''}<path d="M14 68q2-18 26-18t26 18Z" fill="${y?'#fff':'#b9a9ee'}"/><path d="M34 42h12v10q-6 5-12 0Z" fill="${c}"/><circle cx="40" cy="32" r="14.5" fill="${c}"/><path d="${L?'M25 31q2-15 15-15t15 15q-9-1-15-8-5 7-15 8Z':'M25 30q-2-17 15-17t15 17l-4-7q-12 2-20-2Z'}" fill="${h}"/><circle cx="34.5" cy="34" r="1.7" fill="${h}"/><circle cx="45.5" cy="34" r="1.7" fill="${h}"/><path d="${y?'M35 39q5 5 10 0':'M35 41q5-4 10 0'}" stroke="${h}" stroke-width="2" fill="none" stroke-linecap="round"/></svg><i>${y?'✓':'✕'}</i></div>`}
 const DEMO={
  'web-clipper':{cls:'sd-clip',h:'竞品定价页，<span>一句话变成 Excel 表格</span>',p:'场景：AI 产品经理做竞品分析，要把飞书 5 个版本的报价整理成表。',side:'从网页到表格，4 步',
   say:'帮我把飞书各版本的价格和人数上限，整理成一张 Excel 能打开的表。',link:'https://www.feishu.cn/service?tab=enterprise',chip:'已附上网页链接',
@@ -133,9 +135,9 @@ const DEMO={
    return[[900,row(1)],[1900,row(0)],[2900,row(2)],[3900,row(3)],[4900,row(4)],[5900,()=>{pick(p,-1);q.classList.add('in')}],[6900,()=>p.point('.sd-opt span',q)],[7700,()=>{p.tap();$('.sd-opt span',q).classList.add('on')}],[8500,()=>{q.classList.remove('in');row(5)()}]]}},
  'magazine-deck':{cls:'sd-mag sd-w',h:'一大段文字，<span>一句话变成杂志风 PPT</span>',p:'场景：AI 产品经理要向老板汇报「AI 客服」试运行结果，手上只有一大段文字。',side:'从一段文字到 PPT，4 步',
   say:'帮我把这份汇报做成 5 页杂志风 PPT，老板只有 5 分钟。',chip:'已附上汇报文字',note:'成品是网页，打开就能放映，也能存成 PDF。',
-  steps:[['手上只有一大段字','重点都埋在里面',4400],['对 AI 说一句话','说清几页、讲给谁',4900],['先定内容，再选风格','每页一句话，你来改',12400],['得到杂志风 PPT','点圆点，换个颜色',9000]],
+  steps:[['手上只有一大段字','重点都埋在里面',4400],['对 AI 说一句话','说清几页、讲给谁',4900],['先定内容，再选风格','每页一句话，你来改',11900],['得到杂志风 PPT','点圆点，换个颜色',9000]],
   from:doc('汇报文字','AI 客服试运行汇报',MAG),
-  to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('先定每页讲哪句话：'+list(LINE))}${me('第 4 页，直接用用户的原话')}${ai('改好了。想要哪种风格？'+opt(['北欧晨雾','午夜画廊','象牙编辑部','胶片暖调']))}${me('都太正经了，要时尚、前卫一点')}${ai('好，那就大字配亮色。')}</div>
+  to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('先定每页讲哪句话：'+list(LINE))}${me('第 4 页，直接用用户的原话')}${ai('改好了。想要哪种风格？'+opt(['时尚前卫','象牙编辑部','午夜画廊','北欧晨雾','胶片暖调']))}</div>
    <div class="sd-fin sd-deck"><div class="sd-view">${PAGE.map((h,i)=>slide(h,i,'sd-sl')).join('')}</div><div class="sd-ths">${PAGE.map((h,i)=>slide(h,i,'sd-th')).join('')}</div>${dotsOf([['a','#d6ff3f','荧光黄'],['b','#4350ff','电光蓝'],['c','#ff5a26','亮橙']],'换个颜色')}</div></div>`,
   set(p,s){p.st.dataset.th='a';reset(p,s,'AI 客服汇报','✓ 5 页，做好了');fix(p,s,LINE,3,'“像在跟机器吵架”')},
   play(p,s){
@@ -143,7 +145,7 @@ const DEMO={
    if(s===3)return flip(p,[1,2,3,4,0],1500)
    if(s!==2)return[]
    const t=talk(p)
-   return[[600,t.show(0)],...LINE.map((l,i)=>[1100+i*850,t.line(i)]),[5700,t.show(1)],[6900,t.edit(3,'“像在跟机器吵架”')],[8200,t.show(2)],[9900,t.show(3)],[11000,t.show(4)]]}},
+   return[[600,t.show(0)],...LINE.map((l,i)=>[1100+i*850,t.line(i)]),[5700,t.show(1)],[6900,t.edit(3,'“像在跟机器吵架”')],[8200,t.show(2)],[9500,t.aim(2)],[10400,t.hit(2)]]}},
  'web-slides':{cls:'sd-web sd-w',h:'旧 PPT，<span>一句话变成会动的网页</span>',p:'场景：AI 产品经理要给学校演示「AI 批改作文」，可手上的 PPT 又旧又死板。',side:'从旧 PPT 到网页，4 步',
   say:'把这份旧 PPT 改成网页版，要给学校老师演示。',chip:'已附上 旧版介绍.pptx',note:'成品是一个网页文件，用浏览器打开就能放映，不能用 PowerPoint 编辑。',
   steps:[['手上有份旧 PPT','字多、呆板，没人想看',3800],['对 AI 说一句话','把旧文件丢给它',4700],['先看 3 种样子','不用形容，挑一个就行',8600],['得到会动的网页','数字会滚动，点了能翻页',9600]],
@@ -171,28 +173,28 @@ const DEMO={
    const t=talk(p),b=$$('.sd-txt [data-bad]',p.st)
    return[[600,t.show(0)],...b.map((n,i)=>[1200+i*1000,()=>{t.line(i,-1)();n.classList.add('bad')}]),[5500,t.show(1)],[7800,t.show(2)],[9600,t.show(3)]]}},
  'xhs-cards':{cls:'sd-xhs sd-w',h:'一段随手笔记，<span>一句话变成小红书图文</span>',p:'场景：AI 产品经理想把自己用 AI 的心得发到小红书，但只有几行笔记。',side:'从笔记到图文，4 步',
-  say:'帮我把这段笔记做成一组小红书图片，配好文案。',chip:'已附上笔记',note:'图片用的是这个 Skill 自带的「杂志拼贴」风格。发布前自己再看一遍。',
-  steps:[['手上只有几行笔记','想发，又不会做图',3600],['对 AI 说一句话','把笔记丢给它',4700],['拆成 5 张，你来挑','封面和风格你说了算',12200],['图片和文案都有了','点小图，看每一张',9000]],
+  say:'帮我把这段笔记做成一组小红书图片，配好文案。',chip:'已附上笔记',note:'5 种都是这个 Skill 自带的风格。发布前自己再看一遍。',
+  steps:[['手上只有几行笔记','想发，又不会做图',3600],['对 AI 说一句话','把笔记丢给它',4700],['拆成 5 张，你来挑','封面和风格你说了算',12200],['图片和文案都有了','5 种风格，点一下就换',13400]],
   from:doc('我的笔记','和 AI 说话的小习惯',XHS),
-  to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('拆成 5 张，一张只讲一件事：'+list(XL))}${ai('封面用哪句？'+opt(['3 个习惯，AI 更听话','AI 总答偏？改这 3 处']))}${ai('想要哪种风格？'+opt([sw('linear-gradient(135deg,#ffd21f 50%,#ff4a2e 50%)','杂志拼贴'),sw('#fbf1dc','奶油手账'),sw('#111','极简黑白')]))}</div>
-   <div class="sd-fin xh"><div class="xh-v">${CARD.map((h,i)=>card(h,i,'sd-sl')).join('')}</div><div class="xh-r"><div class="xh-t">${CARD.map((h,i)=>card(h,i,'sd-th')).join('')}</div><div class="xh-c"><b>AI 总答不到点上？试试这 3 个习惯</b><span>#AI工具 #提示词 #AI产品经理 #效率 #职场</span></div></div></div></div>`,
-  set(p,s){reset(p,s,'小红书图文','✓ 5 张图 + 文案')},
+  to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('拆成 5 张，一张只讲一件事：'+list(XL))}${ai('封面用哪句？'+opt(['3 个习惯，AI 更听话','AI 总答偏？改这 3 处']))}${ai('想要哪种风格？'+opt(XSTY.map(([k,t,c])=>sw(c,t))))}</div>
+   <div class="sd-fin xh"><div class="xh-v">${CARD.map((h,i)=>card(h,i,'sd-sl')).join('')}</div><div class="xh-r"><div class="xh-t">${CARD.map((h,i)=>card(h,i,'sd-th')).join('')}</div><div class="xh-c"><b>AI 总答不到点上？试试这 3 个习惯</b><span>#AI工具 #提示词 #AI产品经理 #效率 #职场</span></div></div><div class="xh-f">${XSTY.map(([k,t])=>`<button type="button" data-t="${k}">${t}</button>`).join('')}</div></div></div>`,
+  set(p,s){p.st.dataset.th='a';reset(p,s,'小红书图文','✓ 5 张图 + 文案')},
   play(p,s){
    if(s===0)return typeIn(p)
-   if(s===3)return flip(p,[1,2,3,4,0],1450)
+   if(s===3)return[...['b','c','d','e','a'].map((k,i)=>[1700+i*1500,()=>{p.st.dataset.th=k}]),...[1,2,3,0].map((k,i)=>[9200+i*1100,()=>pick(p,k)])]
    if(s!==2)return[]
    const t=talk(p)
    return[[600,t.show(0)],...XL.map((l,i)=>[1100+i*750,t.line(i)]),[5300,t.show(1)],[6400,t.aim(1)],[7300,t.hit(1)],[8300,t.show(2)],[9500,t.aim(2)],[10400,t.hit(2)]]}},
  'infographic':{cls:'sd-info sd-w',h:'一长段复盘，<span>一句话变成一张图</span>',p:'场景：AI 产品经理写了「AI 修图」的数据复盘，字太多，同事抓不到重点。',side:'从复盘到信息图，4 步',
   say:'帮我把这段复盘做成一张信息图，同事一眼能看懂。',chip:'已附上复盘文字',
-  steps:[['一段全是数字的话','看完也记不住',3600],['对 AI 说一句话','把文字丢给它',4700],['只留重点，你来定','先突出什么，你选',11600],['得到一张信息图','点一块，看它来自哪句',6000]],
+  steps:[['一段全是数字的话','看完也记不住',3600],['对 AI 说一句话','把文字丢给它',4700],['只留重点，你来定','先突出什么，你选',11600],['得到一张信息图','点一块，看它来自哪句',7000]],
   from:doc('数据复盘','AI 修图上月复盘',INFO),
   to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('一张图只突出一件事，你选哪个？'+opt(['修完图却不保存','传照片的人太少']))}${ai('好。别的话先删掉，只留 3 块：'+list(IL))}${me('下一步只写自然模式')}${ai('改好了，开始画。')}</div>
-   <div class="sd-fin ig"><h5>修完图的 300 人，<b>只有 90 人保存</b></h5><div class="ig-b" data-k="0">${BAR.map(([t,n],i)=>`<div style="--w:${n/10}%;--i:${i}"><small>${t}</small><span><u></u><b>${n}</b></span></div>`).join('')}</div><div class="ig-r"><div data-k="1"><small>为什么？</small><p>“修得太假，<br>不像我了”</p></div><i>→</i><div class="ig-n" data-k="2"><small>下一步</small><p>先做<br>「自然」模式</p></div></div></div></div>`,
-  set(p,s){reset(p,s,'信息图','✓ 一眼看懂');fix(p,s,IL,2,'下一步：自然模式')},
+   <div class="sd-fin ig"><div class="ig-s"><h5 data-k="0">10 个人修完图，<b>7 个没保存</b></h5><div class="ig-p" data-k="0">${[0,1,2,3,4,5,6,7,8,9].map(FACE).join('')}</div><div class="ig-r"><div data-k="1"><small>他们说</small><p>修得太假，<br>不像我了</p></div><i>→</i><div class="ig-n" data-k="2"><small>下一版</small><p>先做<br>「自然」模式</p></div></div><em>上月修完图 300 人，保存 90 人</em></div></div></div>`,
+  set(p,s){reset(p,s,'AI修图复盘.png','✓ 一张图，直接能发');if(s===3)pick(p,-1);fix(p,s,IL,2,'下一步：自然模式')},
   play(p,s){
    if(s===0)return typeIn(p)
-   if(s===3)return flip(p,[1,2,0],1500)
+   if(s===3)return flip(p,[0,1,2,-1],1300)
    if(s!==2)return[]
    const t=talk(p)
    return[[600,t.show(0)],[1900,t.aim(0)],[2800,t.hit(0)],[3800,t.show(1)],...IL.map((l,i)=>[4500+i*900,t.line(i)]),[7800,t.show(2)],[9000,t.edit(2,'下一步：自然模式')],[10200,t.show(3)]]}},

@@ -352,7 +352,7 @@ html.rd-lock{overflow:hidden}
 .bio{margin-top:calc(14 * var(--u));font-size:max(16px,calc(20 * var(--u)));line-height:1.85;color:#4a3540}
 .bio span{display:block}
 .facts{margin-top:auto;border-bottom:1px solid var(--line)}
-.facts>div{display:grid;grid-template-columns:calc(120 * var(--ux)) minmax(0,1fr);align-items:center;min-height:calc(72 * var(--u));border-top:1px solid var(--line)}
+.facts>div{display:grid;grid-template-columns:calc(120 * var(--ux)) minmax(0,1fr);align-items:center;min-height:calc(62 * var(--u));border-top:1px solid var(--line)}
 .facts dt{font-size:14px;color:var(--grey)}
 .facts dd{font-size:max(15px,calc(18 * var(--u)));line-height:1.5}
 .facts .ctr{justify-content:space-between}
@@ -1065,7 +1065,7 @@ html.rd-lock{overflow:hidden}
 @media(prefers-reduced-motion:no-preference){#intro .markers span{transition:width .28s,background .28s}}
 @media(max-width:365px){.bh{font-size:13px}.switches{gap:0}.switches button{min-width:38px}}
 @media(prefers-reduced-motion:reduce){.switches button::after{transition:none}}
-</style>
+@media(max-width:800px){.facts dd{font-size:clamp(13px,3.55vw,15px);padding:10px 0;text-wrap:pretty}.facts .ctr{gap:6px}} .sig{font-family:"Ms Madi","Snell Roundhand",cursive}</style>
 <style>
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&display=swap">
@@ -1214,13 +1214,13 @@ html.rd-lock{overflow:hidden}
 <section id="mine" aria-label="Mine">
 <div class="screen about">
 <div class="frame">
-<div class="card"><img class="meira-art" src="media/meira-smile.webp" width="1060" height="1484" alt="Meira 的抽象插画，偏分长发，戴着金色耳环微笑">
+<div class="card"><img class="meira-art" src="media/meira-rose.png" width="1060" height="1484" alt="Meira 的抽象插画，偏分长发，戴着金色耳环微笑">
 <div class="sig" aria-hidden="true">Meira</div></div>
 <div class="who">
 <h2 class="st" lang="en">Hi, I’m Meira.</h2>
 <p class="role">史丽梅，AI 产品经理</p>
-<p class="bio"><span>新闻学出身，后来走进 AI 产品。</span><span>这条路让我既会讲故事，也懂人、懂模型。</span></p>
-<dl class="facts"><div><dt>领域</dt><dd>商用密码安全 · 政企产品</dd></div><div><dt>背景</dt><dd>新闻学本科</dd></div><div><dt>邮箱</dt><dd class="ctr"><a class="mail" href="mailto:hi@shilimeiai.com">hi@shilimeiai.com</a><button class="cbtn" type="button" data-copy="hi@shilimeiai.com">复制邮箱</button></dd></div></dl>
+<p class="bio"><span>做视觉设计时，我会琢磨一个按钮放在哪里更顺手。</span><span>现在做 AI 产品，我还会问，这一步能不能交给 AI？</span></p>
+<dl class="facts"><div><dt>领域</dt><dd>企业级 AI 产品 · 智能体与工作流 · 信息安全</dd></div><div><dt>经历</dt><dd>8 年企业工作经验，曾任视觉设计师</dd></div><div><dt>背景</dt><dd>新闻学本科，熟悉交互设计</dd></div><div><dt>邮箱</dt><dd class="ctr"><a class="mail" href="mailto:hi@shilimeiai.com">hi@shilimeiai.com</a><button class="cbtn" type="button" data-copy="hi@shilimeiai.com">复制邮箱</button></dd></div></dl>
 </div>
 </div>
 </div>

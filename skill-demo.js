@@ -89,10 +89,22 @@ const web=(h,i,c)=>`<div class="${c} wb${i}" data-k="${i}"><div class="wb-pg">${
 const TONE=[['在人工智能飞速发展的今天，我们很高兴地宣布，智能相册迎来全新升级！',0,'套话'],['不仅大幅提升找图效率，更为用户带来极致体验。',3,'空话'],['过去找一张照片要翻好几分钟，现在输入“海边的狗”就能找到。',1],['值得注意的是，该功能受到了用户的广泛好评。',2,'谁说的？'],['让我们一起开启智能相册新篇章！',3,'口号']]
 // 小红书图文
 const XHS=[['我每天都用 AI，发现它答得好不好，就看你怎么说。',0],['先说清给谁看，比如“写给爸妈看的说明”。',1],['再给它一个例子，它照着学就行。',2],['还有，一次只让它做一件事，别一口气全丢过去。',3],['你们还有什么好办法？',4]]
-const XL=['封面','说清给谁看','给它一个例子','一次只做一件事','结尾，问问大家']
-const vs=(n,h,a,b)=>`<small>习惯 ${n}</small><h5>${h}</h5><p><i>✕</i>${a}</p><p class="y"><i>✓</i>${b}</p>`
-const CARD=['<small>会不会用，差在怎么说</small><h5><mark>3 个习惯</mark><br>AI 更听话</h5>',vs(1,'说清给谁看','写一份说明','写给爸妈看的说明'),vs(2,'给它一个例子','写得活泼一点','照这段话的语气写'),vs(3,'一次只做一件事','文案、配图、翻译','先把文案写好'),'<h5>你还有什么<br><mark>好办法</mark>？</h5><small>评论区聊聊</small>']
-const card=(h,i,c)=>`<div class="${c} xc${i}" data-k="${i}"><div class="xc">${h}<b>${i+1}/5</b></div></div>`
+const XL=['封面','说清给谁看','给它个例子','一次一件事','结尾，问问大家']
+// 「杂志拼贴」是 xhs-cards 自带风格：撕纸边、胶带、剪字，全部用网页代码画
+const tear=k=>{const r=i=>Math.abs(Math.sin(i*12.9+k*7.7)*43758.5)%1,n=24,a=[];for(let i=0;i<=n;i++)a.push(`${(i/n*100).toFixed(1)}% ${(r(i)*9).toFixed(1)}%`);for(let i=n;i>=0;i--)a.push(`${(i/n*100).toFixed(1)}% ${(100-r(i+50)*9).toFixed(1)}%`);return`clip-path:polygon(${a})`}
+const scrap=(t,c,k)=>`<div class="xt ${c}"><span style="${tear(k)}">${t}</span></div>`
+const cut=t=>`<h5>${[...t].map((c,i)=>`<b class="xk${i%5}">${c}</b>`).join('')}</h5>`
+const pic=(v,h)=>`<svg viewBox="0 0 200 ${v}" aria-hidden="true">${h}</svg>`
+const STAR='M50 4 63 36 97 38 71 60 80 94 50 75 20 94 29 60 3 38 37 36Z'
+const ART=[
+ pic(120,'<g class="xo"><path d="M8 14h112v62H62L38 98V76H8Z" fill="#fff"/><path d="M108 40h84v52h-14v20l-22-20h-48Z" fill="#ff4a2e"/></g><path d="M24 34h78M24 52h54" stroke="#111" stroke-width="7"/><path d="m128 66 14 14 28-30" stroke="#fff" stroke-width="9" fill="none"/>'),
+ pic(130,'<g class="xo"><path d="M44 8h112v114H44Z" fill="#fff" transform="rotate(-4 100 65)"/></g><g transform="rotate(-4 100 65)" stroke="#111" stroke-width="5"><path d="M60 84h80M60 97h80M60 110h46"/></g><g class="xo"><circle cx="66" cy="46" r="30" fill="#2f6bff"/><circle cx="136" cy="46" r="30" fill="#2f6bff"/></g><path d="M94 44q7-8 14 0M36 42 14 30M166 42l22-12" stroke="#111" stroke-width="8" fill="none"/><circle cx="66" cy="46" r="26" fill="#bfe3ff" stroke="#111" stroke-width="8"/><circle cx="136" cy="46" r="26" fill="#bfe3ff" stroke="#111" stroke-width="8"/><path d="m54 50 16-18M124 50l16-18" stroke="#fff" stroke-width="6"/>'),
+ pic(125,`<g class="xo"><path d="${STAR}" fill="#ffd21f" transform="translate(2 4) scale(1.12)"/><path d="${STAR}" fill="#ffd21f" transform="translate(140 58) scale(.56) rotate(10 50 50)"/></g><path d="M118 40q34-14 48 14m-13-8 13 9 8-14" stroke="#fff" stroke-width="6" fill="none"/>`),
+ pic(125,'<g class="xo"><path d="M10 66h46v46H10Z" fill="#fff"/><path d="M146 66h46v46h-46Z" fill="#fff"/><path d="M58 18h84v84H58Z" fill="#ff4a2e" transform="rotate(-6 100 60)"/></g><path d="m18 74 30 30m0-30-30 30M154 74l30 30m0-30-30 30" stroke="#111" stroke-width="6"/><text x="100" y="88" transform="rotate(-6 100 60)" text-anchor="middle" fill="#fff" font-size="76" font-weight="900" font-family="Archivo,Arial Black,sans-serif">1</text>'),
+ pic(120,'<g class="xo"><path d="M20 10h104v72H76l-24 26V82H20Z" fill="#ffd21f"/><path d="M122 56h68v44h-14v16l-18-16h-36Z" fill="#fff"/></g><text x="72" y="70" text-anchor="middle" fill="#111" font-size="66" font-weight="900" font-family="Archivo,Arial Black,sans-serif">?</text><path d="M134 72h44M134 86h26" stroke="#111" stroke-width="6"/>')]
+const vs=(h,a,b)=>[cut(h),scrap(`<s>${a}</s>`,'no',3),scrap(b,'yes',8)]
+const CARD=[[cut('3个习惯'),scrap('AI 更听话','big',5),scrap('会不会用，差在怎么说','tg',2)],vs('说清给谁看','写一份说明','写给爸妈看的说明'),vs('给它个例子','写得活泼一点','照这段话的语气写'),vs('一次一件事','文案、配图、翻译','先把文案写好'),[cut('还有啥'),scrap('好办法？','big',6),scrap('评论区聊聊','tg',4)]]
+const card=(h,i,c)=>`<div class="${c} xc${i}" data-k="${i}"><div class="xc">${h[0]}<i class="xp a"></i><i class="xp b"></i>${ART[i]}${h[1]}${h[2]}</div></div>`
 // 信息图
 const INFO=[['上个月有 1000 人打开了我们的 AI 修图 App，600 人传了照片，300 人修完了图，可最后只有 90 人保存下来。',0],['我们去问没保存的人，他们大多说“修得太假，不像我了”。',1],['大家讨论了很久，也提了不少想法。'],['下个版本先做「自然」模式，再把等待时间缩短。',2]]
 const IL=['每一步还剩多少人','为什么不保存','下一步：自然模式、缩短等待']
@@ -159,10 +171,10 @@ const DEMO={
    const t=talk(p),b=$$('.sd-txt [data-bad]',p.st)
    return[[600,t.show(0)],...b.map((n,i)=>[1200+i*1000,()=>{t.line(i,-1)();n.classList.add('bad')}]),[5500,t.show(1)],[7800,t.show(2)],[9600,t.show(3)]]}},
  'xhs-cards':{cls:'sd-xhs sd-w',h:'一段随手笔记，<span>一句话变成小红书图文</span>',p:'场景：AI 产品经理想把自己用 AI 的心得发到小红书，但只有几行笔记。',side:'从笔记到图文，4 步',
-  say:'帮我把这段笔记做成一组小红书图片，配好文案。',chip:'已附上笔记',note:'发布前自己再看一遍，图片由 AI 生成时，按平台要求做声明。',
+  say:'帮我把这段笔记做成一组小红书图片，配好文案。',chip:'已附上笔记',note:'图片用的是这个 Skill 自带的「杂志拼贴」风格。发布前自己再看一遍。',
   steps:[['手上只有几行笔记','想发，又不会做图',3600],['对 AI 说一句话','把笔记丢给它',4700],['拆成 5 张，你来挑','封面和风格你说了算',12200],['图片和文案都有了','点小图，看每一张',9000]],
   from:doc('我的笔记','和 AI 说话的小习惯',XHS),
-  to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('拆成 5 张，一张只讲一件事：'+list(XL))}${ai('封面用哪句？'+opt(['3 个习惯，AI 更听话','AI 总答偏？改这 3 处']))}${ai('想要哪种风格？'+opt([sw('linear-gradient(135deg,#ffc9de,#bcd3ff)','渐变清新'),sw('#fbf1dc','奶油手账'),sw('#111','极简黑白')]))}</div>
+  to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('拆成 5 张，一张只讲一件事：'+list(XL))}${ai('封面用哪句？'+opt(['3 个习惯，AI 更听话','AI 总答偏？改这 3 处']))}${ai('想要哪种风格？'+opt([sw('linear-gradient(135deg,#ffd21f 50%,#ff4a2e 50%)','杂志拼贴'),sw('#fbf1dc','奶油手账'),sw('#111','极简黑白')]))}</div>
    <div class="sd-fin xh"><div class="xh-v">${CARD.map((h,i)=>card(h,i,'sd-sl')).join('')}</div><div class="xh-r"><div class="xh-t">${CARD.map((h,i)=>card(h,i,'sd-th')).join('')}</div><div class="xh-c"><b>AI 总答不到点上？试试这 3 个习惯</b><span>#AI工具 #提示词 #AI产品经理 #效率 #职场</span></div></div></div></div>`,
   set(p,s){reset(p,s,'小红书图文','✓ 5 张图 + 文案')},
   play(p,s){

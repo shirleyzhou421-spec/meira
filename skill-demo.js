@@ -65,6 +65,38 @@ const pick=(p,i)=>{$$('[data-k]',p.st).forEach(e=>e.classList.toggle('on',+e.dat
 const NOTE=[['boss','老板 · 群里说','加个 AI 陪练口语，要像真人一样',3,6,45,3],['user','用户反馈 ★★☆☆☆','单词背了一堆，还是不敢开口',51,10,44,22.5],['chat','运营 · 群里说','别老打断人家说话啊',6,39,38,42],['chat','研发 · 会上问','听不清用户说什么，怎么办？',50,44,44,61.5],['memo','我的便签','两周后上线？',27,71,32,81]]
 // PRD 的每一栏 [栏目, 内容, 来自第几条材料；5 = 你定的]
 const PRD=[['为什么做','单词背了不少，却不敢开口说',1],['怎么算做成','每周开口次数变多；现在几次，待问数据同事',5],['做什么','选个场景开口聊，AI 2 秒内接话',0],['特殊情况','没听清，就请用户再说一遍，不乱猜',3],['怎么验收','用户连说 3 句，AI 一次都不插话',2],['还没定的','上线日期，周三前问研发负责人',4]]
+// 后五篇共用：左边一段原文，点一句就能对上右边 [文字, 编号, 毛病]
+const doc=(top,h,t)=>`<div class="sd-top">${dots}${top}</div><div class="sd-body"><div class="sd-txt"><h4>${h}</h4><p>${t.map(([x,k,bad])=>`<span${k===undefined?'':` data-k="${k}"`}${bad?` data-bad="${bad}"`:''}>${x}</span>`).join('')}</p></div></div>`
+const list=a=>`<div class="sd-ol">${a.map(t=>`<p>${t}</p>`).join('')}</div>`
+const sw=(c,t)=>`<i style="background:${c}"></i>${t}`
+const reset=(p,s,name,ok)=>{$$('.sd-txt span',p.st).forEach(n=>{n.classList.toggle('in',s>0);n.classList.toggle('bad',s===3&&!!n.dataset.bad)});$$('.sd-chat>div,.sd-ol p',p.st).forEach(n=>n.classList.toggle('in',s===3));$$('.sd-opt span',p.st).forEach(o=>o.classList.remove('on'));$('.sd-tt',p.st).textContent=s===3?name:'和 AI 聊';$('.sd-to .sd-top b',p.st).textContent=s===3?ok:'';pick(p,s===3?0:-1)}
+const typeIn=p=>$$('.sd-txt span',p.st).map((n,i)=>[300+i*450,()=>n.classList.add('in')])
+const talk=p=>{const c=$$('.sd-chat>div',p.st),li=$$('.sd-ol p',p.st),end=()=>{const b=$('.sd-chat',p.st);b.scrollTop=b.scrollHeight}
+ return{li,show:i=>()=>{pick(p,-1);c[i].classList.add('in');end()},line:(i,k)=>()=>{pick(p,k===undefined?i:k);li[i].classList.add('in');end()},aim:i=>()=>p.point('.sd-opt span',c[i]),hit:i=>()=>{p.tap();$('.sd-opt span',c[i]).classList.add('on')},edit:(i,t)=>()=>{li[i].textContent=t;li[i].classList.add('new');pick(p,i)}}}
+const fix=(p,s,a,i,t)=>$$('.sd-ol p',p.st).forEach((l,k)=>{l.textContent=s===3&&k===i?t:a[k];l.classList.remove('new')})
+const flip=(p,a,gap)=>a.map((k,i)=>[1700+i*gap,()=>pick(p,k)])
+const dotsOf=(a,l)=>`<div class="sd-sw"><small>${l}</small>${a.map(([k,c,t])=>`<button type="button" data-t="${k}" aria-label="${t}" title="${t}" style="background:${c}"></button>`).join('')}</div>`
+// 杂志风 PPT
+const MAG=[['AI 客服已经试运行两周，',0],['主要回答退货、查物流这类常见问题。这两周一共来了 5000 个问题，'],['其中 3500 个是 AI 自己答完的，没有转给人工。',1],['用户原来平均要等 3 分钟，现在 10 秒就能收到回复。',2],['不过也有做得不好的地方，'],['遇到投诉，AI 的回答太生硬，有用户说“像在跟机器吵架”。',3],['所以我们建议，'],['下个月起投诉直接转人工，其他问题继续让 AI 答。',4]]
+const LINE=['AI 客服，试运行两周','七成问题，AI 自己就答完','等回复，从 3 分钟到 10 秒','遇到投诉，AI 太生硬','投诉转人工，其余交给 AI']
+const PAGE=['<em>内部汇报<span>5 页 · 5 分钟</span></em><strong>AI</strong><h5>客服，试运行两周</h5>','<strong>70</strong><i>%</i><h5>AI 自己就答完</h5><em>5000 个问题里的 3500 个</em>','<p><small>以前要等</small><strong>3</strong><sub>分钟</sub></p><p><small>现在只要</small><strong>10</strong><sub>秒</sub></p>','<q>像在跟<br>机器<mark>吵架</mark></q><em>一位投诉的用户</em>','<h5>投诉<br>转人工</h5><h6>其余交给 AI →</h6><em>下个月开始</em>']
+const slide=(h,i,c)=>`<div class="${c} pg${i}" data-k="${i}"><div class="sd-pg">${h}</div></div>`
+// 网页幻灯片
+const OLD=[['AI 批改作文产品介绍',['给语文老师用的作文批改助手']],['产品价值',['老师现在改一篇作文，要 8 分钟','AI 先改一遍，老师只用看 2 分钟']],['使用流程',['1、老师拍照上传作文','2、AI 标出错别字和病句','3、老师检查并确认']],['补充说明',['AI 只提建议，最后的分数由老师来定']]]
+const WEB=['<small>给语文老师的助手</small><h5>AI 批改作文</h5>','<small>改一篇作文</small><div class="wb-n"><p><b style="--to:8"></b>分钟</p><i>→</i><p class="hi"><b style="--to:2"></b>分钟</p></div><em>AI 先改一遍，老师再看</em>','<small>怎么用</small><div class="wb-f"><p><b>1</b>拍照上传</p><p><b>2</b>AI 挑错</p><p><b>3</b>老师确认</p></div>','<small>AI 只提建议</small><h5>分数<br><u>老师来定</u></h5>']
+const web=(h,i,c)=>`<div class="${c} wb${i}" data-k="${i}"><div class="wb-pg">${h}</div></div>`
+// 去 AI 味
+const TONE=[['在人工智能飞速发展的今天，我们很高兴地宣布，智能相册迎来全新升级！',0,'套话'],['不仅大幅提升找图效率，更为用户带来极致体验。',3,'空话'],['过去找一张照片要翻好几分钟，现在输入“海边的狗”就能找到。',1],['值得注意的是，该功能受到了用户的广泛好评。',2,'谁说的？'],['让我们一起开启智能相册新篇章！',3,'口号']]
+// 小红书图文
+const XHS=[['我每天都用 AI，发现它答得好不好，就看你怎么说。',0],['先说清给谁看，比如“写给爸妈看的说明”。',1],['再给它一个例子，它照着学就行。',2],['还有，一次只让它做一件事，别一口气全丢过去。',3],['你们还有什么好办法？',4]]
+const XL=['封面','说清给谁看','给它一个例子','一次只做一件事','结尾，问问大家']
+const vs=(n,h,a,b)=>`<small>习惯 ${n}</small><h5>${h}</h5><p><i>✕</i>${a}</p><p class="y"><i>✓</i>${b}</p>`
+const CARD=['<small>会不会用，差在怎么说</small><h5><mark>3 个习惯</mark><br>AI 更听话</h5>',vs(1,'说清给谁看','写一份说明','写给爸妈看的说明'),vs(2,'给它一个例子','写得活泼一点','照这段话的语气写'),vs(3,'一次只做一件事','文案、配图、翻译','先把文案写好'),'<h5>你还有什么<br><mark>好办法</mark>？</h5><small>评论区聊聊</small>']
+const card=(h,i,c)=>`<div class="${c} xc${i}" data-k="${i}"><div class="xc">${h}<b>${i+1}/5</b></div></div>`
+// 信息图
+const INFO=[['上个月有 1000 人打开了我们的 AI 修图 App，600 人传了照片，300 人修完了图，可最后只有 90 人保存下来。',0],['我们去问没保存的人，他们大多说“修得太假，不像我了”。',1],['大家讨论了很久，也提了不少想法。'],['下个版本先做「自然」模式，再把等待时间缩短。',2]]
+const IL=['每一步还剩多少人','为什么不保存','下一步：自然模式、缩短等待']
+const BAR=[['打开 App',1000],['传了照片',600],['修完了图',300],['保存下来',90]]
 const DEMO={
  'web-clipper':{cls:'sd-clip',h:'竞品定价页，<span>一句话变成 Excel 表格</span>',p:'场景：AI 产品经理做竞品分析，要把飞书 5 个版本的报价整理成表。',side:'从网页到表格，4 步',
   say:'帮我把飞书各版本的价格和人数上限，整理成一张 Excel 能打开的表。',link:'https://www.feishu.cn/service?tab=enterprise',chip:'已附上网页链接',
@@ -87,6 +119,71 @@ const DEMO={
    if(s!==2)return[]
    const row=k=>()=>{pick(p,k);$(`.sd-row[data-k="${k}"]`,p.st).classList.add('in')},q=$('.sd-q',p.st)
    return[[900,row(1)],[1900,row(0)],[2900,row(2)],[3900,row(3)],[4900,row(4)],[5900,()=>{pick(p,-1);q.classList.add('in')}],[6900,()=>p.point('.sd-opt span',q)],[7700,()=>{p.tap();$('.sd-opt span',q).classList.add('on')}],[8500,()=>{q.classList.remove('in');row(5)()}]]}},
+ 'magazine-deck':{cls:'sd-mag sd-w',h:'一大段文字，<span>一句话变成杂志风 PPT</span>',p:'场景：AI 产品经理要向老板汇报「AI 客服」试运行结果，手上只有一大段文字。',side:'从一段文字到 PPT，4 步',
+  say:'帮我把这份汇报做成 5 页杂志风 PPT，老板只有 5 分钟。',chip:'已附上汇报文字',note:'成品是网页，打开就能放映，也能存成 PDF。',
+  steps:[['手上只有一大段字','重点都埋在里面',4400],['对 AI 说一句话','说清几页、讲给谁',4900],['先定内容，再选风格','每页一句话，你来改',12400],['得到杂志风 PPT','点圆点，换个颜色',9000]],
+  from:doc('汇报文字','AI 客服试运行汇报',MAG),
+  to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('先定每页讲哪句话：'+list(LINE))}${me('第 4 页，直接用用户的原话')}${ai('改好了。想要哪种风格？'+opt(['北欧晨雾','午夜画廊','象牙编辑部','胶片暖调']))}${me('都太正经了，要时尚、前卫一点')}${ai('好，那就大字配亮色。')}</div>
+   <div class="sd-fin sd-deck"><div class="sd-view">${PAGE.map((h,i)=>slide(h,i,'sd-sl')).join('')}</div><div class="sd-ths">${PAGE.map((h,i)=>slide(h,i,'sd-th')).join('')}</div>${dotsOf([['a','#d6ff3f','荧光黄'],['b','#4350ff','电光蓝'],['c','#ff5a26','亮橙']],'换个颜色')}</div></div>`,
+  set(p,s){p.st.dataset.th='a';reset(p,s,'AI 客服汇报','✓ 5 页，做好了');fix(p,s,LINE,3,'“像在跟机器吵架”')},
+  play(p,s){
+   if(s===0)return typeIn(p)
+   if(s===3)return flip(p,[1,2,3,4,0],1500)
+   if(s!==2)return[]
+   const t=talk(p)
+   return[[600,t.show(0)],...LINE.map((l,i)=>[1100+i*850,t.line(i)]),[5700,t.show(1)],[6900,t.edit(3,'“像在跟机器吵架”')],[8200,t.show(2)],[9900,t.show(3)],[11000,t.show(4)]]}},
+ 'web-slides':{cls:'sd-web sd-w',h:'旧 PPT，<span>一句话变成会动的网页</span>',p:'场景：AI 产品经理要给学校演示「AI 批改作文」，可手上的 PPT 又旧又死板。',side:'从旧 PPT 到网页，4 步',
+  say:'把这份旧 PPT 改成网页版，要给学校老师演示。',chip:'已附上 旧版介绍.pptx',note:'成品是一个网页文件，用浏览器打开就能放映，不能用 PowerPoint 编辑。',
+  steps:[['手上有份旧 PPT','字多、呆板，没人想看',3800],['对 AI 说一句话','把旧文件丢给它',4700],['先看 3 种样子','不用形容，挑一个就行',8600],['得到会动的网页','数字会滚动，点了能翻页',9600]],
+  from:`<div class="sd-top">${dots}旧版介绍.pptx</div><div class="sd-body"><div class="op">${OLD.map(([h,l],i)=>`<div class="op-s" data-k="${i}"><div><h6>${h}</h6>${l.map(x=>`<p>${x}</p>`).join('')}</div></div>`).join('')}</div></div>`,
+  to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('4 页内容都留着。同一页，先做 3 种样子给你挑：<div class="wb-3">'+[['a','清爽商务'],['b','暗色科技'],['c','温暖叙事']].map(([k,t])=>`<div class="t${k}"><div class="wb-s on wb1"><div class="wb-pg">${WEB[1]}</div></div><small>${t}</small></div>`).join('')+'</div>')}${me('要第一种，干净')}${ai('好，照这个做完 4 页。')}</div>
+   <div class="sd-fin sd-deck"><div class="sd-view">${WEB.map((h,i)=>web(h,i,'wb-s sd-sl')).join('')}</div><div class="sd-ths four">${WEB.map((h,i)=>web(h,i,'wb-s sd-th')).join('')}</div>${dotsOf([['a','#1d4ed8','清爽商务'],['b','#0c1220','暗色科技'],['c','#d65a34','温暖叙事']],'换个样子')}</div></div>`,
+  set(p,s){p.st.dataset.th='a';reset(p,s,'AI 批改作文','✓ 4 页，做好了');$$('.op-s',p.st).forEach(n=>n.classList.toggle('in',s>0));$$('.wb-3>div',p.st).forEach((n,i)=>{n.classList.toggle('in',s===3);n.classList.toggle('sel',s===3&&!i)})},
+  play(p,s){
+   if(s===0)return $$('.op-s',p.st).map((n,i)=>[300+i*500,()=>n.classList.add('in')])
+   if(s===3)return flip(p,[1,2,3,1],1900)
+   if(s!==2)return[]
+   const t=talk(p),w=$$('.wb-3>div',p.st)
+   return[[600,t.show(0)],...w.map((n,i)=>[1300+i*900,()=>n.classList.add('in')]),[4500,()=>p.point('.wb-3>div')],[5400,()=>{p.tap();w[0].classList.add('sel')}],[6100,t.show(1)],[7100,t.show(2)]]}},
+ 'de-ai-tone':{cls:'sd-tone',h:'一股 AI 味的文案，<span>改得像真人说话</span>',p:'场景：AI 产品经理写「智能相册」的上线公告，越读越像机器写的。',side:'从 AI 味到人话，4 步',
+  say:'帮我去掉这段公告的 AI 味，要像真人说话。',chip:'已附上公告草稿',
+  steps:[['读着像机器写的','字很多，没说清啥',4000],['对 AI 说一句话','把文案丢给它',4700],['挑出毛病，缺的问你','不知道的，它不乱编',11200],['得到一段人话','点一句，看它从哪改的',5000]],
+  from:doc('公告草稿','智能相册上线公告',TONE),
+  to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('找到 4 处 AI 味：'+list(['开头是套话','“极致体验”等于没说','“广泛好评”，谁说的？','结尾在喊口号']))}${ai('套话和口号我删掉。<b>好评是谁说的？</b>我不能编，你告诉我。')}${me('试用的 20 个同事，15 个说会常用')}${ai('好，写进去了。')}</div>
+   <div class="sd-fin sd-say"><p data-k="0">智能相册升级了。</p><p data-k="1">以前找一张照片，要翻好几分钟。现在打“海边的狗”，就出来了。</p><p data-k="2">试用的 20 个同事里，15 个说会常用。</p><small data-k="3">删掉了 2 句空话</small></div></div>`,
+  set(p,s){reset(p,s,'改好的公告','✓ 意思没变')},
+  play(p,s){
+   if(s===0)return typeIn(p)
+   if(s===3)return flip(p,[1,2],1400)
+   if(s!==2)return[]
+   const t=talk(p),b=$$('.sd-txt [data-bad]',p.st)
+   return[[600,t.show(0)],...b.map((n,i)=>[1200+i*1000,()=>{t.line(i,-1)();n.classList.add('bad')}]),[5500,t.show(1)],[7800,t.show(2)],[9600,t.show(3)]]}},
+ 'xhs-cards':{cls:'sd-xhs sd-w',h:'一段随手笔记，<span>一句话变成小红书图文</span>',p:'场景：AI 产品经理想把自己用 AI 的心得发到小红书，但只有几行笔记。',side:'从笔记到图文，4 步',
+  say:'帮我把这段笔记做成一组小红书图片，配好文案。',chip:'已附上笔记',note:'发布前自己再看一遍，图片由 AI 生成时，按平台要求做声明。',
+  steps:[['手上只有几行笔记','想发，又不会做图',3600],['对 AI 说一句话','把笔记丢给它',4700],['拆成 5 张，你来挑','封面和风格你说了算',12200],['图片和文案都有了','点小图，看每一张',9000]],
+  from:doc('我的笔记','和 AI 说话的小习惯',XHS),
+  to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('拆成 5 张，一张只讲一件事：'+list(XL))}${ai('封面用哪句？'+opt(['3 个习惯，AI 更听话','AI 总答偏？改这 3 处']))}${ai('想要哪种风格？'+opt([sw('linear-gradient(135deg,#ffc9de,#bcd3ff)','渐变清新'),sw('#fbf1dc','奶油手账'),sw('#111','极简黑白')]))}</div>
+   <div class="sd-fin xh"><div class="xh-v">${CARD.map((h,i)=>card(h,i,'sd-sl')).join('')}</div><div class="xh-r"><div class="xh-t">${CARD.map((h,i)=>card(h,i,'sd-th')).join('')}</div><div class="xh-c"><b>AI 总答不到点上？试试这 3 个习惯</b><span>#AI工具 #提示词 #AI产品经理 #效率 #职场</span></div></div></div></div>`,
+  set(p,s){reset(p,s,'小红书图文','✓ 5 张图 + 文案')},
+  play(p,s){
+   if(s===0)return typeIn(p)
+   if(s===3)return flip(p,[1,2,3,4,0],1450)
+   if(s!==2)return[]
+   const t=talk(p)
+   return[[600,t.show(0)],...XL.map((l,i)=>[1100+i*750,t.line(i)]),[5300,t.show(1)],[6400,t.aim(1)],[7300,t.hit(1)],[8300,t.show(2)],[9500,t.aim(2)],[10400,t.hit(2)]]}},
+ 'infographic':{cls:'sd-info sd-w',h:'一长段复盘，<span>一句话变成一张图</span>',p:'场景：AI 产品经理写了「AI 修图」的数据复盘，字太多，同事抓不到重点。',side:'从复盘到信息图，4 步',
+  say:'帮我把这段复盘做成一张信息图，同事一眼能看懂。',chip:'已附上复盘文字',
+  steps:[['一段全是数字的话','看完也记不住',3600],['对 AI 说一句话','把文字丢给它',4700],['只留重点，你来定','先突出什么，你选',11600],['得到一张信息图','点一块，看它来自哪句',6000]],
+  from:doc('数据复盘','AI 修图上月复盘',INFO),
+  to:`<div class="sd-top">${dots}<span class="sd-tt"></span><b></b></div><div class="sd-body"><div class="sd-chat">${ai('一张图只突出一件事，你选哪个？'+opt(['修完图却不保存','传照片的人太少']))}${ai('好。别的话先删掉，只留 3 块：'+list(IL))}${me('下一步只写自然模式')}${ai('改好了，开始画。')}</div>
+   <div class="sd-fin ig"><h5>修完图的 300 人，<b>只有 90 人保存</b></h5><div class="ig-b" data-k="0">${BAR.map(([t,n],i)=>`<div style="--w:${n/10}%;--i:${i}"><small>${t}</small><span><u></u><b>${n}</b></span></div>`).join('')}</div><div class="ig-r"><div data-k="1"><small>为什么？</small><p>“修得太假，<br>不像我了”</p></div><i>→</i><div class="ig-n" data-k="2"><small>下一步</small><p>先做<br>「自然」模式</p></div></div></div></div>`,
+  set(p,s){reset(p,s,'信息图','✓ 一眼看懂');fix(p,s,IL,2,'下一步：自然模式')},
+  play(p,s){
+   if(s===0)return typeIn(p)
+   if(s===3)return flip(p,[1,2,0],1500)
+   if(s!==2)return[]
+   const t=talk(p)
+   return[[600,t.show(0)],[1900,t.aim(0)],[2800,t.hit(0)],[3800,t.show(1)],...IL.map((l,i)=>[4500+i*900,t.line(i)]),[7800,t.show(2)],[9000,t.edit(2,'下一步：自然模式')],[10200,t.show(3)]]}},
  'brainstorm':{cls:'sd-storm',h:'一堆乱想法，<span>聊几句变成功能方案</span>',p:'场景：AI 产品经理想给外卖 App 加个 AI 功能，但不知道加什么。',side:'从乱想法到方案，4 步',
   say:'帮我头脑风暴一下：想给外卖 App 加个 AI 功能，但想不出加什么。',chip:'头脑风暴',
   steps:[['自己想，越想越乱','想法很多，没有结论',5000],['对 AI 说一句话','把模糊的想法说出来',5000],['一问一答，你来定','它提问、出主意，你选',10800],['得到功能方案','做什么、先做哪步都清楚',5000]],
@@ -127,7 +224,7 @@ function mount(root,d){
  btn.forEach((b,i)=>b.addEventListener('click',()=>{on=!RM;go(i);if(innerWidth<=900)st.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}))
  pp.addEventListener('click',()=>{if(!on&&s===3&&t>=d.steps[3][2]){on=true;go(0)}else{on=!on;label()}})
  $('[data-re]',root).addEventListener('click',()=>{on=true;go(0)})
- st.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k&&s===3){pick(p,+k.dataset.k)}})
+ st.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k&&s===3){pick(p,+k.dataset.k)};const h=e.target.closest('[data-t]');if(h&&s===3)st.dataset.th=h.dataset.t})
  if(RM){on=false;go(3);t=d.steps[3][2];label()}else go(0)
  last=performance.now();requestAnimationFrame(tick)
 }
@@ -144,5 +241,5 @@ window.showSkillDemo=(id,s)=>{
  <div class="sd-side"><strong>${d.side}</strong><div class="sd-steps">${d.steps.map(([a,b],i)=>`<button type="button"><i>${i+1}</i><span>${a}<small>${b}</small></span><u></u></button>`).join('')}</div>
  <div class="sd-ctl"><button type="button" data-pp>暂停</button><button type="button" data-re>从头看</button><button type="button" data-copy="${esc(d.say+(d.link?' '+d.link:''))}">复制这句话去试试</button></div></div></div>
  ${skillMd(s.body)}
- <p class="sk-note" style="margin-top:14px">演示案例，内容为示意。${id==='web-clipper'?'表格为 CSV 格式，可用 Excel 打开；价格以官网为准。':''}</p></div>`}
+ <p class="sk-note" style="margin-top:14px">演示案例，内容为示意。${id==='web-clipper'?'表格为 CSV 格式，可用 Excel 打开；价格以官网为准。':d.note||''}</p></div>`}
 })()

@@ -2416,7 +2416,7 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
  function restart(n){
   timer?.cancel();
   $$('[data-gp]',grp)[n].firstElementChild.append(fill);
-  timer=fill.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:3000,fill:'both'});
+  timer=fill.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:2000,fill:'both'});
   timer.onfinish=()=>{if(canRun())advance(1)};
   syncTimer();
  }

@@ -528,15 +528,22 @@ html.rd-lock{overflow:hidden}
 #gallery #gcopy{min-width:120px}
 .gstrip button{flex-basis:29%}
 }
-.gpic.portrait-fit img{object-fit:contain;object-position:center}
-.gpic.cinema{aspect-ratio:16/9}
+
+#gallery .gpic:is(.outfit,.portrait-fit,.cinema){aspect-ratio:3/2;isolation:isolate}
+#gallery .gpic:is(.outfit,.portrait-fit,.cinema) img{object-fit:contain;object-position:center}
+#gallery .gpic img.gback{object-fit:cover;object-position:center;filter:blur(18px);transform:scale(1.25);opacity:.48;z-index:-1}
+#gallery .gpic:is(.outfit,.portrait-fit,.cinema) img.gback{object-fit:cover}
+.rd-fig .gpic.portrait-fit{aspect-ratio:1080/1277}
+.rd-fig .gpic.cinema{aspect-ratio:16/9}
+.rd-fig .gpic:is(.portrait-fit,.cinema) img{object-fit:contain;object-position:center}
+
 .gpic.splash:not(.result) img{width:103.14%;left:-1.57%}
 .gpic.splash.result img{height:auto;width:97.05%;left:1.475%}
 #gallery .ggrp[hidden]{display:none}
 #gallery.outfit-mode .gbar{grid-template-columns:1fr auto}
-.gpair .gpic.outfit,.rd-fig .gpic.outfit{aspect-ratio:3/4}
-.gstrip .gpic.outfit img{object-position:center 22%}
-@media(min-width:801px){#gallery.outfit-mode #vcTurn,#gallery.outfit-mode .gbar{width:min(80%,90vh,880px)}}
+.rd-fig .gpic.outfit{aspect-ratio:3/4}
+
+
 @media(max-width:800px){.rd-fig:has(.outfit){grid-template-columns:1fr}}
 /* ===== Vibe Coding · 程序坞 ===== */
 .dk{position:relative;padding-bottom:8px}
@@ -2640,7 +2647,9 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
  function pic(i,n,j,mini){
   const x=STYLES[i];
   if(stylePairAt(x,n).empty)return `<span class="gpic">${gHold(n,j)}</span>`;
-  return `<span class="gpic ${svCrop(x,stylePairAt(x,n))} ${j?'result':''}"><img ${mini?'loading="lazy"':'decoding="sync"'} draggable="false" alt="${mini?'':esc(x.name)+(j?'风格转写':'原始照片')}" src="${esc(srcOf(i,n,j))}"></span>`;
+  const crop=svCrop(x,stylePairAt(x,n));
+  const back=['outfit','portrait-fit','cinema'].includes(crop)?'<img class="gback" aria-hidden="true" draggable="false" alt="" '+(mini?'loading="lazy" ':'')+'src="'+esc(srcOf(i,n,j))+'">':'';
+  return `<span class="gpic ${crop} ${j?'result':''}">${back}<img ${mini?'loading="lazy"':'decoding="sync"'} draggable="false" alt="${mini?'':esc(x.name)+(j?'风格转写':'原始照片')}" src="${esc(srcOf(i,n,j))}"></span>`;
  }
  const ready=(i,n)=>stylePairAt(STYLES[i],n).empty?Promise.resolve():Promise.all([0,1].map(j=>{const m=new Image();m.src=srcOf(i,n,j);return m.decode().catch(()=>{});}));
  /* 图片就绪后，新的一组淡入盖住旧的 */

@@ -529,13 +529,14 @@ html.rd-lock{overflow:hidden}
 .gstrip button{flex-basis:29%}
 }
 
-#gallery .gpic:is(.outfit,.portrait-fit,.cinema){aspect-ratio:3/2;isolation:isolate}
-#gallery .gpic:is(.outfit,.portrait-fit,.cinema) img{object-fit:contain;object-position:center}
+#gallery .gpic:is(.outfit,.portrait-fit){aspect-ratio:3/2;isolation:isolate}
+#gallery .gpic:is(.outfit,.portrait-fit) img{object-fit:contain;object-position:center}
 #gallery .gpic img.gback{object-fit:cover;object-position:center;filter:blur(18px);transform:scale(1.25);opacity:.48;z-index:-1}
-#gallery .gpic:is(.outfit,.portrait-fit,.cinema) img.gback{object-fit:cover}
+#gallery .gpic:is(.outfit,.portrait-fit) img.gback{object-fit:cover}
 .rd-fig .gpic.portrait-fit{aspect-ratio:1080/1277}
-.rd-fig .gpic.cinema{aspect-ratio:16/9}
-.rd-fig .gpic:is(.portrait-fit,.cinema) img{object-fit:contain;object-position:center}
+#gallery .gpair .gpic.cinema,.rd-fig .gpic.cinema{aspect-ratio:16/9}
+#gallery .gpic.cinema img,.rd-fig .gpic.cinema img{object-fit:cover;object-position:center}
+.rd-fig .gpic.portrait-fit img{object-fit:contain;object-position:center}
 
 .gpic.splash:not(.result) img{width:103.14%;left:-1.57%}
 .gpic.splash.result img{height:auto;width:97.05%;left:1.475%}
@@ -2677,7 +2678,7 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   const x=STYLES[i];
   if(stylePairAt(x,n).empty)return `<span class="gpic">${gHold(n,j)}</span>`;
   const crop=svCrop(x,stylePairAt(x,n));
-  const back=['outfit','portrait-fit','cinema'].includes(crop)?'<img class="gback" aria-hidden="true" draggable="false" alt="" '+(mini?'loading="lazy" ':'')+'src="'+esc(srcOf(i,n,j,'s'))+'">':'';
+  const back=['outfit','portrait-fit'].includes(crop)?'<img class="gback" aria-hidden="true" draggable="false" alt="" '+(mini?'loading="lazy" ':'')+'src="'+esc(srcOf(i,n,j,'s'))+'">':'';
   return `<span class="gpic ${crop} ${j?'result':''}">${back}<img ${mini?'loading="lazy"':'decoding="sync"'} draggable="false" alt="${mini?'':esc(x.name)+(j?'风格转写':'原始照片')}" src="${esc(srcOf(i,n,j,mini?'s':'m'))}"></span>`;
  }
  const ready=(i,n)=>stylePairAt(STYLES[i],n).empty?Promise.resolve():Promise.all([0,1].map(j=>{const m=new Image();m.src=srcOf(i,n,j);return m.decode().catch(()=>{});}));

@@ -1166,11 +1166,11 @@ html.rd-lock{overflow:hidden}
 <section class="sec" id="prompt" aria-labelledby="h-pr">
 <div class="sh" data-rv>
 <h2 class="h2" id="h-pr">Prompt</h2>
-<div class="sd"><p>Prompt 是写给 AI 的需求文档。文字提示词和风格转换，都能一键复制。</p></div>
+<div class="sd"><p>Prompt 是写给 AI 的需求文档。文字提示词和图片提示词，都能一键复制。</p></div>
 </div>
 <div class="ptabs" role="tablist" aria-label="提示词分类">
 <button class="ptab" type="button" role="tab" id="tab-text" aria-controls="tp-text" aria-selected="true" tabindex="0" data-tab="text">文字提示词<sup id="cntText"></sup></button>
-<button class="ptab" type="button" role="tab" id="tab-style" aria-controls="tp-style" aria-selected="false" tabindex="-1" data-tab="style">风格转换<sup id="cntStyle"></sup></button>
+<button class="ptab" type="button" role="tab" id="tab-style" aria-controls="tp-style" aria-selected="false" tabindex="-1" data-tab="style">图片提示词<sup id="cntStyle"></sup></button>
 </div>
 <div class="tpanel" id="tp-text" role="tabpanel" aria-labelledby="tab-text">
 <div class="kb" id="libPr" data-rv>
@@ -2551,7 +2551,7 @@ function openWork(i){if(i<0||i>=VIBE.length)return;const w=VIBE[i];
  showReader('work',i,{bt:`VIBE CODING · ${no2(i)} / ${VIBE.length}`,meta:w.cat,title:w.t,sum:w.sub,html:live+fmtBody(w.body),links,unit:'个作品',prev:VIBE[i-1]&&VIBE[i-1].t,next:VIBE[i+1]&&VIBE[i+1].t,hash:'work-'+w.id});}
 function openStyle(i){if(i<0||i>=STYLES.length)return;const x=STYLES[i],n=svPair[i]||0,p=stylePairAt(x,n);
  const fig=svSwitcher(i,x,n,"rdsw")+styleFigure(x,n);
- showReader('style',i,{bt:`PROMPT · 风格转换 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:(p.kw||x.kw).join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(stylePrompt(i,n))}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
+ showReader('style',i,{bt:`PROMPT · 图片提示词 · ${no2(i)} / ${STYLES.length}`,meta:x.en,title:x.name,sum:(p.kw||x.kw).join(' · '),links:`<button class="rl pri" type="button" data-scopy="${i}">复制提示词</button>`,html:fig+`<pre class="rd-pre">${esc(stylePrompt(i,n))}</pre>`,unit:'组',prev:STYLES[i-1]&&STYLES[i-1].name,next:STYLES[i+1]&&STYLES[i+1].name,hash:'style-'+sslug(x)});}
 function openSkill(i){if(i<0||i>=SKILLS.length)return;const s=SKILLS[i];
  showReader('skill',i,{bt:`AI SKILLS · ${no2(i)} / ${SKILLS.length}`,meta:s.id,title:s.t,sum:s.d,links:`<button class="rl pri" type="button" data-skcopy="${i}">复制 Skill</button><a class="rl" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub SKILL.md ↗</a>`,html:window.showSkillDemo&&showSkillDemo(s.id,s)||`<p class="lead">触发示例：“${esc(s.tr)}”</p>${window.skillMd?skillMd(s.body):`<pre class="rd-pre">${esc(s.body)}</pre>`}`,unit:'个 Skill',prev:SKILLS[i-1]&&SKILLS[i-1].t,next:SKILLS[i+1]&&SKILLS[i+1].t,hash:'skill-'+s.id});}
 function openPrompt(i){if(i<0||i>=PROMPTS.length)return;const p=PROMPTS[i];

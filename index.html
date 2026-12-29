@@ -10,7 +10,7 @@
 <script>(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){d.classList.remove('anim')},3500)}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Ms+Madi&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Ms+Madi&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
 /* VOICE: playful-precise studio portfolio — white paper, pink glass light
    IDEA: a neon sign / glass object sitting on a lightbox drafting grid
@@ -1086,8 +1086,8 @@ html.rd-lock{overflow:hidden}
 @media(max-width:800px){.facts dd{font-size:clamp(13px,3.55vw,15px);padding:10px 0;text-wrap:pretty}.facts .ctr{gap:6px}} .sig{font-family:"Ms Madi","Snell Roundhand",cursive}</style>
 <style>
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&display=swap">
-<link rel="stylesheet" href="skill-demo.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Long+Cang&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="skill-demo.css">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -1232,7 +1232,7 @@ html.rd-lock{overflow:hidden}
 <section id="mine" aria-label="Mine">
 <div class="screen about">
 <div class="frame">
-<div class="card"><img class="meira-art" src="media/meira-rose.png" width="1060" height="1484" alt="Meira 的抽象插画，偏分长发，戴着金色耳环微笑">
+<div class="card"><img class="meira-art" loading="lazy" decoding="async" src="media/m/meira-rose.png.webp" width="1060" height="1484" alt="Meira 的抽象插画，偏分长发，戴着金色耳环微笑">
 <div class="sig" aria-hidden="true">Meira</div></div>
 <div class="who">
 <h2 class="st" lang="en">Hi, I’m Meira.</h2>
@@ -1263,7 +1263,7 @@ html.rd-lock{overflow:hidden}
 </div>
 
 <script src="skill-demo.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" onload="window.startLenis&&startLenis()"></script>
 <script>
 {
 const root=document.documentElement;
@@ -2531,7 +2531,7 @@ const POST_CAT='AI 深度观察';
   zhiwei:[['记录','按住说，松手飞进灵动岛'],['图谱','单卡最多 3 条硬链接，不长成毛线'],['安全','批量改动先预览，5 秒内可撤销']],
   lumi:[['技术','SwiftUI + AppKit 原生 macOS 应用'],['隐私','默认离线，记忆只存在本机'],['呼出','单击人物，或按 ⌥ 空格']]};
  const TINT={cutflow:'#ffe6f0',zhiwei:'#ece6ff',lumi:'#ffeadd'};
- const SCENE={lumi:`<div class="lsc" aria-hidden="true"><div class="lsc-w"><div class="lsc-h"><i></i><div><b>Lumi</b><small>本地记忆</small></div><svg viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13"/></svg></div><div class="lsc-i">想和 Lumi 说点什么？<span><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span></div><div class="lsc-t"><span>聊天</span><span>待办</span><span>日程</span><span>专注</span></div></div><div class="lsc-k">随时按 <kbd>⌥</kbd><kbd>空格</kbd> 叫她出来</div><img class="lsc-p" src="media/lumi-focus.png" alt="" loading="lazy" decoding="async"></div>`};
+ const SCENE={lumi:`<div class="lsc" aria-hidden="true"><div class="lsc-w"><div class="lsc-h"><i></i><div><b>Lumi</b><small>本地记忆</small></div><svg viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13"/></svg></div><div class="lsc-i">想和 Lumi 说点什么？<span><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span></div><div class="lsc-t"><span>聊天</span><span>待办</span><span>日程</span><span>专注</span></div></div><div class="lsc-k">随时按 <kbd>⌥</kbd><kbd>空格</kbd> 叫她出来</div><img class="lsc-p" src="media/m/lumi-focus.png.webp" alt="" loading="lazy" decoding="async"></div>`};
  const vx=$('#vx'),N=VIBE.length;
  vx.innerHTML=VIBE.map((w,i)=>{const [name,kind]=w.t.split('·').map(x=>x.trim());const f=FACTS[w.id]||[];
   return `<article class="vx-card" style="--i:${i};--t:${TINT[w.id]||'#fff0f5'}" aria-label="${esc(name)}">
@@ -2611,11 +2611,14 @@ const sslug=x=>x.en.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const svPair={};
 /* 每个提示词固定 3 组示例图。补图：在 STYLES 对应风格里写 pairs:[{before:'原图',after:'风格图'},…]；上下拼好的海报写 {full:'海报'}。没写的组自动显示占位。 */
 
+/* 网页只用自动压缩过的图：s 宽 480 做缩略图，m 宽 1200 做展示；还没生成时退回原图 */
+const sized=(p,k)=>/^media\/[^/]+\.(jpe?g|png|webp)$/i.test(p||'')?p.replace('media/','media/'+k+'/')+'.webp':p;
+addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&/media\/[sm]\//.test(t.src))t.src=t.src.replace(/media\/[sm]\/(.+)\.webp$/,'media/$1');},true);
 function stylePairs(x){if(x._g)return x._g;const a=(x.pairs&&x.pairs.length?x.pairs:x.full?[{full:x.full}]:[{before:x.before,after:x.after}]).slice();return x._g=a;}
 const gHold=(n,j)=>`<span class="ghold"><b>第 ${n+1} 组</b>${j?'风格图':'原图'}准备中</span>`;
 function stylePairAt(x,n){const p=stylePairs(x);return p[Math.max(0,Math.min(p.length-1,n|0))];}
-function svFrame(x,n){const p=stylePairAt(x,n);if(p.full)return `<div class="svfull"><img src="${esc(p.full)}" alt="${esc(x.name)} 海报" loading="lazy"></div>`;
- return `<div class="svh"><span class="svl">原图</span><img src="${esc(p.before)}" alt="${esc(x.name)} 原图" loading="lazy" data-sv-img="before"></div><div class="svh"><span class="svl pk">风格图</span><img src="${esc(p.after)}" alt="${esc(x.name)} 风格图" loading="lazy" data-sv-img="after"></div>`;}
+function svFrame(x,n){const p=stylePairAt(x,n);if(p.full)return `<div class="svfull"><img src="${esc(sized(p.full,'m'))}" alt="${esc(x.name)} 海报" loading="lazy"></div>`;
+ return `<div class="svh"><span class="svl">原图</span><img src="${esc(sized(p.before,'m'))}" alt="${esc(x.name)} 原图" loading="lazy" data-sv-img="before"></div><div class="svh"><span class="svl pk">风格图</span><img src="${esc(sized(p.after,'m'))}" alt="${esc(x.name)} 风格图" loading="lazy" data-sv-img="after"></div>`;}
 function svSwitcher(i,x,n,cls){const c=stylePairs(x).length;if(c<2)return '';
  return `<div class="svsw${cls?' '+cls:''}" role="group" aria-label="切换「${esc(x.name)}」示例">${stylePairs(x).map((_,k)=>`<button type="button" data-svstyle="${i}" data-svpair="${k}" aria-pressed="${k===n}" aria-label="第 ${k+1} 组">${k+1}</button>`).join('')}</div>`;}
 function svCredit(x,n){const c=stylePairAt(x,n).credit;if(!c)return '';
@@ -2625,10 +2628,10 @@ function svCard(x,i){const n=svPair[i]||0,shot=`<button class="svf" type="button
  const media=stylePairs(x).length>1?`<div class="svshot">${shot}${svSwitcher(i,x,n)}</div>`:shot;
  return `<article class="sv" data-svcard="${i}">${media}<div class="svb"><h3>${esc(x.name)}<span lang="en">${esc(x.en)}</span></h3><div class="svkw">${x.kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><div class="svact"><button class="cbtn" type="button" data-scopy="${i}">复制提示词</button><button class="wl" type="button" data-sv="${i}">查看提示词</button></div></div></article>`;}
 const svCrop=(x,p)=>p.crop||(p.full&&!p.before?({'Night Shift':'night','Clay Play':'clay','Pear Season':'pear'}[x.title]||''):'');
-function styleFigure(x,n){const p=stylePairAt(x,n);if(p.stack)return `<figure class="rd-fig street-print"><img src="${esc(p.before)}" alt="原图"><img src="${esc(p.after)}" alt="风格转写"></figure>`;if(p.full)return `<figure class="rd-fig street-print"><img src="${esc(p.full)}" alt="${esc(x.name)} 第 ${n+1} 组完整海报"></figure>`;return `<figure class="rd-fig">${[0,1].map(j=>`<div><span class="gpic ${svCrop(x,p)} ${j?'result':''}">${p.empty?gHold(n,j):`<img src="${esc(p.full||(j?p.after:p.before))}" alt="${esc(x.name)} ${j?'风格图':'原图'}">`}</span><span class="svl ${j?'pk':''}">${j?'风格图':'原图'}</span></div>`).join('')}</figure>${svCredit(x,n)}`;}
+function styleFigure(x,n){const p=stylePairAt(x,n);if(p.stack)return `<figure class="rd-fig street-print"><img src="${esc(sized(p.before,'m'))}" alt="原图"><img src="${esc(sized(p.after,'m'))}" alt="风格转写"></figure>`;if(p.full)return `<figure class="rd-fig street-print"><img src="${esc(sized(p.full,'m'))}" alt="${esc(x.name)} 第 ${n+1} 组完整海报"></figure>`;return `<figure class="rd-fig">${[0,1].map(j=>`<div><span class="gpic ${svCrop(x,p)} ${j?'result':''}">${p.empty?gHold(n,j):`<img src="${esc(sized(p.full||(j?p.after:p.before),'m'))}" alt="${esc(x.name)} ${j?'风格图':'原图'}">`}</span><span class="svl ${j?'pk':''}">${j?'风格图':'原图'}</span></div>`).join('')}</figure>${svCredit(x,n)}`;}
 function stylePrompt(i,n=svPair[i]||0){const x=STYLES[i];return stylePairAt(x,n).prompt||x.prompt;}
 function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs(x);n=Math.max(0,Math.min(pairs.length-1,n|0));svPair[i]=n;const p=pairs[n];$("#vcTurn").dispatchEvent(new CustomEvent("sync-poster",{detail:{i,n}}));
- const card=$(`[data-svcard="${i}"]`);if(card){const b=$('[data-sv-img="before"]',card),a=$('[data-sv-img="after"]',card);if(b)b.src=p.before;if(a)a.src=p.after;$$('[data-svpair]',card).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));}
+ const card=$(`[data-svcard="${i}"]`);if(card){const b=$('[data-sv-img="before"]',card),a=$('[data-sv-img="after"]',card);if(b)b.src=sized(p.before,'m');if(a)a.src=sized(p.after,'m');$$('[data-svpair]',card).forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.svpair===n)));}
  if(rdKind==='style'&&rdI===i){
   const fig=$('.rd-fig',rd);$('.svcred',rd)?.remove();
   if(fig)fig.outerHTML=styleFigure(x,n);
@@ -2676,13 +2679,13 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
  view.addEventListener('focusout',()=>queueMicrotask(syncTimer));
  motion.addEventListener('change',e=>{paused=e.matches;syncTimer()});
 
- function srcOf(i,n,j){const p=stylePairAt(STYLES[i],n);return j?(p.full||p.after):(p.before||p.full);}
+ function srcOf(i,n,j,k='m'){const p=stylePairAt(STYLES[i],n);return sized(j?(p.full||p.after):(p.before||p.full),k);}
  function pic(i,n,j,mini){
   const x=STYLES[i];
   if(stylePairAt(x,n).empty)return `<span class="gpic">${gHold(n,j)}</span>`;
   const crop=svCrop(x,stylePairAt(x,n));
-  const back=['outfit','portrait-fit','cinema'].includes(crop)?'<img class="gback" aria-hidden="true" draggable="false" alt="" '+(mini?'loading="lazy" ':'')+'src="'+esc(srcOf(i,n,j))+'">':'';
-  return `<span class="gpic ${crop} ${j?'result':''}">${back}<img ${mini?'loading="lazy"':'decoding="sync"'} draggable="false" alt="${mini?'':esc(x.name)+(j?'风格转写':'原始照片')}" src="${esc(srcOf(i,n,j))}"></span>`;
+  const back=['outfit','portrait-fit','cinema'].includes(crop)?'<img class="gback" aria-hidden="true" draggable="false" alt="" '+(mini?'loading="lazy" ':'')+'src="'+esc(srcOf(i,n,j,'s'))+'">':'';
+  return `<span class="gpic ${crop} ${j?'result':''}">${back}<img ${mini?'loading="lazy"':'decoding="sync"'} draggable="false" alt="${mini?'':esc(x.name)+(j?'风格转写':'原始照片')}" src="${esc(srcOf(i,n,j,mini?'s':'m'))}"></span>`;
  }
  const ready=(i,n)=>stylePairAt(STYLES[i],n).empty?Promise.resolve():Promise.all([0,1].map(j=>{const m=new Image();m.src=srcOf(i,n,j);return m.decode().catch(()=>{});}));
  /* 图片就绪后，新的一组淡入盖住旧的 */
@@ -2698,7 +2701,8 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   if(RM){prev.remove();return;}
   el.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'}).onfinish=()=>{while(view.firstElementChild!==el&&el.isConnected)view.firstElementChild.remove();};
  }
- const warm=()=>{[1,-1].forEach(d=>{const k=(current+d+total)%total;ready(k,svPair[k]||0);});stylePairs(STYLES[current]).forEach((_,k)=>ready(current,k));};
+ /* 只提前准备马上要播的那一组 */
+ const warm=()=>{const c=stylePairs(STYLES[current]).length;if(c>1)ready(current,((svPair[current]||0)+1)%c);};
  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();warm();}}).observe(stage);
  strip.innerHTML=STYLES.map((x,i)=>`<button type="button" data-index="${i}">${pic(i,0,1,true)}<b>${num(i)} ${esc(x.name)}</b></button>`).join('');
  function select(i,n){
@@ -2712,7 +2716,7 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   show(current,n);
   Array.from(grp.querySelectorAll('[data-gp]')).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));
   restart(n);
-  if(!first&&previous===current){$('#gcredit').innerHTML=svCredit(x,n);return}
+  if(!first&&previous===current){warm();$('#gcredit').innerHTML=svCredit(x,n);return}
   if(!first)warm();
   $('#gname').innerHTML=`<h3>${esc(x.name)}</h3><small>${esc(x.en)}</small>`;
   $$('[data-gp]',grp).forEach((b,k)=>{b.setAttribute('aria-pressed',String(k===n));b.toggleAttribute('data-empty',!!stylePairAt(x,k).empty);});
@@ -2819,7 +2823,7 @@ $$('.sec').forEach(s=>{const c=document.createElement('div');c.className='cols';
 
 /* ---------------- smooth scroll ---------------- */
 let lenis=null;
-if(!RM&&window.Lenis){try{lenis=new Lenis({lerp:.1,smoothWheel:true});}catch(e){lenis=null;}}
+window.startLenis=()=>{if(lenis||RM||!window.Lenis)return;try{lenis=new Lenis({lerp:.1,smoothWheel:true});if(rdI>=0)lenis.stop();}catch(e){lenis=null;}};startLenis();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');e.preventDefault();if(id.length<2)return;const el=document.querySelector(id);if(!el)return;nav.classList.remove('open');$('.mb').setAttribute('aria-expanded','false');if(lenis)lenis.scrollTo(el);else el.scrollIntoView({behavior:RM?'auto':'smooth'});});
 $('.mb').addEventListener('click',()=>{const o=nav.classList.toggle('open');$('.mb').setAttribute('aria-expanded',String(o));});
 
@@ -3277,8 +3281,8 @@ function paint(){
    const rx=(1+.27*co)*cu,ry=.47*Math.sin(2*u)+.265*si+.13*su*co
    // Smooth heart with a rounded valley and a continuous tangent at the base.
    const dip=Math.exp(8*(-su-1))
-   const hx=cu*(.94-.27*su)*(.94+.17*co)
-   const hy=(.94*su+.59*dip-.105)*(.94+.15*co)+.115*si
+   const hx=cu*(.94-.27*su)*(.84+.27*co)
+   const hy=(.94*su+.59*dip-.105)*(.84+.25*co)+.17*si
    const xx=a*rx+b*r*cu+c*hx,yy=a*ry+b*r*su+c*hy
    const X=xx*Math.cos(angle)-yy*Math.sin(angle)+x*.06*si,Y=xx*Math.sin(angle)+yy*Math.cos(angle)+y*.06*co
    if(n===0)ctx.moveTo(X,Y);else ctx.lineTo(X,Y)

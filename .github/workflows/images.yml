@@ -1,0 +1,58 @@
+# media/ 里的原图一有更新，就自动生成网页用的小图（media/s，宽 480）和中图（media/m，宽 1200）。原图不动。
+name: 压缩图片
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'media/*.jpg'
+      - 'media/*.jpeg'
+      - 'media/*.png'
+      - 'media/*.webp'
+      - '.github/workflows/images.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: images
+jobs:
+  resize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow==11.3.0
+      - shell: python
+        run: |
+          import hashlib, json, os
+          from PIL import Image, ImageOps
+          book = 'media/.sizes.json'
+          old = json.load(open(book)) if os.path.exists(book) else {}
+          new = {}
+          for name in sorted(os.listdir('media')):
+              if not name.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                  continue
+              src = 'media/' + name
+              new[name] = hashlib.sha1(open(src, 'rb').read()).hexdigest()
+              outs = [('media/s/' + name + '.webp', 480, 72), ('media/m/' + name + '.webp', 1200, 80)]
+              if old.get(name) == new[name] and all(os.path.exists(o[0]) for o in outs):
+                  continue
+              im = ImageOps.exif_transpose(Image.open(src))
+              icc = im.info.get('icc_profile')
+              im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
+              for out, width, quality in outs:
+                  os.makedirs(os.path.dirname(out), exist_ok=True)
+                  small = im.copy()
+                  small.thumbnail((width, width * 2), Image.LANCZOS)
+                  small.save(out, quality=quality, method=5, icc_profile=icc)
+          json.dump(new, open(book, 'w'), indent=0, sort_keys=True)
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add media/s media/m media/.sizes.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '自动生成网页用的小图和中图'
+          git pull --rebase origin main
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true

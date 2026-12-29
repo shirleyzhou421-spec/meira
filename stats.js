@@ -18,8 +18,10 @@
   s.async = true;
   s.src = 'https://hm.baidu.com/hm.js?' + SITE_ID;
   document.head.append(s);
-  /* 三层：做了什么 / 哪一类 / 具体哪个 */
-  const send = (what, type, name) => window._hmt.push(['_trackEvent', what, type || '点击', name || '-']);
+  /* 百度免费版看不到"事件"，所以把每个动作记成一个虚拟页面：/做了什么/哪一类/具体哪个
+     在"受访页面"看排行，在"转化路径"看漏斗 */
+  const clean = t => t.trim().replace(/[\s/?#&%*]+/g, '-');
+  const send = (...parts) => window._hmt.push(['_trackPageview', '/' + parts.filter(Boolean).map(clean).join('/')]);
 
   /* 1. 看到了哪个板块：停留满 1 秒才算，每次访问每个板块只记一次 */
   const AREAS = { vibecoding: '作品', skills: 'Skills', prompt: '提示词', writing: '文章', mine: '关于我' };

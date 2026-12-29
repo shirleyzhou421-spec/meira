@@ -528,6 +528,10 @@ html.rd-lock{overflow:hidden}
 #gallery #gcopy{min-width:120px}
 .gstrip button{flex-basis:29%}
 }
+.gpic.portrait-fit img{object-fit:contain;object-position:center}
+.gpic.cinema{aspect-ratio:16/9}
+.gpic.splash:not(.result) img{width:103.14%;left:-1.57%}
+.gpic.splash.result img{height:auto;width:97.05%;left:1.475%}
 #gallery .ggrp[hidden]{display:none}
 #gallery.outfit-mode .gbar{grid-template-columns:1fr auto}
 .gpair .gpic.outfit,.rd-fig .gpic.outfit{aspect-ratio:3/4}
@@ -2017,6 +2021,172 @@ const STYLES=[
         "crop": "outfit"
       }
     ]
+  },
+  {
+    "name": "水彩娃娃肖像",
+    "en": "Watercolor Dolls",
+    "title": "格纹蝴蝶结",
+    "kw": [
+      "水彩纸",
+      "彩铅",
+      "娃娃肖像"
+    ],
+    "prompt": "【任务】\n把照片中的人物画成一幅有童书气息的水彩半身像。\n\n【画幅】\n每张上传照片独立输出一张 3:4 竖版对照图。沿水平中线均分，上半幅铺满原照片，下半幅只画同一场景的转绘。两幅无缝相接，不加边框、色带、缩略图或分隔文字。\n\n【保留】\n以原片为准，核对人物数量、朝向、表情、衣着和手中物件。人与人或动物之间的距离、视线和接触位置都要对应。上半幅不加字，适配画幅时只延展背景。\n\n【转绘】\n从原照选出一处最有辨识度的配饰或发型，保留它的形状和颜色。把头画得圆而略大，肩膀收窄，保留原来的歪头角度。眼白呈椭圆，虹膜略偏向原来的视线方向，睫毛用几笔短线，鼻尖与双颊以淡橘红晕开。用深棕彩铅勾出碎发、衣物褶皱和配饰纹理。\n\n象牙色水彩纸上保留颜料沉积和干笔颗粒。省略摄影背景，发饰与肩膀周围留白。避免塑料质感、整圈黑描边和过度写实的五官。\n\n【署名】\n只在插画最底部右侧用小号手写字标注“Prompt by @Meira”，留足边距，画面其他位置不加字。",
+    "pairs": [
+      {
+        "full": "media/meira-p28a.webp"
+      },
+      {
+        "full": "media/meira-p28b.webp"
+      }
+    ]
+  },
+  {
+    "name": "钢笔淡彩速写",
+    "en": "Ink and Wash",
+    "title": "和猫贴贴",
+    "kw": [
+      "钢笔",
+      "淡彩",
+      "留白"
+    ],
+    "prompt": "【任务】\n将照片画成一页轻盈的钢笔淡彩人物速写。\n\n【画幅】\n每张上传照片独立输出一张 3:4 竖版对照图。沿水平中线均分，上半幅铺满原照片，下半幅只画同一场景的转绘。两幅无缝相接，不加边框、色带、缩略图或分隔文字。\n\n【保留】\n以原片为准，核对人物数量、朝向、表情、衣着和手中物件。人与人或动物之间的距离、视线和接触位置都要对应。上半幅不加字，适配画幅时只延展背景。\n\n【转绘】\n先抓住最有情绪的一处动作。用轻重不一的细钢笔线描出眼睑、鼻尖、嘴角与接触轮廓，保留真实脸型。发梢用游离的细线，头发暗部用原色透明水彩叠染。衣物边缘可断开，亮面露出白纸。\n\n去掉杂乱环境，只画主体与动作必需的物件。动物用成片的毛色和几根须线概括，避免逐根刻画。让颜料在暗部有自然水痕，避免厚涂、统一黑边和大眼卡通比例。\n\n【署名】\n只在插画最底部右侧用小号手写字标注“Prompt by @Meira”，留足边距，画面其他位置不加字。",
+    "pairs": [
+      {
+        "full": "media/meira-p29a.webp"
+      },
+      {
+        "before": "media/meira-p29d-a.webp",
+        "after": "media/meira-p29d-b.webp",
+        "credit": {
+          "by": "Soap Boy 1",
+          "href": "https://commons.wikimedia.org/wiki/File:Old_potter,_Jaipur_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "sa": true
+        },
+        "crop": "portrait-fit"
+      },
+      {
+        "full": "media/meira-p29c.webp"
+      }
+    ]
+  },
+  {
+    "name": "田园故事绘本",
+    "en": "Country Tales",
+    "title": "柿子熟了",
+    "kw": [
+      "田园",
+      "水粉",
+      "绘本"
+    ],
+    "prompt": "【任务】\n将日常生活的一个瞬间重绘成一幅温暖的乡野故事绘本插画。\n\n【画幅】\n每张上传照片独立输出一张 3:4 竖版对照图。沿水平中线均分，上半幅铺满原照片，下半幅只画同一场景的转绘。两幅无缝相接，不加边框、色带、缩略图或分隔文字。\n\n【保留】\n以原片为准，核对人物数量、朝向、表情、衣着和手中物件。人与人或动物之间的距离、视线和接触位置都要对应。上半幅不加字，适配画幅时只延展背景。\n\n【转绘】\n让主角的神态讲故事。保留年龄、笑纹与生活痕迹，稍微放大眼神与手势，鼻尖带暖红。用不透明水粉铺出柔软的面，衣服用细排线和小花纹表现布料。\n\n把原环境归纳为前景、中景和远景。前景用原有器物或植物围住画面，背景用深浅错落的绿色点染和几处亮色提气。让衣着与环境形成冷暖呼应，画到四边。不要强行添加花园、改换季节、抹去年龄或复制人物。\n\n【署名】\n只在插画最底部右侧用小号手写字标注“Prompt by @Meira”，留足边距，画面其他位置不加字。",
+    "pairs": [
+      {
+        "full": "media/meira-p30a.webp"
+      },
+      {
+        "before": "media/meira-p30f-a.webp",
+        "after": "media/meira-p30f-b.webp",
+        "credit": {
+          "by": "Cdasbd",
+          "href": "https://commons.wikimedia.org/wiki/File:After_collecting_tea_leaves_all_day%2C_she_heads_home.jpg",
+          "license": "CC BY-SA 4.0",
+          "sa": true
+        }
+      },
+      {
+        "full": "media/meira-p30b.webp"
+      }
+    ]
+  },
+  {
+    "name": "复古时装插画",
+    "en": "Vintage Fashion",
+    "title": "回眸与折扇",
+    "kw": [
+      "时装",
+      "复古",
+      "动画角色"
+    ],
+    "prompt": "【任务】\n把照片中的人物设计成一幅有戏剧表情的复古时装动画角色插画。\n\n【画幅】\n每张上传照片独立输出一张 3:4 竖版对照图。沿水平中线均分，上半幅铺满原照片，下半幅只画同一场景的转绘。两幅无缝相接，不加边框、色带、缩略图或分隔文字。\n\n【保留】\n以原片为准，核对人物数量、朝向、表情、衣着和手中物件。人与人或动物之间的距离、视线和接触位置都要对应。上半幅不加字，适配画幅时只延展背景。\n\n【转绘】\n从原片提炼一条贯穿头、颈、肩和手势的动作线。颈部稍长，肩线收窄，手指修长，脸颊带柔和玫瑰色。用弯眉、眼神和小巧的嘴形放大原有情绪。头发归纳为有节奏的深色块。用少量高光表现衣料、耳饰或随身物件。\n\n保留最有辨识度的服装剪影和配色。背景只留浅灰或米白的场景轮廓，用哑光平涂和少量干刷收边。避免立体渲染、过度装饰、僵硬的关节和多余手指。\n\n【署名】\n只在插画最底部右侧用小号手写字标注“Prompt by @Meira”，留足边距，画面其他位置不加字。",
+    "pairs": [
+      {
+        "full": "media/meira-p31a.webp"
+      },
+      {
+        "full": "media/meira-p31b.webp"
+      },
+      {
+        "full": "media/meira-p31c.webp"
+      }
+    ]
+  },
+  {
+    "name": "黑线小人剧场",
+    "en": "Tiny Doodles",
+    "title": "猫咪瑜伽",
+    "kw": [
+      "微缩",
+      "黑线涂鸦",
+      "童趣"
+    ],
+    "prompt": "【任务】\n把日常照片里的一瞬间，变成一出由黑线小人参与的微型喜剧。\n\n【画幅】\n每张上传照片独立输出一张 3:4 竖版对照图。沿水平中线均分，上半幅铺满原照片，下半幅只画同一场景的转绘。两幅无缝相接，不加边框、色带、缩略图或分隔文字。\n\n【保留】\n以原片为准，核对人物数量、朝向、表情、衣着和手中物件。人与人或动物之间的距离、视线和接触位置都要对应。上半幅不加字，适配画幅时只延展背景。\n\n【转绘】\n找出照片里最有意思的一件事。可以是动作的方向、快要失去的平衡，或两个主体的默契。只留下让这件事成立的主体和道具，沿真实边缘提取，保留摄影质感、比例和触地阴影。用原图中最浅的颜色或暖白作底，留出充足空白。\n\n用细黑笔画 2 至 4 个小人。让他们踩到、抓住、接住或模仿照片中的东西，所有动作围绕同一个笑点。线条不涂彩，眼睛只点两笔。可用少量彩色蜡笔点出道具和动作轨迹。小人不要挡住主角的脸和关键动作。\n\n【旁白】\n在动作终点写一句 2 至 4 个词的俏皮英文，像场边传来的轻声提醒。手写字沿轮廓自然排开，只用一处。\n\n【署名】\n只在插画最底部右侧用小号手写字标注“Prompt by @Meira”，留足边距，画面其他位置不加字。",
+    "pairs": [
+      {
+        "full": "media/meira-p32b.webp"
+      },
+      {
+        "full": "media/meira-p32d.webp",
+        "crop": "splash"
+      },
+      {
+        "full": "media/meira-p32c.webp"
+      }
+    ]
+  },
+  {
+    "name": "无厘头电影插画",
+    "en": "Comedy Stills",
+    "title": "阿星出招",
+    "kw": [
+      "电影",
+      "喜剧",
+      "水粉"
+    ],
+    "prompt": "【任务】\n将上传的电影画面画成一幅有无厘头喜感的复古水粉插画。沿用原图宽高比和镜头角度，保留服饰、关键动作和场景关系。\n\n【表演】\n从原图找到最有戏的一瞬。单人强调眉眼和姿势，双人放大体态反差，群像让旁观者的反应衬托主角。用一本正经的表情表现荒诞感。\n\n【色彩】\n深蓝和墨绿压住暗部，桃红、暖橘和米白提亮人物。以大块干刷水粉组织背景，边缘露出颗粒和少量冷色轮廓光。\n\n【署名】\n只在插画最底部右侧用小号手写字标注“Prompt by @Meira”，留足边距，画面其他位置不加字。",
+    "pairs": [
+      {
+        "before": "media/meira-p33d-a.webp",
+        "after": "media/meira-p33d-b.webp",
+        "crop": "cinema",
+        "credit": {
+          "by": "《功夫》（2004）",
+          "href": "https://www.themoviedb.org/movie/9470/images/backdrops",
+          "film": true
+        }
+      },
+      {
+        "before": "media/meira-p33e-a.webp",
+        "after": "media/meira-p33e-b.webp",
+        "crop": "cinema",
+        "credit": {
+          "by": "《功夫》（2004）",
+          "href": "https://www.themoviedb.org/movie/9470/images/backdrops",
+          "film": true
+        }
+      },
+      {
+        "before": "media/meira-p33f-a.webp",
+        "after": "media/meira-p33f-b.webp",
+        "crop": "cinema",
+        "credit": {
+          "by": "《功夫》（2004）",
+          "href": "https://www.themoviedb.org/movie/9470/images/backdrops",
+          "film": true
+        }
+      }
+    ]
   }
 ];
 const PROMPTS=[
@@ -2400,7 +2570,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.ctr [data-copy]
 const sslug=x=>x.en.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const svPair={};
 /* 每个提示词固定 3 组示例图。补图：在 STYLES 对应风格里写 pairs:[{before:'原图',after:'风格图'},…]；上下拼好的海报写 {full:'海报'}。没写的组自动显示占位。 */
-const GROUPS=3;
+
 function stylePairs(x){if(x._g)return x._g;const a=(x.pairs&&x.pairs.length?x.pairs:x.full?[{full:x.full}]:[{before:x.before,after:x.after}]).slice();return x._g=a;}
 const gHold=(n,j)=>`<span class="ghold"><b>第 ${n+1} 组</b>${j?'风格图':'原图'}准备中</span>`;
 function stylePairAt(x,n){const p=stylePairs(x);return p[Math.max(0,Math.min(p.length-1,n|0))];}
@@ -2409,6 +2579,7 @@ function svFrame(x,n){const p=stylePairAt(x,n);if(p.full)return `<div class="svf
 function svSwitcher(i,x,n,cls){const c=stylePairs(x).length;if(c<2)return '';
  return `<div class="svsw${cls?' '+cls:''}" role="group" aria-label="切换「${esc(x.name)}」示例">${stylePairs(x).map((_,k)=>`<button type="button" data-svstyle="${i}" data-svpair="${k}" aria-pressed="${k===n}" aria-label="第 ${k+1} 组">${k+1}</button>`).join('')}</div>`;}
 function svCredit(x,n){const c=stylePairAt(x,n).credit;if(!c)return '';
+ if(c.sa||c.film)return '<p class="svcred">'+(c.film?'原片 · ':'摄影 · ')+'<a target="_blank" rel="noopener" href="'+esc(c.href)+'">'+esc(c.by)+'</a>'+(c.sa?' · 原照及插画改编遵循 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>':' · 电影画面转绘')+'</p>';
  return `<p class="svcred">原图照片：<a href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.by)}</a>，<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">${esc(c.license)}</a></p>`;}
 function svCard(x,i){const n=svPair[i]||0,shot=`<button class="svf" type="button" data-sv="${i}" aria-label="查看「${esc(x.name)}」的提示词">${svFrame(x,n)}</button>`;
  const media=stylePairs(x).length>1?`<div class="svshot">${shot}${svSwitcher(i,x,n)}</div>`:shot;
@@ -2430,7 +2601,8 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
  let current=0,start=null,dragged=false;
  const num=i=>String(i+1).padStart(2,'0');
  const view=$('.gview',stage),grp=$('#gallery .ggrp');let turnId=0;
- grp.innerHTML=Array.from({length:GROUPS},(_,k)=>`<button type="button" data-gp="${k}" aria-label="示例 ${k+1} / ${GROUPS}"><span></span></button>`).join('');
+ function indicators(GROUPS){if(grp.childElementCount===GROUPS)return;grp.innerHTML=Array.from({length:GROUPS},(_,k)=>`<button type="button" data-gp="${k}" aria-label="示例 ${k+1} / ${GROUPS}"><span></span></button>`).join('');
+ }
  const fill=document.createElement('i'),motion=matchMedia('(prefers-reduced-motion: reduce)');
  let timer,paused=motion.matches,inSight=false;
  function canRun(){return !paused&&inSight&&!document.hidden&&$('#reader').hidden&&!$('#tp-style').hidden&&!view.contains(document.activeElement)}
@@ -2451,6 +2623,7 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
  function advance(d){
   const n=svPair[current]||0;
   if(grp.hidden)return;
+  const GROUPS=stylePairs(STYLES[current]).length;
   for(let j=1;j<=GROUPS;j++){
    const next=(n+d*j+GROUPS)%GROUPS;
    if(!stylePairAt(STYLES[current],next).empty){setStylePair(current,next);break}
@@ -2493,6 +2666,7 @@ function setStylePair(i,n){const x=STYLES[i];if(!x)return;const pairs=stylePairs
   svPair[current]=n;
   const x=STYLES[current];
   $('#gallery').classList.toggle('outfit-mode',x.art==='twin');
+  indicators(stylePairs(x).length);
   show(current,n);
   Array.from(grp.querySelectorAll('[data-gp]')).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));
   restart(n);

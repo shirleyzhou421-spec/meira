@@ -1089,6 +1089,106 @@ html.rd-lock{overflow:hidden}
 </style>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Long+Cang&display=swap">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="skill-demo.css">
+<style>
+.links a{font-weight:500}.links a[aria-current=true]{font-weight:600}
+@media(min-width:901px){.nav .links{font-size:clamp(14px,1.08vw,17px)}}
+#vibecoding .sd,#skills .sd,#prompt .sd,#writing .sd,.vx-how,.vx-more,.kb-bar,.kb-foot,.sk2-rule,#spCap,.ptab sup,.glabel small,.glabel b,.arch,.facts .ctr,.facts>div:last-child,.mfin>p:not(.copy){display:none!important}
+.sec:not(#intro) .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:clamp(28px,3.3vw,56px)}
+.repo{font:550 15px var(--sans);display:inline-flex;align-items:center;gap:6px}.repo span{color:var(--pink);font-size:21px}.repo:hover{color:var(--pink)}
+#skills,#prompt{padding-block:clamp(78px,7.8vw,138px)}
+.kb .tile{cursor:pointer}
+.kb .tile b{line-height:1.24}
+.mfin .ctr{margin-top:32px}
+@media(max-width:1050px){.kb-grid,#libPr .kb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#libPr .tile:nth-child(n){grid-column:auto}#libPr .tile:last-child{grid-column:1/-1}}
+@media(max-width:620px){#skills,#prompt,#writing,#vibecoding{padding-inline:5vw}.sec .sh .h2{font-size:clamp(32px,10vw,44px)}.ptabs{gap:24px}.ptabs .ptab{font-size:21px;padding-bottom:9px}.kb-grid{gap:10px}.kb .tile{padding:16px 13px;min-height:170px;border-radius:16px}.kb .tile b{font-size:18px}.kb .tile-d{font-size:13px;min-height:39px}.tile .line-icon{width:36px;height:36px;border-radius:11px}.tile .line-icon svg{width:22px}.tile .tile-cp{right:4px;top:11px}.tile-cp svg{width:17px;height:17px}.repo{font-size:14px}.tile .motif{padding-bottom:16px}#libPr .tile:last-child .tile-d{min-height:auto}}
+
+
+.kb .kb-grid,#libPr .kb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.2vw,22px)}
+#libPr .tile:nth-child(n){grid-column:auto}
+#libPr .tile:last-child{grid-column:1/-1}
+.kb .tile:nth-child(n){
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;align-items:center;
+ padding:clamp(20px,1.95vw,34px) clamp(16px,1.7vw,32px) clamp(20px,1.95vw,34px) clamp(24px,2.1vw,38px);
+ gap:6px clamp(16px,1.5vw,26px);background:rgba(255,255,255,.86);border:1px solid #e9e2e6;
+ border-radius:18px;min-height:clamp(114px,9vw,152px);box-shadow:none;transform:none;transition:border-color .25s,background-color .25s
+}
+.kb .tile:is(:hover,:focus-visible){border-color:#ff91bd;background:#fff;box-shadow:none;transform:none}
+.stationery{color:var(--tone);display:grid;place-items:center;grid-area:1 / 1 / span 2;width:clamp(54px,4.5vw,76px);aspect-ratio:1;border-radius:30%;background:color-mix(in srgb,var(--wash) 76%,white)}
+.original-mark{width:56%;display:block;overflow:visible}
+.kb .tile b{grid-area:1 / 2;align-self:end;font-size:clamp(19px,1.55vw,26px);letter-spacing:-.025em;font-weight:680;text-wrap:pretty}
+.kb .tile-d{grid-area:2 / 2;align-self:start;color:#756570;font-size:clamp(14px,1.08vw,17px);line-height:1.45;min-height:0;padding:0}
+.kb .tile .tile-cp{position:static;grid-area:1 / 3 / span 2;align-self:center;justify-self:end;display:grid;place-items:center;width:40px;height:40px;transform:none;border-radius:12px}
+.kb .tile .tile-cp:not(.ok){background:transparent}
+.kb .tile .tile-cp:not(.ok) svg{stroke:#93848d;stroke-width:1.55;width:20px;height:20px}
+.kb .tile .tile-cp:not(.ok):is(:hover,:focus-visible){background:#fff1f7}
+.kb .tile .tile-cp:not(.ok):is(:hover,:focus-visible) svg{stroke:var(--pink)}
+@media(max-width:900px) and (min-width:621px){
+#skills,#prompt,#writing,#vibecoding{padding-inline:5vw}
+.sec .sh .h2{font-size:clamp(38px,6vw,52px)}
+.ptabs{gap:28px}.ptabs .ptab{font-size:23px;padding-bottom:10px}
+}
+@media(max-width:1020px){
+.kb .tile:nth-child(n){padding:20px 10px 20px 17px;gap:5px 11px;min-height:108px}
+.stationery{width:46px}.kb .tile b{font-size:18px}.kb .tile-d{font-size:13px}
+.kb .tile .tile-cp{width:36px}
+}
+@media(max-width:740px){
+.kb .kb-grid,#libPr .kb-grid{grid-template-columns:1fr;gap:10px}
+.kb .tile:nth-child(n){min-height:94px;padding:17px 10px 17px 16px;gap:4px 13px;border-radius:15px}
+.kb .tile b{font-size:18px}.kb .tile-d{font-size:14px}
+.kb .tile .tile-cp{width:40px}
+}
+@media(max-width:365px){.kb .tile:nth-child(n){padding-inline:10px 6px;column-gap:8px}.stationery{width:40px}.kb .tile-d{font-size:13px}}
+
+
+@media(min-width:1051px){
+.kb .kb-grid,#libPr .kb-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.3vw,24px)}
+#libPr .tile:last-child{grid-column:auto}
+.kb .tile:nth-child(n){display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-start;padding:clamp(19px,1.85vw,34px);gap:7px;min-height:clamp(178px,14vw,242px)}
+.kb .tile .stationery{width:clamp(46px,3.8vw,64px);margin:0 0 clamp(13px,1.2vw,23px);border-radius:28%}
+.kb .tile .tile-cp{position:absolute;top:clamp(16px,1.55vw,29px);right:clamp(12px,1.1vw,22px)}
+.kb .tile b,.kb .tile-d{align-self:stretch}
+.kb .tile b{font-size:clamp(18px,1.52vw,26px);line-height:1.32}
+.kb .tile-d{font-size:clamp(13px,1.04vw,18px);text-wrap:pretty}
+#libPr .tile:nth-child(3) b{font-size:clamp(17px,1.45vw,25px)}
+}
+
+.kb .tile:nth-child(n){
+ --edge:color-mix(in srgb,var(--tint) 6%,#e9e7ea);
+ border:1px solid var(--edge);border-radius:19px;
+ background:radial-gradient(ellipse 88% 90% at 6% -12%,color-mix(in srgb,var(--tint) 6%,transparent),transparent),linear-gradient(166deg,#fffe 5%,#fff 88%);
+ box-shadow:inset 0 1px 0 white,0 2px 3px #30112c03,0 9px 22px -12px #38123112;
+ transition:box-shadow .3s,border-color .3s,transform .3s
+}
+.kb .tile:nth-child(n):before{
+ content:"";display:block;position:absolute;inset:0 0 auto auto;width:72%;height:59%;z-index:-1;pointer-events:none;opacity:.68;
+ background:radial-gradient(circle,color-mix(in srgb,var(--tint) 32%,transparent) .85px,transparent 1px) 0 0 / 9px 9px;
+ mask-image:radial-gradient(ellipse 68% 95% at 67% 0%,black,transparent);transition:opacity .4s
+}
+.kb .tile .stationery{position:relative;isolation:isolate;color:var(--tone);background:transparent}
+.stationery::before,.stationery::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
+.stationery::before{background:color-mix(in srgb,var(--tone) 19%,white);transform:rotate(-10deg) translate(-2px,1px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.stationery::after{background:linear-gradient(140deg,color-mix(in srgb,var(--wash) 46%,white),var(--wash));border:1px solid #fffc;box-shadow:0 1px 3px color-mix(in srgb,var(--tone) 9%,transparent),inset 0 -1px 1px #ffffff85}
+.stationery .original-mark{width:59%;position:relative;z-index:1}
+.kb .tile .tile-cp:not(.ok){background:#fffffff2;border:1px solid #39223b0e;box-shadow:0 2px 4px #39223b06;border-radius:50%;width:33px;height:33px}
+.kb .tile .tile-cp:not(.ok) svg{width:18px;height:18px;stroke:#85727e}
+.kb .tile .tile-cp:not(.ok):hover{background:#fff;border-color:color-mix(in srgb,var(--tint) 29%,white)}
+.kb .tile .tile-cp:not(.ok):hover svg{stroke:var(--tint)}
+.kb .tile .tile-cp rect{transition:transform .22s}
+.kb .tile .tile-cp:hover rect{transform:translate(1.4px,1.4px)}
+.kb .tile:is(:hover,:focus-visible){border-color:color-mix(in srgb,var(--tint) 37%,white);box-shadow:0 9px 23px -12px color-mix(in srgb,var(--tint) 28%,transparent);transform:translateY(-2px)}
+.kb .tile:is(:hover,:focus-visible) .stationery:before{transform:rotate(-15deg) translate(-3px,1px)}
+.kb .tile:is(:hover,:focus-visible):before{opacity:1}
+@media(min-width:1051px){
+.kb .tile:nth-child(n){padding:clamp(19px,1.8vw,34px);min-height:clamp(180px,14.3vw,238px);gap:6px}
+.kb .tile .stationery{width:clamp(47px,3.9vw,66px);margin-bottom:clamp(14px,1.4vw,26px)}
+.kb .tile .tile-cp{top:clamp(17px,1.55vw,28px);right:clamp(16px,1.5vw,26px)}
+.kb .tile b{font-weight:700;letter-spacing:-.02em}
+.kb .tile-d{color:#705f69}
+}
+@media(max-width:1050px){.kb .tile:nth-child(n):before{width:40%;height:75%}.kb .tile:nth-child(n){padding-right:16px}.kb .tile .tile-cp{width:33px;height:33px}}
+@media(prefers-reduced-motion:reduce){.kb .tile:nth-child(n),.kb .tile .stationery:before,.kb .tile .tile-cp rect{transition:none;transform:none}}
+</style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -1154,7 +1254,7 @@ html.rd-lock{overflow:hidden}
 
 <section class="sec" id="vibecoding" aria-labelledby="h-vc">
 <div class="sh" data-rv>
-<h2 class="h2" id="h-vc">Vibe Coding</h2>
+<h2 class="h2" id="h-vc">Vibe Coding</h2><a class="repo" href="https://github.com/shirleyzhou421-spec" target="_blank" rel="noopener">GitHub <span>↗</span></a>
 <div class="sd"><p>用自然语言写软件：把一个想法，直接做成能打开、能用的东西。三个作品都能在线体验。</p></div>
 </div>
 <ol class="vx-how" data-rv aria-label="我的做法">
@@ -1169,7 +1269,7 @@ html.rd-lock{overflow:hidden}
 
 <section class="sec" id="skills" aria-labelledby="h-sk">
 <div class="sh" data-rv>
-<h2 class="h2" id="h-sk">Skills</h2>
+<h2 class="h2" id="h-sk">Skills</h2><a class="repo" href="https://github.com/shirleyzhou421-spec/meira-skills" target="_blank" rel="noopener">GitHub <span>↗</span></a>
 <div class="sd"><p>写给 AI 的技能包。每个 Skill 是一份 SKILL.md：一句话唤起，按写好的步骤做完。</p></div>
 </div>
 <div class="kb" id="libSk" data-rv>
@@ -1238,8 +1338,8 @@ html.rd-lock{overflow:hidden}
 <div class="who">
 <h2 class="st" lang="en">Hi, I’m Meira.</h2>
 <p class="role">史丽梅，AI 产品经理</p>
-<p class="bio"><span>我对技术的好奇，始终源于对人的好奇。</span><span>喜欢研究 AI，也喜欢观察人如何使用它。</span></p>
-<dl class="facts"><div><dt>领域</dt><dd>企业级 AI 产品 · 信息安全 · 高合规领域</dd></div><div><dt>背景</dt><dd>新闻学本科 · 视觉设计 · 交互设计</dd></div><div><dt>邮箱</dt><dd class="ctr"><a class="mail" href="mailto:hi@shilimeiai.com">hi@shilimeiai.com</a><button class="cbtn" type="button" data-copy="hi@shilimeiai.com">复制邮箱</button></dd></div></dl>
+<p class="bio">我对技术的好奇，始终源于对人的好奇。</p>
+<dl class="facts"><div><dt>领域</dt><dd>企业级 AI 产品 · 信息安全 · 高合规领域</dd></div><div><dt>专长</dt><dd>Agent 设计 · 模型评测 · 产品与体验设计</dd></div><div><dt>背景</dt><dd>新闻学本科 · 视觉设计 · 交互设计</dd></div><div><dt>邮箱</dt><dd class="ctr"><a class="mail" href="mailto:hi@shilimeiai.com">hi@shilimeiai.com</a><button class="cbtn" type="button" data-copy="hi@shilimeiai.com">复制邮箱</button></dd></div></dl>
 </div>
 </div>
 </div>
@@ -2539,25 +2639,11 @@ const CPY='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="
 const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 async function cpIcon(text,btn){let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch(e){try{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-9999px;opacity:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(_){}}
  btn.dataset.copyLabel ||= btn.getAttribute('aria-label');btn.classList.toggle('ok',ok);btn.innerHTML=ok?CHK:CPY;btn.setAttribute('aria-label',ok?'已复制':'复制失败');clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove('ok');btn.innerHTML=CPY;btn.setAttribute('aria-label',btn.dataset.copyLabel);},1600);}
-const libraryIconPaths=[
-'M14 7H6v18h18v-7M10 12h5m-5 5h6m-6 4h4M19 12l6-6a3 3 0 0 1 4 4l-9 9a5 5 0 0 1-7-7l8-8',
-'M11 23C10 18 6 19 6 12a10 10 0 0 1 20 0c0 6-5 7-5 11zM13 27h6m-3-5v-8m-4 0 4 3 4-3',
-'M19 4H6v24h19V14M10 21l1-5L24 3l4 4-13 13zM20 7l4 4M10 25h9',
-'M4 6h24v20H4zM8 10h8v12H8zM20 11h4m-4 5h4m-4 5h3',
-'M3 5h26v18H3zM16 23v6m-6 0h12M4 10h24M13 14l6 3-6 3z',
-'M4 24 19 7l6 6-14 14H7zM10 17l7 7m-6 3h17M8 2v7M4.5 5.5h7m14 15v5m-2.5-2.5h5',
-'M7 4h18v24H7zM11 8h10v10H11zM11 23h7M3 9v14m26-14v14',
-'M14 4a12 12 0 1 0 14 14H14zM18 3v11h11A12 12 0 0 0 18 3Z',
-'M6 7v7h7M7 13a11 11 0 1 1 1 10M17 10v7l5 3',
-'M19 4H5v23h15M10 10h7m-7 5h4m-4 5h2M26 21l4 5M27 17a6 6 0 1 1-12 0 6 6 0 0 1 12 0M18 17l2 2 4-4',
-'M10 4Q6 4 6 9T2 16Q6 17 6 23T10 28M22 4q4 0 4 5t4 7q-4 1-4 7t-4 5M12 16h8m-4-4v8',
-'M5 8l2 2 4-5m4 3h12M5 16l2 2 4-5m4 3h12M5 24l2 2 4-5m4 3h12',
-'M4 5h24v17H14l-7 6v-6H4zM9 11h14M9 16h9',
-'M4 8h12l-4-4m4 4-4 4M28 24H16l4-4m-4 4 4 4M10 22a4 4 0 1 1-8 0 4 4 0 0 1 8 0M30 10a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
-'M5 4h21v13M5 4v24h9M10 10h11M10 15h6m-7 6h3M17 23l4 4 9-10']
+const libraryIconPaths=["M11 6H6Q4 6 4 8V26Q4 28 6 28H23Q25 28 25 26V19M9 20H13M9 24H19M22 9L18.5 12.5A1.77 1.77 0 0 1 16 10L22 4A3.54 3.54 0 0 1 27 9L21 15A5.3 5.3 0 0 1 13.5 7.5L18 3","M12 22C12 18 6 18 6 12A10 10 0 0 1 26 12C26 18 20 18 20 22ZM13 26H19M15 29H17M16 22V15M12 12L16 15L20 12","M17 5H6Q4 5 4 7V26Q4 28 6 28H23Q25 28 25 26V16M10 23H19M10 19L11 14L23 2L28 7L16 19L10 20ZM19.5 5.5L24.5 10.5","M6 6H26Q28 6 28 8V24Q28 26 26 26H6Q4 26 4 24V8Q4 6 6 6ZM8 10H16V22H8ZM20 11H24M20 16H24M20 21H23","M5 5H27Q29 5 29 7V21Q29 23 27 23H5Q3 23 3 21V7Q3 5 5 5ZM16 23V28M10 28H22M3 10H29M14 13.5L20 16.5L14 19.5Z","M5 21L20 6L28 14L16 26H10ZM11 15L19 23M16 26H28M8 3V10M4.5 6.5H11.5M27 20V23M25.5 21.5H28.5","M7 4H25V28H7ZM11 8H21V18H11ZM11 23H18M3 9V23M29 9V23","M14 4A12 12 0 1 0 26 16H14ZM18 2V12H28A10 10 0 0 0 18 2Z","M4 6V13H11M4 13A12 12 0 1 1 6 23M16 10V17L21 20","M21 8V4H4V28H15M9 10H15M9 15H12M9 20H12M26 23L30 28M28.5 18.5A6.5 6.5 0 1 1 15.5 18.5A6.5 6.5 0 1 1 28.5 18.5M19 18L21 20L25 16","M10 4Q6 4 6 9T2 16Q6 17 6 23T10 28M22 4Q26 4 26 9T30 16Q26 17 26 23T22 28M12 16H20M16 12V20","M5 8L7 10L11 5M15 8H27M5 16L7 18L11 13M15 16H27M5 24L7 26L11 21M15 24H27","M7 5H25Q28 5 28 8V19Q28 22 25 22H14L7 28V22Q4 22 4 19V8Q4 5 7 5ZM9 11H23M9 16H18","M4 8H15L11 4M15 8L11 12M28 24H17L21 20M17 24L21 28M11 22A4 4 0 1 1 3 22A4 4 0 1 1 11 22M29 10A4 4 0 1 1 21 10A4 4 0 1 1 29 10","M25 13V6Q25 4 23 4H7Q5 4 5 6V26Q5 28 7 28H14M10 10H20M10 15H16M10 20H13M17 23L21 27L29 17"];
 function libraryIcon(id,i,category){
  const k=i+(id==='libPr'?8:0),a=['#da226c','#7346c5','#2261b7','#c15816','#077871','#cd346a','#ab411c','#5345aa'][k%8],paper=['#ffe1ed','#eae2ff','#dceeff','#ffebc9','#d6f5ea','#ffdfdf','#ffe3d4','#e5e5ff'][k%8]
- return `<span class="motif" style="--dye:${a};--paper:${paper}"><span class="line-icon"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${libraryIconPaths[k]||libraryIconPaths[0]}"/></svg></span><span class="kind">${esc(category)}</span></span>`
+ const strokes=libraryIconPaths[k].split(/(?=M)/).map(d=>'<path pathLength="1" d="'+d+'"/>').join('')
+ return `<span class="stationery" style="--tone:${a};--wash:${paper}"><svg class="original-mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g opacity=".1">${strokes}</g><g class="trace">${strokes}</g></svg></span>`
 }
 
 function makeLib(root,o){const tabsEl=$('.kb-tabs',root),grid=$('.kb-grid',root),nEl=$('.kb-n',root),more=$('.kb-more',root),inp=$('input',root);
@@ -2565,8 +2651,8 @@ function makeLib(root,o){const tabsEl=$('.kb-tabs',root),grid=$('.kb-grid',root)
  const cnt=c=>c==='全部'?items.length:items.filter(x=>o.cat(x)===c).length;
  tabsEl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}<sup>${cnt(c)}</sup></button>`).join('');
  function draw(){const k=q.trim().toLowerCase();const list=items.map((x,i)=>({x,i})).filter(({x})=>(cat==='全部'||o.cat(x)===cat)&&(!k||o.text(x).toLowerCase().includes(k)));
-  const show=all?list:list.slice(0,innerWidth<=520?Math.min(4,lim):lim);
-  grid.innerHTML=show.length?show.map(({x,i},n)=>{const t=o.tile(x,i);return `<div class="tile" role="button" tabindex="0" data-i="${i}">${libraryIcon(root.id,i,o.cat(x))}<b>${esc(t.title)}</b><span class="tile-d">${esc(t.d)}</span><span class="tile-m"><span>${t.meta}</span><em>查看 →</em></span><button class="tile-cp" type="button" data-cp="${i}" aria-label="复制 ${esc(t.title)}">${CPY}</button></div>`;}).join(''):`<p class="kb-empty">没有找到匹配的${o.unit}，换个关键词试试。</p>`;
+  const show=list;
+  grid.innerHTML=show.length?show.map(({x,i},n)=>{const t=o.tile(x,i);return `<div class="tile" style="--tint:${['#da226c','#7346c5','#2261b7','#c15816','#077871','#cd346a','#ab411c','#5345aa'][i%8]}" role="button" tabindex="0" data-i="${i}">${libraryIcon(root.id,i,o.cat(x))}<b>${esc(t.title)}</b><span class="tile-d">${esc(t.d)}</span><button class="tile-cp" type="button" data-cp="${i}" aria-label="复制 ${esc(t.title)}">${CPY}</button></div>`;}).join(''):`<p class="kb-empty">没有找到匹配的${o.unit}，换个关键词试试。</p>`;
   nEl.textContent=list.length===items.length?`共 ${items.length} 个${o.unit}`:`找到 ${list.length} 个 · 共 ${items.length} 个`;
   const rest=list.length-show.length;more.hidden=rest<=0;more.textContent=`展开全部 · 还有 ${rest} 个`;}
  tabsEl.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;all=false;$$('button',tabsEl).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();});
@@ -2580,9 +2666,9 @@ function makeLib(root,o){const tabsEl=$('.kb-tabs',root),grid=$('.kb-grid',root)
  draw();}
 const SKCAT={'web-clipper':'信息整理','brainstorm':'思考','prd-writer':'产品','magazine-deck':'演示','web-slides':'演示','de-ai-tone':'写作','xhs-cards':'内容','infographic':'内容'};
 makeLib($('#libSk'),{items:SKILLS,page:8,unit:' Skill',cat:s=>s.c||SKCAT[s.id]||'其他',text:s=>s.t+s.en+s.d+s.tr+s.id,body:s=>s.body,open:i=>openSkill(i),
- tile:(s,i)=>({title:s.t,d:s.d,meta:`“${esc(s.tr)}”`})});
+ tile:(s,i)=>({title:s.t,d:['网页转 Markdown','通过问答梳理想法','把零散需求写成开发文档','制作杂志风演示稿','把 PPT 转成网页','按你的文风改写 AI 初稿','把长文拆成图文卡片','把复盘要点画成图'][i]||s.d})});
 makeLib($('#libPr'),{items:PROMPTS,page:8,unit:' Prompt',cat:p=>p.c,text:p=>p.t+p.d+p.b+p.c,body:p=>p.b,open:i=>openPrompt(i),
- tile:(p,i)=>({title:p.t,d:p.d,meta:`约 ${Math.round(p.b.length/100)*100} 字${p.b.includes('{{')?' · 含变量':''}`})});
+ tile:(p,i)=>({title:i===0?'Agent 项目记忆':p.t,d:['换个会话，接着上次的进度做','按风险高低列出需求漏洞','写清角色、工具和行动边界','用真实样本设计分层测试题','围绕真实经历设计访谈问题','从现有资料提炼竞品的优劣','从会议记录中提取任务和负责人'][i]||p.d})});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-skcopy]');if(a){copy(SKILLS[+a.dataset.skcopy].body,a);return;}const b=e.target.closest('[data-pcopy]');if(b)copy(PROMPTS[+b.dataset.pcopy].b,b);});
 $('#spCap').innerHTML=CAP.map(c=>`<div><b>${esc(c.t)}</b><span>${c.tags.map(esc).join(' · ')}</span></div>`).join('');
 /* 复制邮箱彩蛋 */
@@ -3341,5 +3427,32 @@ new IntersectionObserver(([entry])=>{
 new ResizeObserver(resize).observe(canvas)
 })()
 </script>
-<script src="stats.js" defer></script></body>
+<script src="stats.js" defer></script><script>
+(()=>{
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+document.querySelectorAll('.kb .tile').forEach(tile=>{
+ const strokes=[...tile.querySelectorAll('.trace path')]
+ let timeline=[]
+ function draw(){
+ if(reduced.matches||tile.matches(':has(.tile-cp:hover)'))return
+ timeline.forEach(a=>a.cancel())
+ const weights=strokes.map(path=>Math.pow(path.getTotalLength(),.69))
+ const unit=880/weights.reduce((a,b)=>a+b,0)
+ let start=0
+ timeline=strokes.map((path,i)=>{
+ const duration=weights[i]*unit
+ const a=path.animate([{opacity:0,strokeDasharray:'1 1',strokeDashoffset:1},{opacity:1,strokeDasharray:'1 1',strokeDashoffset:.97,offset:.03},{opacity:1,strokeDasharray:'1 1',strokeDashoffset:0}],{duration,delay:start,fill:'backwards',easing:'cubic-bezier(.28,.1,.32,1)'})
+ start+=duration*.84
+ return a
+ })
+ }
+ tile.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')draw()})
+ tile.addEventListener('focus',()=>{if(tile.matches(':focus-visible'))draw()})
+ if(matchMedia('(hover:none)').matches){
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(draw,350+(+tile.dataset.i%2)*240)}},{threshold:.75})
+ io.observe(tile)
+ }
+})
+})()
+</script></body>
 </html>

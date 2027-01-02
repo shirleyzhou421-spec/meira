@@ -243,10 +243,23 @@ function mount(root,d){
  last=performance.now();requestAnimationFrame(tick)
 }
 // SKILL.md 先显示一部分，点按钮展开；没有演示的 Skill 也用它
+const SEEN={}
+// 安装包：zip 里是「Skill 名/SKILL.md」，内容直接取自网站上的全文
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?n>>>1^0xEDB88320:n>>>1;return n>>>0})
+const skillZip=window.skillZip=(id,body)=>{
+ const e=new TextEncoder(),f=e.encode(id+'/SKILL.md'),d=e.encode(body.trimEnd()+'\n'),t=new Date(),c=(d.reduce((a,b)=>CRC[(a^b)&255]^a>>>8,-1)^-1)>>>0
+ const le=(...a)=>a.flatMap(([v,n])=>Array.from({length:n},(_,i)=>v>>>8*i&255))
+ const h=[[20,2],[0x800,2],[0,2],[t.getHours()<<11|t.getMinutes()<<5|t.getSeconds()>>1,2],[t.getFullYear()-1980<<9|t.getMonth()+1<<5|t.getDate(),2],[c,4],[d.length,4],[d.length,4],[f.length,2],[0,2]]
+ const a=le([0x04034b50,4],...h),b=le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[0,4]),o=a.length+f.length+d.length
+ return new Blob([new Uint8Array(a),f,d,new Uint8Array(b),f,new Uint8Array(le([0x06054b50,4],[0,2],[0,2],[1,2],[1,2],[b.length+f.length,4],[o,4],[0,2]))],{type:'application/zip'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-skzip]');if(!b)return;const s=SEEN[b.dataset.skzip];if(!s)return
+ const a=document.createElement('a');a.href=URL.createObjectURL(skillZip(s.id,s.body));a.download=s.id+'.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)
+ const t=b.textContent;b.textContent='已下载 ✓';setTimeout(()=>b.textContent=t,1800)})
+const install=s=>`<div class="sd-get"><strong>怎么安装</strong><ol><li><b>下载安装包</b><span>得到 ${s.id}.zip，不用解压</span><button type="button" data-skzip="${s.id}">下载 Skill</button></li><li><b>上传到 Claude</b><span>打开 Plugins 页，点 Add，选 Upload plugin，再选这个 zip</span><a href="https://claude.ai/plugins" target="_blank" rel="noopener">打开 Plugins 页 ↗</a></li><li><b>说一句话就能用</b><span>比如：“${esc(s.tr)}”</span></li></ol><p>用 Claude Code：解压后，把文件夹放进 <code>~/.claude/skills/</code>。<br>用其他 AI：点“复制 Skill”，粘贴到对话开头，只在这次对话里有效。</p></div>`
 const skillMd=window.skillMd=body=>`<div class="sd-md"><strong>SKILL.md 全文</strong><pre class="rd-pre">${esc(body)}</pre><button type="button" data-more aria-expanded="false">展开全部</button></div>`
 document.addEventListener('click',e=>{const b=e.target.closest('.sd-md [data-more]');if(!b)return;const m=b.parentNode,o=m.classList.toggle('open');b.textContent=o?'收起':'展开全部';b.setAttribute('aria-expanded',o);if(!o)m.scrollIntoView({block:'nearest'})})
 window.showSkillDemo=(id,s)=>{
- const d=DEMO[id];if(!d)return''
+ SEEN[id]=s;const d=DEMO[id];if(!d)return''
  requestAnimationFrame(()=>{const r=document.querySelector(`.skd[data-id="${id}"]`);if(r&&!r.dataset.ok){r.dataset.ok=1;mount(r,d)}})
  return `<div class="sk-case clip-case skd" data-id="${id}"><h3>${d.h}</h3><p>${d.p}</p>
  <div class="sd-play"><div class="sd-stage ${d.cls}" data-s="0"><div class="sd-win sd-from">${d.from.replace('MAP',()=>bsWide()+bsTall())}</div><span class="sd-arr" aria-hidden="true">→</span><div class="sd-win sd-to">${d.to}</div>
@@ -254,6 +267,7 @@ window.showSkillDemo=(id,s)=>{
  <svg class="sd-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 11-7 1.4L9.500 21z" fill="#1f0e17" stroke="#fff" stroke-width="1.6"/></svg></div>
  <div class="sd-side"><strong>${d.side}</strong><div class="sd-steps">${d.steps.map(([a,b],i)=>`<button type="button"><i>${i+1}</i><span>${a}<small>${b}</small></span><u></u></button>`).join('')}</div>
  <div class="sd-ctl"><button type="button" data-pp>暂停</button><button type="button" data-re>从头看</button><button type="button" data-copy="${esc(d.say+(d.link?' '+d.link:''))}">复制这句话去试试</button></div></div></div>
+ ${install(s)}
  ${skillMd(s.body)}
  <p class="sk-note" style="margin-top:14px">演示案例，内容为示意。${id==='web-clipper'?'表格为 CSV 格式，可用 Excel 打开；价格以官网为准。':d.note||''}</p></div>`}
 })()

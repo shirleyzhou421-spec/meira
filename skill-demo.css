@@ -290,6 +290,16 @@
 .ig-r small{font-size:13px;color:#665a92}.ig-r p{font-size:18px;line-height:1.35;font-weight:800;margin:1px 0 0;color:#1d1147}
 .ig-r .ig-n{background:#5b3df5}.ig-r .ig-n :is(small,p){color:#fff}
 .ig em{display:block;margin-top:9px;font:normal 12px/1.4 var(--sans);color:#665a92}
+/* 怎么安装 */
+.sd-get{margin:26px 0 24px}.sd-get>strong{display:block;font-size:17px;margin-bottom:10px;color:var(--ink)}
+.sd-get ol{list-style:none;counter-reset:g;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sd-get li{counter-increment:g;display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;padding:16px 18px;border:1px solid #ffc3d9;border-radius:14px;background:#fff;color:var(--ink)}
+.sd-get li:before{content:counter(g);position:static;width:24px;height:24px;border-radius:50%;background:var(--pink);color:#fff;font:600 13px/24px var(--sans);text-align:center;margin-bottom:4px}
+.sd-get li b{font-size:16px}.sd-get li span{font-size:14px;line-height:1.6;color:var(--quiet);margin-bottom:8px}
+.sd-get li :is(button,a){margin-top:auto;min-height:38px;display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:20px;padding:0 16px;font-size:14px;color:var(--ink);text-decoration:none;background:#fff}
+.sd-get li :is(button,a):hover{border-color:var(--pink);color:#a30f49}
+.sd-get>p{font-size:14px;line-height:1.8;color:var(--quiet);margin:12px 0 0}.sd-get code{font-family:var(--mono);font-size:13px;background:var(--blush);padding:2px 6px;border-radius:5px}
+@media(max-width:760px){.sd-get ol{grid-template-columns:minmax(0,1fr);gap:9px}.sd-get li{padding:13px 15px}}
 /* SKILL.md：先露出一部分，点按钮展开 */
 .sd-md{position:relative;margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
 .sd-md>strong{display:block;font-size:17px;margin-bottom:10px}
